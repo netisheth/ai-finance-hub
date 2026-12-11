@@ -1,0 +1,1356 @@
+transaction_id,household_id,date,merchant,amount,category,subcategory,card,card_issuer,card_last4,cardholder,is_recurring,transaction_type
+H3-00001,H3,2024-12-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00002,H3,2024-12-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00003,H3,2024-12-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00004,H3,2024-12-01,Carrabba's Italian Grill,69.93,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00005,H3,2024-12-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00006,H3,2024-12-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00007,H3,2024-12-03,Amazon.com,31.13,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00008,H3,2024-12-03,Publix,72.02,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00009,H3,2024-12-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00010,H3,2024-12-05,Cracker Barrel,44.03,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00011,H3,2024-12-05,Macy's,71.17,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00012,H3,2024-12-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00013,H3,2024-12-06,Amazon.com,56.46,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00014,H3,2024-12-06,Publix,122.10,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00015,H3,2024-12-08,Walgreens Pharmacy,56.95,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00016,H3,2024-12-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00017,H3,2024-12-09,Cracker Barrel,44.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00018,H3,2024-12-09,Macy's,40.07,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00019,H3,2024-12-10,Sprouts Farmers Market,69.29,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00020,H3,2024-12-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00021,H3,2024-12-11,Amazon.com,25.82,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00022,H3,2024-12-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00023,H3,2024-12-13,Shell,57.67,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00024,H3,2024-12-13,Bay Area Dermatology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00025,H3,2024-12-13,Publix,110.18,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00026,H3,2024-12-13,Target,116.78,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00027,H3,2024-12-14,Carrabba's Italian Grill,146.90,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00028,H3,2024-12-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00029,H3,2024-12-14,Macy's,82.53,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00030,H3,2024-12-16,Costco Gas,40.07,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00031,H3,2024-12-16,Amazon.com,21.76,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00032,H3,2024-12-16,Florida Power & Light,110.21,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00033,H3,2024-12-16,Macy's,111.70,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00034,H3,2024-12-17,Wawa,38.99,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00035,H3,2024-12-17,Publix,61.39,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00036,H3,2024-12-18,Panera Bread,67.71,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00037,H3,2024-12-19,Panera Bread,41.71,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00038,H3,2024-12-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00039,H3,2024-12-20,Amazon.com,32.01,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00040,H3,2024-12-20,Publix,123.15,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00041,H3,2024-12-21,Shell,44.69,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00042,H3,2024-12-21,Walgreens Pharmacy,36.52,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00043,H3,2024-12-21,Delta Air Lines,808.53,Travel,Airfare,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00044,H3,2024-12-21,Ocean Prime,123.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00045,H3,2024-12-21,Amazon.com,32.03,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00046,H3,2024-12-22,Ocean Prime,120.57,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00047,H3,2024-12-22,Amazon.com,63.08,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00048,H3,2024-12-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00049,H3,2024-12-24,Costco Gas,35.31,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00050,H3,2024-12-24,Bonefish Grill,55.03,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00051,H3,2024-12-24,Amazon.com,63.78,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00052,H3,2024-12-24,Barnes & Noble,64.85,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00053,H3,2024-12-24,Sprouts Farmers Market,66.85,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00054,H3,2024-12-25,Costco Gas,37.66,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00055,H3,2024-12-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00056,H3,2024-12-25,Carrabba's Italian Grill,50.67,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00057,H3,2024-12-25,Amazon.com,45.40,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00058,H3,2024-12-26,Local Diner,36.55,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00059,H3,2024-12-27,Bonefish Grill,45.35,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00060,H3,2024-12-27,Publix,123.11,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00061,H3,2024-12-28,Shell,54.73,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00062,H3,2024-12-28,Netflix,6.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00063,H3,2024-12-31,Cracker Barrel,66.57,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00064,H3,2024-12-31,Publix,80.64,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00065,H3,2025-01-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00066,H3,2025-01-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00067,H3,2025-01-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00068,H3,2025-01-01,Panera Bread,29.87,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00069,H3,2025-01-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00070,H3,2025-01-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00071,H3,2025-01-03,Cracker Barrel,48.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00072,H3,2025-01-03,Publix,98.44,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00073,H3,2025-01-04,Ace Hardware,31.90,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00074,H3,2025-01-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00075,H3,2025-01-05,Amazon.com,53.25,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00076,H3,2025-01-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00077,H3,2025-01-07,Costco Gas,37.82,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00078,H3,2025-01-07,Publix,138.91,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00079,H3,2025-01-08,Walgreens Pharmacy,46.95,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00080,H3,2025-01-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00081,H3,2025-01-10,Sprouts Farmers Market,66.53,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00082,H3,2025-01-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00083,H3,2025-01-11,Columbia Restaurant,147.66,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00084,H3,2025-01-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00085,H3,2025-01-13,First Watch,37.78,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00086,H3,2025-01-13,Amazon.com,76.52,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00087,H3,2025-01-14,Local Diner,52.86,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00088,H3,2025-01-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00089,H3,2025-01-15,Costco,155.44,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00090,H3,2025-01-16,Florida Power & Light,116.21,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00091,H3,2025-01-17,Costco Gas,48.17,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00092,H3,2025-01-17,Publix,110.31,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00093,H3,2025-01-18,Carrabba's Italian Grill,147.04,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00094,H3,2025-01-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00095,H3,2025-01-19,Amazon.com,74.24,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00096,H3,2025-01-20,Local Diner,35.91,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00097,H3,2025-01-21,Walgreens Pharmacy,39.61,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00098,H3,2025-01-21,Sprouts Farmers Market,61.27,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00099,H3,2025-01-22,Payment - Thank You,-1182.43,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00100,H3,2025-01-22,Wawa,38.17,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00101,H3,2025-01-22,Payment - Thank You,-1765.36,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00102,H3,2025-01-22,Payment - Thank You,-2066.45,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00103,H3,2025-01-23,Shell,39.91,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00104,H3,2025-01-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00105,H3,2025-01-24,Sprouts Farmers Market,138.11,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00106,H3,2025-01-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00107,H3,2025-01-28,Bonefish Grill,36.22,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00108,H3,2025-01-28,Delta Air Lines,2642.80,Travel,Airfare,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00109,H3,2025-01-28,Netflix,6.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00110,H3,2025-01-28,Sprouts Farmers Market,93.21,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00111,H3,2025-01-30,Carrabba's Italian Grill,65.23,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00112,H3,2025-01-30,Amazon.com,44.87,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00113,H3,2025-01-31,Sprouts Farmers Market,113.40,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00114,H3,2025-02-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00115,H3,2025-02-01,Shell,48.90,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00116,H3,2025-02-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00117,H3,2025-02-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00118,H3,2025-02-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00119,H3,2025-02-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00120,H3,2025-02-03,First Watch,57.56,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00121,H3,2025-02-03,Amazon.com,21.03,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00122,H3,2025-02-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00123,H3,2025-02-04,Sprouts Farmers Market,74.86,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00124,H3,2025-02-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00125,H3,2025-02-07,Publix,96.98,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00126,H3,2025-02-08,Walgreens Pharmacy,56.42,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00127,H3,2025-02-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00128,H3,2025-02-10,Amazon.com,27.84,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00129,H3,2025-02-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00130,H3,2025-02-11,Publix,132.36,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00131,H3,2025-02-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00132,H3,2025-02-12,Cracker Barrel,48.88,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00133,H3,2025-02-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00134,H3,2025-02-14,Publix,125.64,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00135,H3,2025-02-16,Florida Power & Light,129.16,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00136,H3,2025-02-17,Bonefish Grill,43.08,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00137,H3,2025-02-18,Panera Bread,37.68,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00138,H3,2025-02-18,Publix,80.36,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00139,H3,2025-02-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00140,H3,2025-02-20,McAfee Total Protection,119.99,Subscriptions,Software,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00141,H3,2025-02-21,Walgreens Pharmacy,40.16,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00142,H3,2025-02-21,Wawa,51.14,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00143,H3,2025-02-21,Publix,75.62,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00144,H3,2025-02-22,Payment - Thank You,-1227.81,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00145,H3,2025-02-22,Payment - Thank You,-3287.43,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00146,H3,2025-02-22,Payment - Thank You,-1394.21,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00147,H3,2025-02-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00148,H3,2025-02-23,Carrabba's Italian Grill,67.70,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00149,H3,2025-02-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00150,H3,2025-02-25,Local Diner,55.61,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00151,H3,2025-02-25,Publix,56.09,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00152,H3,2025-02-27,Bay Area Dermatology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00153,H3,2025-02-28,Amazon.com,40.43,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00154,H3,2025-02-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00155,H3,2025-02-28,Sprouts Farmers Market,66.81,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00156,H3,2025-03-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00157,H3,2025-03-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00158,H3,2025-03-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00159,H3,2025-03-01,Columbia Restaurant,144.65,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00160,H3,2025-03-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00161,H3,2025-03-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00162,H3,2025-03-02,Target,64.26,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00163,H3,2025-03-03,Cracker Barrel,38.31,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00164,H3,2025-03-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00165,H3,2025-03-04,Amazon.com,33.74,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00166,H3,2025-03-04,Publix,101.07,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00167,H3,2025-03-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00168,H3,2025-03-06,Cracker Barrel,42.38,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00169,H3,2025-03-07,Wawa,49.55,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00170,H3,2025-03-08,Carrabba's Italian Grill,97.39,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00171,H3,2025-03-08,Walgreens Pharmacy,35.58,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00172,H3,2025-03-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00173,H3,2025-03-10,First Watch,41.00,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00174,H3,2025-03-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00175,H3,2025-03-11,Carrabba's Italian Grill,56.99,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00176,H3,2025-03-11,Amazon.com,59.51,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00177,H3,2025-03-11,Publix,82.60,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00178,H3,2025-03-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00179,H3,2025-03-12,Costco,277.03,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00180,H3,2025-03-12,Coastal Smiles Dentistry,35.00,Healthcare,Dental,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00181,H3,2025-03-13,Wawa,37.02,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00182,H3,2025-03-14,Costco Gas,51.57,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00183,H3,2025-03-14,Bonefish Grill,30.06,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00184,H3,2025-03-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00185,H3,2025-03-14,Sprouts Farmers Market,62.14,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00186,H3,2025-03-15,State Farm Homeowners,2180.00,Insurance,Home,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00187,H3,2025-03-15,Ocean Prime,132.99,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00188,H3,2025-03-16,Costco Gas,43.38,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00189,H3,2025-03-16,Florida Power & Light,113.73,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00190,H3,2025-03-17,Bonefish Grill,38.35,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00191,H3,2025-03-18,Cracker Barrel,53.96,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00192,H3,2025-03-18,Publix,87.93,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00193,H3,2025-03-19,Costco,242.90,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00194,H3,2025-03-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00195,H3,2025-03-20,Michaels,17.75,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00196,H3,2025-03-21,Walgreens Pharmacy,42.72,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00197,H3,2025-03-21,Sprouts Farmers Market,57.20,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00198,H3,2025-03-22,Payment - Thank You,-976.99,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00199,H3,2025-03-22,Shell,40.98,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00200,H3,2025-03-22,Payment - Thank You,-354.50,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00201,H3,2025-03-22,Payment - Thank You,-1316.58,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00202,H3,2025-03-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00203,H3,2025-03-24,Costco Gas,40.40,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00204,H3,2025-03-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00205,H3,2025-03-25,Publix,61.27,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00206,H3,2025-03-26,Amazon.com,38.59,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00207,H3,2025-03-28,Amazon.com,-59.51,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00208,H3,2025-03-28,Bealls,68.29,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00209,H3,2025-03-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00210,H3,2025-03-28,Publix,110.26,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00211,H3,2025-03-29,Lowe's,107.51,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00212,H3,2025-03-30,Amazon.com,77.58,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00213,H3,2025-03-31,Carrabba's Italian Grill,61.43,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00214,H3,2025-04-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00215,H3,2025-04-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00216,H3,2025-04-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00217,H3,2025-04-01,Bonefish Grill,53.08,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00218,H3,2025-04-01,Publix,119.05,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00219,H3,2025-04-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00220,H3,2025-04-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00221,H3,2025-04-03,Costco,232.58,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00222,H3,2025-04-04,Costco,234.78,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00223,H3,2025-04-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00224,H3,2025-04-04,Publix,106.80,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00225,H3,2025-04-05,Wawa,44.72,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00226,H3,2025-04-05,Ocean Prime,127.48,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00227,H3,2025-04-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00228,H3,2025-04-07,Bealls,61.80,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00229,H3,2025-04-08,Wawa,49.01,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00230,H3,2025-04-08,Walgreens Pharmacy,37.89,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00231,H3,2025-04-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00232,H3,2025-04-09,Panera Bread,38.68,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00233,H3,2025-04-09,Amazon.com,38.73,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00234,H3,2025-04-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00235,H3,2025-04-11,Costco Gas,42.34,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00236,H3,2025-04-11,Panera Bread,54.86,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00237,H3,2025-04-11,Amazon.com,46.32,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00238,H3,2025-04-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00239,H3,2025-04-13,Carrabba's Italian Grill,82.87,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00240,H3,2025-04-14,Costco Gas,36.67,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00241,H3,2025-04-14,H&R Block,285.00,Services,Tax Preparation,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00242,H3,2025-04-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00243,H3,2025-04-15,Sprouts Farmers Market,87.06,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00244,H3,2025-04-16,Florida Power & Light,131.02,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00245,H3,2025-04-18,Sprouts Farmers Market,65.05,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00246,H3,2025-04-19,Costco Gas,35.94,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00247,H3,2025-04-19,Home Depot,49.20,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00248,H3,2025-04-19,Ocean Prime,91.19,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00249,H3,2025-04-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00250,H3,2025-04-20,Costco Gas,53.74,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00251,H3,2025-04-21,Walgreens Pharmacy,18.25,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00252,H3,2025-04-21,Amazon.com,76.08,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00253,H3,2025-04-22,Payment - Thank You,-3949.85,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00254,H3,2025-04-22,Payment - Thank You,-781.50,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00255,H3,2025-04-22,Payment - Thank You,-1209.98,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00256,H3,2025-04-22,Publix,66.05,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00257,H3,2025-04-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00258,H3,2025-04-24,Costco Gas,41.16,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00259,H3,2025-04-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00260,H3,2025-04-25,Publix,82.12,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00261,H3,2025-04-26,Shell,55.60,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00262,H3,2025-04-26,Gulf Coast Cardiology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00263,H3,2025-04-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00264,H3,2025-04-29,Carrabba's Italian Grill,59.91,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00265,H3,2025-04-29,Publix,89.00,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00266,H3,2025-04-30,Wawa,50.26,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00267,H3,2025-04-30,Amazon.com,14.55,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00268,H3,2025-04-30,Dr. Patel Family Medicine,35.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00269,H3,2025-05-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00270,H3,2025-05-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00271,H3,2025-05-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00272,H3,2025-05-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00273,H3,2025-05-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00274,H3,2025-05-03,Carrabba's Italian Grill,130.17,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00275,H3,2025-05-04,Lowe's,89.29,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00276,H3,2025-05-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00277,H3,2025-05-05,Panera Bread,42.37,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00278,H3,2025-05-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00279,H3,2025-05-07,Foreign Transaction Fee,1.66,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00280,H3,2025-05-07,Foreign Transaction Fee,2.03,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00281,H3,2025-05-07,"Trattoria da Mario (Florence, IT)",55.45,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00282,H3,2025-05-07,Vatican Museums,67.57,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00283,H3,2025-05-08,"Caffe Greco (Rome, IT)",83.27,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00284,H3,2025-05-08,Foreign Transaction Fee,2.50,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00285,H3,2025-05-08,Foreign Transaction Fee,3.35,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00286,H3,2025-05-08,Trenitalia,111.57,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00287,H3,2025-05-08,Walgreens Pharmacy,47.37,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00288,H3,2025-05-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00289,H3,2025-05-09,Foreign Transaction Fee,2.44,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00290,H3,2025-05-09,Foreign Transaction Fee,2.00,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00291,H3,2025-05-09,Gelateria La Carraia (IT),66.64,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00292,H3,2025-05-09,"Ristorante Roma (Rome, IT)",81.35,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00293,H3,2025-05-10,Foreign Transaction Fee,1.78,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00294,H3,2025-05-10,Foreign Transaction Fee,2.86,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00295,H3,2025-05-10,"Ristorante Roma (Rome, IT)",59.32,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00296,H3,2025-05-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00297,H3,2025-05-10,Uffizi Gallery,95.35,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00298,H3,2025-05-11,Foreign Transaction Fee,3.19,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00299,H3,2025-05-11,Foreign Transaction Fee,41.65,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00300,H3,2025-05-11,"Hotel Lungarno (Florence, IT)",1388.40,Travel,Lodging,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00301,H3,2025-05-11,"Ristorante Roma (Rome, IT)",106.42,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00302,H3,2025-05-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00303,H3,2025-05-12,Foreign Transaction Fee,3.75,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00304,H3,2025-05-12,Foreign Transaction Fee,1.43,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00305,H3,2025-05-12,"Ristorante Roma (Rome, IT)",125.01,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00306,H3,2025-05-12,Vatican Museums,47.65,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00307,H3,2025-05-13,Foreign Transaction Fee,4.42,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00308,H3,2025-05-13,Foreign Transaction Fee,0.87,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00309,H3,2025-05-13,"Ristorante Roma (Rome, IT)",147.26,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00310,H3,2025-05-13,Vatican Museums,29.06,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00311,H3,2025-05-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00312,H3,2025-05-14,Foreign Transaction Fee,3.69,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00313,H3,2025-05-14,Foreign Transaction Fee,3.00,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00314,H3,2025-05-14,"Osteria del Ponte (Venice, IT)",122.84,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00315,H3,2025-05-14,Uffizi Gallery,100.15,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00316,H3,2025-05-15,Foreign Transaction Fee,3.82,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00317,H3,2025-05-15,Foreign Transaction Fee,0.86,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00318,H3,2025-05-15,"Osteria del Ponte (Venice, IT)",127.27,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00319,H3,2025-05-15,Vatican Museums,28.60,Travel,Activities,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00320,H3,2025-05-16,"Caffe Greco (Rome, IT)",140.61,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00321,H3,2025-05-16,Florida Power & Light,165.93,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00322,H3,2025-05-16,Foreign Transaction Fee,4.22,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00323,H3,2025-05-17,"Caffe Greco (Rome, IT)",84.81,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00324,H3,2025-05-17,Foreign Transaction Fee,2.54,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00325,H3,2025-05-18,Foreign Transaction Fee,2.17,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00326,H3,2025-05-18,Foreign Transaction Fee,36.44,Fees & Interest,Foreign Transaction Fee,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,fee
+H3-00327,H3,2025-05-18,"Hotel Artemide (Rome, IT)",1214.60,Travel,Lodging,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00328,H3,2025-05-18,"Osteria del Ponte (Venice, IT)",72.23,Dining,Restaurants,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00329,H3,2025-05-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00330,H3,2025-05-20,Publix,56.43,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00331,H3,2025-05-21,Walgreens Pharmacy,42.81,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00332,H3,2025-05-22,Payment - Thank You,-2066.04,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00333,H3,2025-05-22,Shell,42.94,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00334,H3,2025-05-22,Bonefish Grill,59.82,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00335,H3,2025-05-22,Payment - Thank You,-552.06,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00336,H3,2025-05-22,Payment - Thank You,-1269.51,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00337,H3,2025-05-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00338,H3,2025-05-23,Sprouts Farmers Market,106.66,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00339,H3,2025-05-25,SiriusXM,5.00,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00340,H3,2025-05-26,First Watch,66.00,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00341,H3,2025-05-27,Publix,101.47,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00342,H3,2025-05-28,Costco,158.70,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00343,H3,2025-05-28,Amazon.com,58.89,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00344,H3,2025-05-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00345,H3,2025-05-29,Carrabba's Italian Grill,59.38,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00346,H3,2025-05-29,Amazon.com,31.49,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00347,H3,2025-05-30,Publix,67.88,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00348,H3,2025-05-31,Lukas Nursery,104.72,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00349,H3,2025-06-01,Ace Hardware,75.80,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00350,H3,2025-06-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00351,H3,2025-06-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00352,H3,2025-06-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00353,H3,2025-06-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00354,H3,2025-06-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00355,H3,2025-06-03,Panera Bread,39.64,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00356,H3,2025-06-03,Publix,59.68,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00357,H3,2025-06-04,Costco,185.20,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00358,H3,2025-06-04,Wawa,41.14,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00359,H3,2025-06-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00360,H3,2025-06-05,Costco Gas,44.48,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00361,H3,2025-06-05,Amazon Prime,139.00,Subscriptions,Memberships,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00362,H3,2025-06-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00363,H3,2025-06-06,LensCrafters,185.19,Healthcare,Vision,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00364,H3,2025-06-06,Local Diner,67.74,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00365,H3,2025-06-06,Publix,77.53,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00366,H3,2025-06-08,Walgreens Pharmacy,57.14,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00367,H3,2025-06-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00368,H3,2025-06-10,First Watch,56.11,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00369,H3,2025-06-10,Sprouts Farmers Market,82.96,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00370,H3,2025-06-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00371,H3,2025-06-11,Amazon.com,20.21,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00372,H3,2025-06-11,Barnes & Noble,21.73,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00373,H3,2025-06-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00374,H3,2025-06-12,Costco,123.63,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00375,H3,2025-06-12,Costco Gas,40.25,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00376,H3,2025-06-13,Sprouts Farmers Market,105.87,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00377,H3,2025-06-14,Amazon.com,-58.89,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00378,H3,2025-06-14,Amazon.com,32.12,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00379,H3,2025-06-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00380,H3,2025-06-15,Costco,239.60,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00381,H3,2025-06-15,Home Depot,86.36,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00382,H3,2025-06-15,Shell,50.52,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00383,H3,2025-06-16,Florida Power & Light,206.37,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00384,H3,2025-06-17,Amazon.com,51.82,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00385,H3,2025-06-17,Sprouts Farmers Market,108.75,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00386,H3,2025-06-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00387,H3,2025-06-20,Costco Gas,38.77,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00388,H3,2025-06-20,Carrabba's Italian Grill,29.29,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00389,H3,2025-06-20,Publix,74.91,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00390,H3,2025-06-21,Walgreens Pharmacy,36.72,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00391,H3,2025-06-22,Costco Gas,48.54,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00392,H3,2025-06-22,Payment - Thank You,-1275.25,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00393,H3,2025-06-22,Payment - Thank You,-401.73,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00394,H3,2025-06-22,Payment - Thank You,-5285.21,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00395,H3,2025-06-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00396,H3,2025-06-23,Amazon.com,53.00,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00397,H3,2025-06-24,First Watch,71.79,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00398,H3,2025-06-24,Publix,114.56,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00399,H3,2025-06-25,Shell,40.43,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00400,H3,2025-06-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00401,H3,2025-06-25,Bonefish Grill,32.72,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00402,H3,2025-06-25,Amazon.com,67.77,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00403,H3,2025-06-27,Sprouts Farmers Market,107.21,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00404,H3,2025-06-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00405,H3,2025-06-30,Amazon.com,24.95,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00406,H3,2025-07-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00407,H3,2025-07-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00408,H3,2025-07-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00409,H3,2025-07-01,First Watch,31.73,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00410,H3,2025-07-01,Publix,74.14,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00411,H3,2025-07-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00412,H3,2025-07-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00413,H3,2025-07-02,Cracker Barrel,37.64,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00414,H3,2025-07-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00415,H3,2025-07-04,Amazon.com,32.21,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00416,H3,2025-07-04,Sprouts Farmers Market,89.94,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00417,H3,2025-07-05,Costco Gas,48.67,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00418,H3,2025-07-05,Lowe's,23.43,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00419,H3,2025-07-05,Carrabba's Italian Grill,121.14,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00420,H3,2025-07-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00421,H3,2025-07-06,Lukas Nursery,73.43,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00422,H3,2025-07-08,Amazon.com,62.98,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00423,H3,2025-07-08,Sprouts Farmers Market,111.23,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00424,H3,2025-07-08,Walgreens Pharmacy,47.46,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00425,H3,2025-07-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00426,H3,2025-07-09,Wawa,57.18,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00427,H3,2025-07-09,Local Diner,30.82,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00428,H3,2025-07-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00429,H3,2025-07-11,Michaels,49.11,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00430,H3,2025-07-11,Sprouts Farmers Market,93.39,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00431,H3,2025-07-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00432,H3,2025-07-12,Home Depot,111.56,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00433,H3,2025-07-12,Columbia Restaurant,83.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00434,H3,2025-07-13,Costco,205.71,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00435,H3,2025-07-14,Local Diner,65.38,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00436,H3,2025-07-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00437,H3,2025-07-15,Publix,73.18,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00438,H3,2025-07-16,Amazon.com,-24.95,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00439,H3,2025-07-16,Amazon.com,28.00,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00440,H3,2025-07-16,Florida Power & Light,217.35,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00441,H3,2025-07-18,Publix,73.48,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00442,H3,2025-07-19,Home Depot,102.46,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00443,H3,2025-07-19,Shell,51.02,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00444,H3,2025-07-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00445,H3,2025-07-20,Columbia Restaurant,71.76,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00446,H3,2025-07-21,Walgreens Pharmacy,33.23,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00447,H3,2025-07-21,Amazon.com,61.77,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00448,H3,2025-07-22,Payment - Thank You,-2091.41,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00449,H3,2025-07-22,Cool Breeze HVAC,6800.00,Home,Repairs,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00450,H3,2025-07-22,Panera Bread,47.66,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00451,H3,2025-07-22,Payment - Thank You,-341.28,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00452,H3,2025-07-22,Payment - Thank You,-1509.68,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00453,H3,2025-07-22,Sprouts Farmers Market,88.28,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00454,H3,2025-07-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00455,H3,2025-07-23,First Watch,65.96,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00456,H3,2025-07-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00457,H3,2025-07-25,Sprouts Farmers Market,126.13,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00458,H3,2025-07-26,Carrabba's Italian Grill,121.97,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00459,H3,2025-07-28,Bonefish Grill,33.74,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00460,H3,2025-07-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00461,H3,2025-07-29,Local Diner,32.36,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00462,H3,2025-07-29,Publix,129.96,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00463,H3,2025-08-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00464,H3,2025-08-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00465,H3,2025-08-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00466,H3,2025-08-01,First Watch,41.29,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00467,H3,2025-08-01,Sprouts Farmers Market,136.54,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00468,H3,2025-08-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00469,H3,2025-08-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00470,H3,2025-08-02,Wawa,49.35,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00471,H3,2025-08-03,Carrabba's Italian Grill,105.94,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00472,H3,2025-08-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00473,H3,2025-08-05,Cracker Barrel,60.82,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00474,H3,2025-08-05,Publix,73.10,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00475,H3,2025-08-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00476,H3,2025-08-07,Wawa,56.48,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00477,H3,2025-08-07,Amazon.com,58.60,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00478,H3,2025-08-08,Shell,44.82,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00479,H3,2025-08-08,Barnes & Noble,61.05,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00480,H3,2025-08-08,Sprouts Farmers Market,100.18,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00481,H3,2025-08-08,Walgreens Pharmacy,40.01,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00482,H3,2025-08-09,Costco Gas,35.65,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00483,H3,2025-08-09,State Farm Auto,142.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00484,H3,2025-08-09,Columbia Restaurant,121.67,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00485,H3,2025-08-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00486,H3,2025-08-11,Cracker Barrel,40.06,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00487,H3,2025-08-11,Michaels,47.79,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00488,H3,2025-08-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00489,H3,2025-08-12,Publix,113.61,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00490,H3,2025-08-13,Costco,168.17,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00491,H3,2025-08-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00492,H3,2025-08-15,Amazon.com,84.45,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00493,H3,2025-08-15,Publix,117.18,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00494,H3,2025-08-16,Florida Power & Light,221.52,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00495,H3,2025-08-17,Costco Gas,53.65,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00496,H3,2025-08-17,Carrabba's Italian Grill,119.97,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00497,H3,2025-08-18,Costco,277.08,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00498,H3,2025-08-19,Carrabba's Italian Grill,37.23,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00499,H3,2025-08-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00500,H3,2025-08-19,Sprouts Farmers Market,92.11,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00501,H3,2025-08-21,Walgreens Pharmacy,40.10,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00502,H3,2025-08-22,Costco,274.10,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00503,H3,2025-08-22,Payment - Thank You,-1561.47,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00504,H3,2025-08-22,Payment - Thank You,-2787.22,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00505,H3,2025-08-22,Payment - Thank You,-1496.65,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00506,H3,2025-08-22,Publix,94.42,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00507,H3,2025-08-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00508,H3,2025-08-23,Ocean Prime,144.50,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00509,H3,2025-08-23,Dr. Patel Family Medicine,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00510,H3,2025-08-25,Costco Gas,47.54,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00511,H3,2025-08-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00512,H3,2025-08-26,Sprouts Farmers Market,105.87,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00513,H3,2025-08-27,Costco Gas,47.61,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00514,H3,2025-08-27,Interest Charge on Purchases,84.96,Fees & Interest,Interest,Discover it Cash Back ••0457,Discover,0457,Robert,false,interest
+H3-00515,H3,2025-08-28,Shell,54.86,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00516,H3,2025-08-28,Local Diner,58.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00517,H3,2025-08-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00518,H3,2025-08-29,Publix,78.23,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00519,H3,2025-08-30,Wawa,42.63,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00520,H3,2025-08-30,Ocean Prime,111.51,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00521,H3,2025-09-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00522,H3,2025-09-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00523,H3,2025-09-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00524,H3,2025-09-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00525,H3,2025-09-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00526,H3,2025-09-02,Publix,98.62,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00527,H3,2025-09-04,The Tampa Bay Times,34.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00528,H3,2025-09-05,Amazon.com,58.97,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00529,H3,2025-09-05,Publix,58.32,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00530,H3,2025-09-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00531,H3,2025-09-06,Shell,38.02,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00532,H3,2025-09-08,Costco,179.85,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00533,H3,2025-09-08,Wawa,37.97,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00534,H3,2025-09-08,Amazon.com,44.85,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00535,H3,2025-09-08,Reader's Digest,44.98,Subscriptions,News & Magazines,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00536,H3,2025-09-08,Walgreens Pharmacy,32.43,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00537,H3,2025-09-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00538,H3,2025-09-09,Sprouts Farmers Market,100.02,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00539,H3,2025-09-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00540,H3,2025-09-11,Wawa,54.57,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00541,H3,2025-09-11,Carrabba's Italian Grill,32.25,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00542,H3,2025-09-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00543,H3,2025-09-12,Costco Gas,40.78,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00544,H3,2025-09-12,Cracker Barrel,29.81,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00545,H3,2025-09-12,Coastal Smiles Dentistry,35.00,Healthcare,Dental,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00546,H3,2025-09-12,Publix,55.82,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00547,H3,2025-09-13,Lowe's,84.37,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00548,H3,2025-09-13,Columbia Restaurant,93.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00549,H3,2025-09-13,Amazon.com,61.67,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00550,H3,2025-09-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00551,H3,2025-09-16,Florida Power & Light,194.58,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00552,H3,2025-09-16,Sprouts Farmers Market,57.83,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00553,H3,2025-09-17,Shell,57.05,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00554,H3,2025-09-17,Gulf Coast Cardiology,35.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00555,H3,2025-09-18,Amazon.com,51.52,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00556,H3,2025-09-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00557,H3,2025-09-19,Sprouts Farmers Market,84.37,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00558,H3,2025-09-20,Amazon.com,-44.85,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00559,H3,2025-09-21,Costco,206.49,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00560,H3,2025-09-21,Walgreens Pharmacy,32.28,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00561,H3,2025-09-21,Amazon.com,27.55,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00562,H3,2025-09-22,Costco Gas,56.10,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00563,H3,2025-09-22,Payment - Thank You,-2046.82,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00564,H3,2025-09-22,Payment - Thank You,-3370.69,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00565,H3,2025-09-22,Payment - Thank You,-1637.65,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00566,H3,2025-09-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00567,H3,2025-09-23,Sprouts Farmers Market,110.96,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00568,H3,2025-09-24,Bonefish Grill,28.41,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00569,H3,2025-09-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00570,H3,2025-09-26,Publix,91.88,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00571,H3,2025-09-27,Costco,277.97,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00572,H3,2025-09-27,Interest Charge on Purchases,42.48,Fees & Interest,Interest,Discover it Cash Back ••0457,Discover,0457,Robert,false,interest
+H3-00573,H3,2025-09-28,Amazon.com,61.37,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00574,H3,2025-09-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00575,H3,2025-09-29,Amazon.com,20.39,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00576,H3,2025-09-30,Carrabba's Italian Grill,63.35,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00577,H3,2025-10-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00578,H3,2025-10-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00579,H3,2025-10-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00580,H3,2025-10-01,Local Diner,31.30,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00581,H3,2025-10-02,Norton 360 Deluxe,129.99,Subscriptions,Software,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00582,H3,2025-10-02,Shell,36.48,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00583,H3,2025-10-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00584,H3,2025-10-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00585,H3,2025-10-03,Costco Gas,53.46,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00586,H3,2025-10-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00587,H3,2025-10-05,Carrabba's Italian Grill,64.48,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00588,H3,2025-10-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00589,H3,2025-10-06,Wawa,41.22,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00590,H3,2025-10-06,Amazon.com,45.68,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00591,H3,2025-10-07,Amazon.com,66.60,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00592,H3,2025-10-07,Publix,95.19,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00593,H3,2025-10-08,Walgreens Pharmacy,34.31,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00594,H3,2025-10-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00595,H3,2025-10-10,Publix,138.36,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00596,H3,2025-10-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00597,H3,2025-10-11,Wawa,36.00,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00598,H3,2025-10-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00599,H3,2025-10-12,Shell,37.62,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00600,H3,2025-10-12,Columbia Restaurant,64.22,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00601,H3,2025-10-14,Costco Gas,43.75,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00602,H3,2025-10-14,Carrabba's Italian Grill,32.49,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00603,H3,2025-10-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00604,H3,2025-10-14,Publix,105.92,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00605,H3,2025-10-16,Costco Gas,38.13,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00606,H3,2025-10-16,Bonefish Grill,37.36,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00607,H3,2025-10-16,Florida Power & Light,147.77,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00608,H3,2025-10-17,Cracker Barrel,60.65,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00609,H3,2025-10-17,Publix,71.06,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00610,H3,2025-10-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00611,H3,2025-10-20,Cracker Barrel,51.62,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00612,H3,2025-10-21,Costco,147.19,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00613,H3,2025-10-21,Walgreens Pharmacy,35.24,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00614,H3,2025-10-21,Carrabba's Italian Grill,67.66,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00615,H3,2025-10-22,Payment - Thank You,-1929.23,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00616,H3,2025-10-22,Payment - Thank You,-2734.04,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00617,H3,2025-10-22,Amazon.com,-45.68,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00618,H3,2025-10-22,Payment - Thank You,-1444.27,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00619,H3,2025-10-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00620,H3,2025-10-24,Shell,43.96,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00621,H3,2025-10-24,Sprouts Farmers Market,95.35,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00622,H3,2025-10-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00623,H3,2025-10-25,Columbia Restaurant,74.50,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00624,H3,2025-10-26,Columbia Restaurant,74.24,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00625,H3,2025-10-27,Bonefish Grill,36.43,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00626,H3,2025-10-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00627,H3,2025-10-28,Publix,108.97,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00628,H3,2025-10-29,Panera Bread,33.27,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00629,H3,2025-10-31,Bonefish Grill,71.16,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00630,H3,2025-10-31,Sprouts Farmers Market,114.90,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00631,H3,2025-11-01,Lowe's,58.57,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00632,H3,2025-11-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00633,H3,2025-11-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00634,H3,2025-11-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00635,H3,2025-11-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00636,H3,2025-11-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00637,H3,2025-11-02,Carrabba's Italian Grill,78.01,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00638,H3,2025-11-03,Shell,56.27,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00639,H3,2025-11-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00640,H3,2025-11-04,Amazon.com,45.19,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00641,H3,2025-11-04,Sprouts Farmers Market,132.01,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00642,H3,2025-11-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00643,H3,2025-11-06,Panera Bread,65.71,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00644,H3,2025-11-07,Costco Gas,56.55,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00645,H3,2025-11-08,Costco,175.20,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00646,H3,2025-11-08,Walgreens Pharmacy,40.92,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00647,H3,2025-11-09,Ace Hardware,29.94,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00648,H3,2025-11-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00649,H3,2025-11-09,Ocean Prime,134.63,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00650,H3,2025-11-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00651,H3,2025-11-11,Amazon.com,14.04,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00652,H3,2025-11-11,Publix,65.94,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00653,H3,2025-11-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00654,H3,2025-11-13,Bay Area Dermatology,35.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00655,H3,2025-11-14,Bonefish Grill,47.46,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00656,H3,2025-11-14,Amazon.com,83.15,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00657,H3,2025-11-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00658,H3,2025-11-15,Carrabba's Italian Grill,138.24,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00659,H3,2025-11-16,Florida Power & Light,122.73,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00660,H3,2025-11-18,Sprouts Farmers Market,84.08,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00661,H3,2025-11-19,Panera Bread,32.99,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00662,H3,2025-11-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00663,H3,2025-11-20,Carrabba's Italian Grill,59.65,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00664,H3,2025-11-21,Walgreens Pharmacy,41.62,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00665,H3,2025-11-21,Panera Bread,57.43,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00666,H3,2025-11-21,Publix,121.12,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00667,H3,2025-11-22,Payment - Thank You,-1506.82,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00668,H3,2025-11-22,Wawa,56.85,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00669,H3,2025-11-22,Payment - Thank You,-748.37,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00670,H3,2025-11-22,Payment - Thank You,-1141.42,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00671,H3,2025-11-23,Home Depot,120.38,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00672,H3,2025-11-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00673,H3,2025-11-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00674,H3,2025-11-25,Publix,123.77,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00675,H3,2025-11-26,Cracker Barrel,46.49,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00676,H3,2025-11-27,Panera Bread,48.91,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00677,H3,2025-11-27,Amazon.com,45.99,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00678,H3,2025-11-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00679,H3,2025-11-28,Publix,123.60,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00680,H3,2025-11-29,Ace Hardware,25.70,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00681,H3,2025-11-29,Amazon.com,33.21,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00682,H3,2025-11-30,Amazon.com,56.02,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00683,H3,2025-12-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00684,H3,2025-12-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00685,H3,2025-12-01,UnitedHealthcare Medicare Supplement,186.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00686,H3,2025-12-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00687,H3,2025-12-02,SilverScript Part D Plan,38.40,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00688,H3,2025-12-02,Panera Bread,57.21,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00689,H3,2025-12-02,Amazon.com,50.69,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00690,H3,2025-12-02,Publix,139.46,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00691,H3,2025-12-03,Panera Bread,63.10,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00692,H3,2025-12-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00693,H3,2025-12-05,Amazon.com,24.24,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00694,H3,2025-12-05,Macy's,113.16,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00695,H3,2025-12-05,Sprouts Farmers Market,118.20,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00696,H3,2025-12-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00697,H3,2025-12-06,Columbia Restaurant,85.01,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00698,H3,2025-12-06,Barnes & Noble,144.55,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00699,H3,2025-12-06,Bealls,56.10,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00700,H3,2025-12-08,Walgreens Pharmacy,36.40,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00701,H3,2025-12-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00702,H3,2025-12-09,Amazon.com,18.48,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00703,H3,2025-12-09,Sprouts Farmers Market,110.48,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00704,H3,2025-12-10,Amazon.com,66.22,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00705,H3,2025-12-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00706,H3,2025-12-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00707,H3,2025-12-12,Costco,209.99,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00708,H3,2025-12-12,Costco Gas,56.90,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00709,H3,2025-12-12,Carrabba's Italian Grill,50.23,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00710,H3,2025-12-12,Publix,133.76,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00711,H3,2025-12-14,Carrabba's Italian Grill,126.49,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00712,H3,2025-12-14,Barnes & Noble,65.36,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00713,H3,2025-12-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00714,H3,2025-12-14,Target,118.77,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00715,H3,2025-12-15,Shell,51.45,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00716,H3,2025-12-15,Cracker Barrel,31.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00717,H3,2025-12-15,Amazon.com,13.41,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00718,H3,2025-12-16,Costco Gas,48.88,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00719,H3,2025-12-16,Amazon.com,-50.69,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-00720,H3,2025-12-16,Florida Power & Light,125.36,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00721,H3,2025-12-16,Publix,98.73,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00722,H3,2025-12-17,Local Diner,69.95,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00723,H3,2025-12-17,Amazon.com,72.11,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00724,H3,2025-12-18,Panera Bread,31.23,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00725,H3,2025-12-18,Amazon.com,60.30,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00726,H3,2025-12-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00727,H3,2025-12-19,Publix,126.74,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00728,H3,2025-12-19,Publix,132.44,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00729,H3,2025-12-19,Publix,132.44,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00730,H3,2025-12-20,Carrabba's Italian Grill,124.28,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00731,H3,2025-12-21,Walgreens Pharmacy,40.28,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00732,H3,2025-12-21,Columbia Restaurant,66.48,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00733,H3,2025-12-21,Delta Air Lines,899.68,Travel,Airfare,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00734,H3,2025-12-21,Amazon.com,64.85,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00735,H3,2025-12-22,Payment - Thank You,-1484.86,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00736,H3,2025-12-22,Panera Bread,62.14,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00737,H3,2025-12-22,Payment - Thank You,-758.51,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00738,H3,2025-12-22,Payment - Thank You,-1289.76,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00739,H3,2025-12-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00740,H3,2025-12-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00741,H3,2025-12-26,Carrabba's Italian Grill,51.09,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00742,H3,2025-12-26,Sprouts Farmers Market,109.02,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00743,H3,2025-12-27,Amazon.com,25.84,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00744,H3,2025-12-28,Ocean Prime,61.46,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00745,H3,2025-12-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00746,H3,2025-12-29,Bonefish Grill,39.05,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00747,H3,2025-12-30,Sprouts Farmers Market,106.75,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00748,H3,2025-12-31,First Watch,68.62,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00749,H3,2025-12-31,Amazon.com,77.93,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00750,H3,2026-01-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00751,H3,2026-01-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00752,H3,2026-01-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00753,H3,2026-01-01,Carrabba's Italian Grill,62.08,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00754,H3,2026-01-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00755,H3,2026-01-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00756,H3,2026-01-02,Cracker Barrel,59.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00757,H3,2026-01-02,Publix,77.71,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00758,H3,2026-01-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00759,H3,2026-01-04,Amazon.com,83.77,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00760,H3,2026-01-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00761,H3,2026-01-06,Panera Bread,42.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00762,H3,2026-01-06,Sprouts Farmers Market,104.12,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00763,H3,2026-01-07,Barnes & Noble,28.68,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00764,H3,2026-01-08,Walgreens Pharmacy,54.51,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00765,H3,2026-01-09,Shell,49.38,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00766,H3,2026-01-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00767,H3,2026-01-09,Publix,101.17,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00768,H3,2026-01-10,Lowe's,55.52,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00769,H3,2026-01-10,Columbia Restaurant,130.37,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00770,H3,2026-01-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00771,H3,2026-01-11,Ace Hardware,73.19,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00772,H3,2026-01-11,Costco,176.29,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00773,H3,2026-01-11,Amazon.com,23.49,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00774,H3,2026-01-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00775,H3,2026-01-12,Panera Bread,29.79,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00776,H3,2026-01-13,Wawa,43.97,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00777,H3,2026-01-13,Publix,63.88,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00778,H3,2026-01-14,Bonefish Grill,40.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00779,H3,2026-01-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00780,H3,2026-01-16,Florida Power & Light,121.73,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00781,H3,2026-01-16,Publix,84.41,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00782,H3,2026-01-17,Lukas Nursery,45.40,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00783,H3,2026-01-18,Home Depot,96.12,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00784,H3,2026-01-18,Columbia Restaurant,103.87,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00785,H3,2026-01-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00786,H3,2026-01-20,Local Diner,66.08,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00787,H3,2026-01-20,Publix,106.74,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00788,H3,2026-01-21,Walgreens Pharmacy,43.25,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00789,H3,2026-01-22,Payment - Thank You,-1271.28,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00790,H3,2026-01-22,Payment - Thank You,-1936.54,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00791,H3,2026-01-22,Amazon.com,69.48,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00792,H3,2026-01-22,Payment - Thank You,-2454.09,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00793,H3,2026-01-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00794,H3,2026-01-23,Publix,90.90,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00795,H3,2026-01-24,Costco,127.00,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00796,H3,2026-01-24,Amazon.com,78.00,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00797,H3,2026-01-25,Costco,157.03,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00798,H3,2026-01-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00799,H3,2026-01-25,Wawa,48.27,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00800,H3,2026-01-27,Shell,56.23,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00801,H3,2026-01-28,Shell,56.98,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00802,H3,2026-01-28,Bay Area Dermatology,20.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00803,H3,2026-01-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00804,H3,2026-01-29,Costco Gas,57.49,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00805,H3,2026-01-29,Panera Bread,45.46,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00806,H3,2026-01-30,Local Diner,29.52,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00807,H3,2026-01-30,Publix,134.83,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00808,H3,2026-02-01,Ace Hardware,32.52,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00809,H3,2026-02-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00810,H3,2026-02-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00811,H3,2026-02-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00812,H3,2026-02-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00813,H3,2026-02-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00814,H3,2026-02-03,Amazon.com,68.03,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00815,H3,2026-02-03,Publix,133.20,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00816,H3,2026-02-04,First Watch,43.61,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00817,H3,2026-02-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00818,H3,2026-02-05,First Watch,48.01,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00819,H3,2026-02-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00820,H3,2026-02-06,Carrabba's Italian Grill,63.95,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00821,H3,2026-02-06,Publix,132.58,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00822,H3,2026-02-08,Walgreens Pharmacy,57.13,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00823,H3,2026-02-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00824,H3,2026-02-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00825,H3,2026-02-11,Panera Bread,57.91,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00826,H3,2026-02-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00827,H3,2026-02-13,Local Diner,38.50,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00828,H3,2026-02-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00829,H3,2026-02-15,Amazon.com,63.59,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00830,H3,2026-02-16,Panera Bread,51.10,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00831,H3,2026-02-16,Amazon.com,27.50,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00832,H3,2026-02-16,Florida Power & Light,120.42,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00833,H3,2026-02-17,Amazon.com,27.92,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00834,H3,2026-02-17,Publix,115.52,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00835,H3,2026-02-18,Bright Smile Dental Implants,3850.00,Healthcare,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00836,H3,2026-02-19,Carrabba's Italian Grill,42.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00837,H3,2026-02-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00838,H3,2026-02-19,Amazon.com,40.13,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00839,H3,2026-02-20,Cracker Barrel,68.98,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00840,H3,2026-02-20,Amazon.com,38.49,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00841,H3,2026-02-20,McAfee Total Protection,119.99,Subscriptions,Software,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00842,H3,2026-02-20,Sprouts Farmers Market,62.39,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00843,H3,2026-02-21,Lowe's,33.51,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00844,H3,2026-02-21,Walgreens Pharmacy,39.66,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00845,H3,2026-02-22,Payment - Thank You,-1995.30,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00846,H3,2026-02-22,Ocean Prime,61.06,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00847,H3,2026-02-22,Payment - Thank You,-658.51,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00848,H3,2026-02-22,Payment - Thank You,-1406.41,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00849,H3,2026-02-23,Shell,38.15,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00850,H3,2026-02-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00851,H3,2026-02-24,Sprouts Farmers Market,99.07,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00852,H3,2026-02-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00853,H3,2026-02-26,Costco,135.61,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00854,H3,2026-02-26,Carrabba's Italian Grill,55.03,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00855,H3,2026-02-26,Amazon.com,19.45,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00856,H3,2026-02-27,Gulf Coast Cardiology,35.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00857,H3,2026-02-27,Publix,68.42,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00858,H3,2026-02-28,Columbia Restaurant,88.27,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00859,H3,2026-02-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00860,H3,2026-03-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00861,H3,2026-03-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00862,H3,2026-03-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00863,H3,2026-03-01,Wawa,39.70,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00864,H3,2026-03-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00865,H3,2026-03-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00866,H3,2026-03-02,Wawa,49.75,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00867,H3,2026-03-02,Target,86.52,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00868,H3,2026-03-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00869,H3,2026-03-04,Amazon.com,54.05,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00870,H3,2026-03-04,Barnes & Noble,58.76,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00871,H3,2026-03-05,First Watch,56.97,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00872,H3,2026-03-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00873,H3,2026-03-06,Sprouts Farmers Market,74.52,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00874,H3,2026-03-08,Walgreens Pharmacy,55.94,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00875,H3,2026-03-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00876,H3,2026-03-10,Shell,40.29,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00877,H3,2026-03-10,Sprouts Farmers Market,68.33,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00878,H3,2026-03-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00879,H3,2026-03-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00880,H3,2026-03-12,Costco,247.50,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00881,H3,2026-03-12,Amazon.com,61.70,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00882,H3,2026-03-12,Barnes & Noble,49.93,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00883,H3,2026-03-12,Coastal Smiles Dentistry,35.00,Healthcare,Dental,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00884,H3,2026-03-13,Shell,55.95,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00885,H3,2026-03-13,Sprouts Farmers Market,88.15,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00886,H3,2026-03-14,Lukas Nursery,86.65,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00887,H3,2026-03-14,Shell,53.72,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00888,H3,2026-03-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00889,H3,2026-03-15,Lukas Nursery,93.08,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00890,H3,2026-03-15,State Farm Homeowners,2390.00,Insurance,Home,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00891,H3,2026-03-16,Costco,136.73,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00892,H3,2026-03-16,Florida Power & Light,112.42,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00893,H3,2026-03-17,Panera Bread,31.30,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00894,H3,2026-03-17,Amazon.com,15.88,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00895,H3,2026-03-17,Publix,64.24,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00896,H3,2026-03-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00897,H3,2026-03-20,Amazon.com,59.14,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00898,H3,2026-03-20,Publix,134.18,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00899,H3,2026-03-21,Walgreens Pharmacy,40.21,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00900,H3,2026-03-21,Gulf Coast Cardiology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00901,H3,2026-03-22,Payment - Thank You,-5038.63,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00902,H3,2026-03-22,Payment - Thank You,-667.94,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00903,H3,2026-03-22,Amazon.com,66.10,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00904,H3,2026-03-22,Payment - Thank You,-1391.82,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00905,H3,2026-03-23,Wawa,47.79,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00906,H3,2026-03-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00907,H3,2026-03-23,Carrabba's Italian Grill,50.99,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00908,H3,2026-03-24,Publix,123.81,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00909,H3,2026-03-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00910,H3,2026-03-26,Cracker Barrel,34.78,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00911,H3,2026-03-27,Wawa,56.62,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00912,H3,2026-03-27,Sprouts Farmers Market,97.84,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00913,H3,2026-03-28,Columbia Restaurant,135.08,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00914,H3,2026-03-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00915,H3,2026-03-30,Costco,175.75,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00916,H3,2026-03-30,Royal Caribbean,4218.00,Travel,Cruise,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00917,H3,2026-03-31,Wawa,50.42,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00918,H3,2026-03-31,Cracker Barrel,44.61,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00919,H3,2026-03-31,Publix,109.94,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00920,H3,2026-04-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00921,H3,2026-04-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00922,H3,2026-04-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00923,H3,2026-04-01,Cracker Barrel,52.02,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00924,H3,2026-04-01,Barnes & Noble,26.18,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00925,H3,2026-04-02,Shell,48.42,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00926,H3,2026-04-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00927,H3,2026-04-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00928,H3,2026-04-02,Cracker Barrel,67.25,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00929,H3,2026-04-03,Publix,81.61,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00930,H3,2026-04-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00931,H3,2026-04-05,Carrabba's Italian Grill,129.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00932,H3,2026-04-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00933,H3,2026-04-07,Amazon.com,21.72,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00934,H3,2026-04-07,Publix,55.29,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00935,H3,2026-04-08,Walgreens Pharmacy,51.82,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00936,H3,2026-04-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00937,H3,2026-04-09,Panera Bread,33.28,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00938,H3,2026-04-09,Amazon.com,81.46,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00939,H3,2026-04-10,H&R Block,299.00,Services,Tax Preparation,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00940,H3,2026-04-10,Wawa,51.84,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00941,H3,2026-04-10,Cracker Barrel,69.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00942,H3,2026-04-10,Amazon.com,76.51,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00943,H3,2026-04-10,Publix,126.99,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00944,H3,2026-04-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00945,H3,2026-04-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00946,H3,2026-04-12,Shell,39.17,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00947,H3,2026-04-13,Amazon.com,26.16,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00948,H3,2026-04-14,Carrabba's Italian Grill,51.79,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00949,H3,2026-04-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00950,H3,2026-04-14,Publix,68.84,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00951,H3,2026-04-15,Bonefish Grill,55.07,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00952,H3,2026-04-16,Carrabba's Italian Grill,32.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00953,H3,2026-04-16,Florida Power & Light,109.58,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00954,H3,2026-04-17,Sprouts Farmers Market,61.65,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00955,H3,2026-04-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00956,H3,2026-04-19,Dr. Patel Family Medicine,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00957,H3,2026-04-21,Walgreens Pharmacy,28.19,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00958,H3,2026-04-21,Carrabba's Italian Grill,35.13,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00959,H3,2026-04-21,Publix,127.51,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00960,H3,2026-04-22,Payment - Thank You,-4473.34,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-00961,H3,2026-04-22,Payment - Thank You,-4620.72,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-00962,H3,2026-04-22,Payment - Thank You,-1629.44,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-00963,H3,2026-04-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00964,H3,2026-04-23,First Watch,39.93,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00965,H3,2026-04-24,Carrabba's Italian Grill,43.73,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00966,H3,2026-04-24,Amazon.com,56.50,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00967,H3,2026-04-24,Sprouts Farmers Market,110.51,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00968,H3,2026-04-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00969,H3,2026-04-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00970,H3,2026-04-28,Publix,110.31,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00971,H3,2026-04-29,Carrabba's Italian Grill,46.31,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00972,H3,2026-04-30,Local Diner,39.88,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00973,H3,2026-04-30,Amazon.com,12.50,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00974,H3,2026-05-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00975,H3,2026-05-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00976,H3,2026-05-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00977,H3,2026-05-01,Bonefish Grill,69.69,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00978,H3,2026-05-01,Sprouts Farmers Market,135.32,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00979,H3,2026-05-02,Ace Hardware,33.62,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00980,H3,2026-05-02,Costco,218.15,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00981,H3,2026-05-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00982,H3,2026-05-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-00983,H3,2026-05-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-00984,H3,2026-05-05,Publix,64.43,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00985,H3,2026-05-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00986,H3,2026-05-08,Bonefish Grill,42.56,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00987,H3,2026-05-08,Sprouts Farmers Market,87.79,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00988,H3,2026-05-08,Walgreens Pharmacy,51.33,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00989,H3,2026-05-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00990,H3,2026-05-09,Columbia Restaurant,136.30,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00991,H3,2026-05-09,Amazon.com,38.13,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00992,H3,2026-05-10,Costco Gas,42.52,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-00993,H3,2026-05-10,Ocean Prime,88.55,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00994,H3,2026-05-10,Amazon.com,32.32,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00995,H3,2026-05-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-00996,H3,2026-05-11,Bonefish Grill,47.27,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-00997,H3,2026-05-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-00998,H3,2026-05-12,Amazon.com,19.62,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-00999,H3,2026-05-12,Sprouts Farmers Market,133.73,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01000,H3,2026-05-13,Amazon.com,37.05,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01001,H3,2026-05-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01002,H3,2026-05-15,Publix,97.14,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01003,H3,2026-05-16,Wawa,38.72,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01004,H3,2026-05-16,Florida Power & Light,147.38,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01005,H3,2026-05-17,Lowe's,38.90,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01006,H3,2026-05-18,Wawa,56.80,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01007,H3,2026-05-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01008,H3,2026-05-19,Amazon.com,-38.13,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01009,H3,2026-05-19,Sprouts Farmers Market,66.97,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01010,H3,2026-05-21,Walgreens Pharmacy,30.78,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01011,H3,2026-05-22,Payment - Thank You,-1375.80,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01012,H3,2026-05-22,Payment - Thank You,-744.73,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01013,H3,2026-05-22,Payment - Thank You,-1418.13,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01014,H3,2026-05-22,Publix,61.46,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01015,H3,2026-05-23,Lukas Nursery,56.50,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01016,H3,2026-05-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01017,H3,2026-05-24,Ace Hardware,113.36,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01018,H3,2026-05-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01019,H3,2026-05-25,Local Diner,34.30,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01020,H3,2026-05-26,Sprouts Farmers Market,71.37,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01021,H3,2026-05-27,Wawa,55.55,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01022,H3,2026-05-27,Panera Bread,71.84,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01023,H3,2026-05-28,Carrabba's Italian Grill,39.88,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01024,H3,2026-05-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01025,H3,2026-05-29,Sprouts Farmers Market,97.35,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01026,H3,2026-05-31,Shell,41.72,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01027,H3,2026-05-31,Ocean Prime,137.65,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01028,H3,2026-06-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01029,H3,2026-06-01,Shell,46.82,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01030,H3,2026-06-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01031,H3,2026-06-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01032,H3,2026-06-01,First Watch,58.75,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01033,H3,2026-06-01,Dr. Patel Family Medicine,35.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01034,H3,2026-06-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01035,H3,2026-06-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01036,H3,2026-06-02,Publix,83.95,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01037,H3,2026-06-03,Panera Bread,43.44,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01038,H3,2026-06-03,TECHSUPPORT-ONLINE.NET,489.99,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01039,H3,2026-06-03,WEB*VERIFY SVC,1.00,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01040,H3,2026-06-04,Local Diner,60.95,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01041,H3,2026-06-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01042,H3,2026-06-05,Amazon Prime,139.00,Subscriptions,Memberships,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01043,H3,2026-06-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01044,H3,2026-06-06,LensCrafters,292.52,Healthcare,Vision,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01045,H3,2026-06-07,Ace Hardware,52.90,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01046,H3,2026-06-07,Carrabba's Italian Grill,64.69,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01047,H3,2026-06-08,Costco,205.53,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01048,H3,2026-06-08,Walgreens Pharmacy,44.91,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01049,H3,2026-06-09,Shell,46.14,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01050,H3,2026-06-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01051,H3,2026-06-09,Publix,79.48,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01052,H3,2026-06-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01053,H3,2026-06-11,Wawa,35.54,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01054,H3,2026-06-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01055,H3,2026-06-12,Publix,68.83,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01056,H3,2026-06-13,Home Depot,126.50,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01057,H3,2026-06-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01058,H3,2026-06-16,Florida Power & Light,194.82,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01059,H3,2026-06-16,Publix,123.36,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01060,H3,2026-06-17,Wawa,42.19,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01061,H3,2026-06-17,TECHSUPPORT-ONLINE.NET,-489.99,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01062,H3,2026-06-18,Panera Bread,59.47,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01063,H3,2026-06-19,Cracker Barrel,44.92,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01064,H3,2026-06-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01065,H3,2026-06-19,Publix,62.20,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01066,H3,2026-06-21,Walgreens Pharmacy,25.80,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01067,H3,2026-06-22,Payment - Thank You,-1635.80,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01068,H3,2026-06-22,Payment - Thank You,-717.03,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01069,H3,2026-06-22,Payment - Thank You,-1266.25,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01070,H3,2026-06-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01071,H3,2026-06-23,Publix,97.46,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01072,H3,2026-06-25,Costco,273.58,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01073,H3,2026-06-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01074,H3,2026-06-26,Panera Bread,39.58,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01075,H3,2026-06-27,Ace Hardware,31.47,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01076,H3,2026-06-27,Carrabba's Italian Grill,74.33,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01077,H3,2026-06-28,Wawa,53.02,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01078,H3,2026-06-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01079,H3,2026-06-30,Bonefish Grill,67.45,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01080,H3,2026-06-30,Publix,56.17,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01081,H3,2026-07-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01082,H3,2026-07-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01083,H3,2026-07-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01084,H3,2026-07-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01085,H3,2026-07-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01086,H3,2026-07-02,Bonefish Grill,54.92,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01087,H3,2026-07-03,Sprouts Farmers Market,100.54,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01088,H3,2026-07-04,Ocean Prime,62.87,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01089,H3,2026-07-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01090,H3,2026-07-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01091,H3,2026-07-06,Amazon.com,52.79,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01092,H3,2026-07-07,Shell,42.49,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01093,H3,2026-07-07,Local Diner,37.57,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01094,H3,2026-07-07,Publix,63.74,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01095,H3,2026-07-08,Walgreens Pharmacy,38.16,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01096,H3,2026-07-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01097,H3,2026-07-09,First Watch,58.25,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01098,H3,2026-07-10,Local Diner,60.34,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01099,H3,2026-07-10,Publix,132.57,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01100,H3,2026-07-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01101,H3,2026-07-11,Costco Gas,40.80,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01102,H3,2026-07-11,Home Depot,35.28,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01103,H3,2026-07-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01104,H3,2026-07-12,Wawa,39.49,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01105,H3,2026-07-14,Panera Bread,54.18,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01106,H3,2026-07-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01107,H3,2026-07-14,Publix,126.01,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01108,H3,2026-07-15,Shell,48.49,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01109,H3,2026-07-15,Cracker Barrel,63.96,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01110,H3,2026-07-16,Panera Bread,34.33,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01111,H3,2026-07-16,Florida Power & Light,227.25,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01112,H3,2026-07-17,Cracker Barrel,37.13,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01113,H3,2026-07-17,Amazon.com,25.34,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01114,H3,2026-07-17,Publix,99.06,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01115,H3,2026-07-18,Costco,191.95,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01116,H3,2026-07-18,Columbia Restaurant,106.60,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01117,H3,2026-07-18,Amazon.com,65.51,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01118,H3,2026-07-19,Ocean Prime,103.66,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01119,H3,2026-07-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01120,H3,2026-07-20,Amazon.com,47.86,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01121,H3,2026-07-21,Shell,54.44,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01122,H3,2026-07-21,Walgreens Pharmacy,42.76,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01123,H3,2026-07-21,Panera Bread,68.04,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01124,H3,2026-07-21,Amazon.com,-52.79,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01125,H3,2026-07-21,Publix,57.86,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01126,H3,2026-07-22,Payment - Thank You,-2141.19,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01127,H3,2026-07-22,Bonefish Grill,65.32,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01128,H3,2026-07-22,Payment - Thank You,-562.57,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01129,H3,2026-07-22,Payment - Thank You,-1149.17,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01130,H3,2026-07-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01131,H3,2026-07-23,Amazon.com,39.03,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01132,H3,2026-07-24,Panera Bread,48.15,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01133,H3,2026-07-24,Publix,69.13,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01134,H3,2026-07-25,Home Depot,91.70,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01135,H3,2026-07-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01136,H3,2026-07-27,Amazon.com,65.04,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01137,H3,2026-07-28,Bealls,15.38,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01138,H3,2026-07-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01139,H3,2026-07-28,Sprouts Farmers Market,118.17,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01140,H3,2026-07-29,Wawa,41.16,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01141,H3,2026-07-29,Amazon.com,-25.34,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01142,H3,2026-07-30,Costco,217.47,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01143,H3,2026-08-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01144,H3,2026-08-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01145,H3,2026-08-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01146,H3,2026-08-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01147,H3,2026-08-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01148,H3,2026-08-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01149,H3,2026-08-04,Publix,78.56,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01150,H3,2026-08-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01151,H3,2026-08-06,Amazon.com,35.92,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01152,H3,2026-08-07,Publix,74.64,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01153,H3,2026-08-08,Columbia Restaurant,135.91,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01154,H3,2026-08-08,Amazon.com,52.81,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01155,H3,2026-08-08,Walgreens Pharmacy,48.37,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01156,H3,2026-08-09,Lowe's,84.78,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01157,H3,2026-08-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01158,H3,2026-08-10,Costco,245.93,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01159,H3,2026-08-10,Bonefish Grill,46.77,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01160,H3,2026-08-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01161,H3,2026-08-11,Sprouts Farmers Market,75.28,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01162,H3,2026-08-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01163,H3,2026-08-12,Bonefish Grill,71.85,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01164,H3,2026-08-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01165,H3,2026-08-14,Sprouts Farmers Market,106.76,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01166,H3,2026-08-15,Home Depot,109.94,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01167,H3,2026-08-15,Amazon.com,53.34,Gifts & Donations,Gifts,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01168,H3,2026-08-16,Amazon.com,62.30,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01169,H3,2026-08-16,Florida Power & Light,235.84,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01170,H3,2026-08-17,Shell,49.96,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01171,H3,2026-08-17,Bonefish Grill,41.63,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01172,H3,2026-08-18,Amazon.com,77.30,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01173,H3,2026-08-18,Sprouts Farmers Market,137.07,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01174,H3,2026-08-19,AT&T Internet,75.00,Bills & Utilities,Internet,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01175,H3,2026-08-19,Cracker Barrel,49.85,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01176,H3,2026-08-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01177,H3,2026-08-20,Amazon.com,62.74,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01178,H3,2026-08-21,Walgreens Pharmacy,38.32,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01179,H3,2026-08-21,Publix,104.87,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01180,H3,2026-08-22,Costco Gas,47.52,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01181,H3,2026-08-22,Payment - Thank You,-1755.21,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01182,H3,2026-08-22,Payment - Thank You,-904.31,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01183,H3,2026-08-22,Payment - Thank You,-1428.30,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01184,H3,2026-08-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01185,H3,2026-08-23,Amazon.com,54.49,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01186,H3,2026-08-24,Panera Bread,37.40,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01187,H3,2026-08-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01188,H3,2026-08-25,Cracker Barrel,63.21,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01189,H3,2026-08-25,Publix,71.33,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01190,H3,2026-08-26,Local Diner,50.74,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01191,H3,2026-08-28,Shell,41.20,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01192,H3,2026-08-28,Local Diner,29.06,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01193,H3,2026-08-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01194,H3,2026-08-30,Columbia Restaurant,80.57,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01195,H3,2026-08-31,Amazon.com,41.29,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01196,H3,2026-09-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01197,H3,2026-09-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01198,H3,2026-09-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01199,H3,2026-09-01,Barnes & Noble,41.21,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01200,H3,2026-09-01,Sprouts Farmers Market,108.10,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01201,H3,2026-09-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01202,H3,2026-09-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01203,H3,2026-09-02,Bonefish Grill,55.67,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01204,H3,2026-09-03,First Watch,55.99,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01205,H3,2026-09-04,Bonefish Grill,63.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01206,H3,2026-09-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01207,H3,2026-09-04,Publix,135.94,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01208,H3,2026-09-06,Costco,182.62,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01209,H3,2026-09-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01210,H3,2026-09-07,First Watch,42.48,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01211,H3,2026-09-08,Bonefish Grill,59.52,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01212,H3,2026-09-08,Publix,59.47,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01213,H3,2026-09-08,Reader's Digest,44.98,Subscriptions,News & Magazines,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01214,H3,2026-09-08,Walgreens Pharmacy,56.43,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01215,H3,2026-09-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01216,H3,2026-09-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01217,H3,2026-09-11,Amazon.com,19.85,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01218,H3,2026-09-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01219,H3,2026-09-12,Carrabba's Italian Grill,149.30,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01220,H3,2026-09-12,Coastal Smiles Dentistry,35.00,Healthcare,Dental,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01221,H3,2026-09-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01222,H3,2026-09-15,Bonefish Grill,37.46,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01223,H3,2026-09-16,Carrabba's Italian Grill,37.48,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01224,H3,2026-09-16,Florida Power & Light,228.01,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01225,H3,2026-09-16,Gulf Coast Cardiology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01226,H3,2026-09-18,Sprouts Farmers Market,93.45,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01227,H3,2026-09-19,AT&T Internet,75.00,Bills & Utilities,Internet,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01228,H3,2026-09-19,Ace Hardware,126.30,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01229,H3,2026-09-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01230,H3,2026-09-20,Costco,232.88,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01231,H3,2026-09-21,Walgreens Pharmacy,30.31,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01232,H3,2026-09-21,Amazon.com,21.24,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01233,H3,2026-09-22,Payment - Thank You,-1601.83,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01234,H3,2026-09-22,Carrabba's Italian Grill,40.68,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01235,H3,2026-09-22,Payment - Thank You,-655.98,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01236,H3,2026-09-22,Payment - Thank You,-1535.90,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01237,H3,2026-09-22,Sprouts Farmers Market,115.12,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01238,H3,2026-09-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01239,H3,2026-09-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01240,H3,2026-09-25,Amazon.com,33.18,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01241,H3,2026-09-25,Publix,139.19,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01242,H3,2026-09-26,Carrabba's Italian Grill,70.41,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01243,H3,2026-09-27,Lukas Nursery,119.75,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01244,H3,2026-09-27,Columbia Restaurant,124.76,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01245,H3,2026-09-28,Amazon.com,83.59,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01246,H3,2026-09-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01247,H3,2026-09-29,Sprouts Farmers Market,135.28,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01248,H3,2026-09-30,Cracker Barrel,63.35,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01249,H3,2026-10-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01250,H3,2026-10-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01251,H3,2026-10-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01252,H3,2026-10-02,Norton 360 Deluxe,139.99,Subscriptions,Software,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01253,H3,2026-10-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01254,H3,2026-10-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01255,H3,2026-10-02,Amazon.com,71.67,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01256,H3,2026-10-02,Publix,55.38,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01257,H3,2026-10-04,Ace Hardware,129.61,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01258,H3,2026-10-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01259,H3,2026-10-06,Costco,283.59,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01260,H3,2026-10-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01261,H3,2026-10-06,Publix,55.64,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01262,H3,2026-10-07,First Watch,42.82,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01263,H3,2026-10-07,Amazon.com,-21.24,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01264,H3,2026-10-08,First Watch,44.92,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01265,H3,2026-10-08,Amazon.com,-83.59,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund
+H3-01266,H3,2026-10-08,Walgreens Pharmacy,39.74,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01267,H3,2026-10-09,Costco Gas,43.24,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01268,H3,2026-10-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01269,H3,2026-10-09,Gulf Coast Cardiology,20.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01270,H3,2026-10-09,Publix,117.42,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01271,H3,2026-10-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01272,H3,2026-10-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01273,H3,2026-10-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01274,H3,2026-10-16,Florida Power & Light,145.98,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01275,H3,2026-10-17,Royal Caribbean Onboard Charges,612.35,Travel,Cruise,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01276,H3,2026-10-19,Wawa,53.36,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01277,H3,2026-10-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01278,H3,2026-10-20,Costco Gas,54.46,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01279,H3,2026-10-20,Amazon.com,67.71,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01280,H3,2026-10-20,Publix,132.44,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01281,H3,2026-10-21,Walgreens Pharmacy,31.58,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01282,H3,2026-10-22,Payment - Thank You,-1676.04,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01283,H3,2026-10-22,Shell,43.50,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01284,H3,2026-10-22,Bonefish Grill,52.22,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01285,H3,2026-10-22,Payment - Thank You,-849.62,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01286,H3,2026-10-22,Amazon.com,74.89,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01287,H3,2026-10-22,Payment - Thank You,-1563.03,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01288,H3,2026-10-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01289,H3,2026-10-24,Bealls,16.70,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01290,H3,2026-10-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01291,H3,2026-10-25,Carrabba's Italian Grill,61.36,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01292,H3,2026-10-25,Amazon.com,52.96,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01293,H3,2026-10-26,Wawa,42.32,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01294,H3,2026-10-26,Local Diner,35.44,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01295,H3,2026-10-27,Amazon.com,43.24,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01296,H3,2026-10-27,Publix,137.26,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01297,H3,2026-10-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01298,H3,2026-10-29,Amazon.com,33.56,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01299,H3,2026-11-01,Lowe's,35.73,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01300,H3,2026-11-01,Pinecrest Golf Club,180.00,Entertainment,Golf,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01301,H3,2026-11-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01302,H3,2026-11-01,UnitedHealthcare Medicare Supplement,203.00,Insurance,Medicare Supplement,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01303,H3,2026-11-01,Ocean Prime,95.23,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01304,H3,2026-11-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01305,H3,2026-11-02,SilverScript Part D Plan,44.10,Insurance,Prescription Plan,Bank of America Customized Cash ••2290,Bank of America,2290,Linda,true,purchase
+H3-01306,H3,2026-11-03,Shell,42.10,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01307,H3,2026-11-03,First Watch,56.86,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01308,H3,2026-11-03,Publix,111.50,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01309,H3,2026-11-04,The Tampa Bay Times,39.00,Subscriptions,News & Magazines,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01310,H3,2026-11-05,Panera Bread,62.53,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01311,H3,2026-11-06,Delta Dental,46.00,Insurance,Dental,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01312,H3,2026-11-06,Shell,55.79,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01313,H3,2026-11-07,Costco Gas,38.67,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01314,H3,2026-11-08,Lukas Nursery,83.53,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01315,H3,2026-11-08,Walgreens Pharmacy,48.56,Healthcare,Pharmacy,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01316,H3,2026-11-09,State Farm Auto,151.00,Insurance,Auto,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01317,H3,2026-11-09,Bonefish Grill,54.72,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01318,H3,2026-11-10,Publix,105.38,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01319,H3,2026-11-10,St. Jude Children's Research Hospital,25.00,Gifts & Donations,Charity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01320,H3,2026-11-12,Amazon Prime,14.99,Subscriptions,Memberships,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01321,H3,2026-11-12,Bay Area Dermatology,50.00,Healthcare,Doctor,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01322,H3,2026-11-13,First Watch,62.45,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01323,H3,2026-11-13,Sprouts Farmers Market,110.67,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01324,H3,2026-11-14,Lowe's,70.46,Home,Home & Garden,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01325,H3,2026-11-14,Consumer Cellular,55.00,Bills & Utilities,Mobile Phone,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01326,H3,2026-11-16,Amazon.com,49.14,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01327,H3,2026-11-16,Florida Power & Light,131.39,Bills & Utilities,Electricity,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01328,H3,2026-11-17,Amazon.com,75.86,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01329,H3,2026-11-17,Publix,115.98,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01330,H3,2026-11-18,Wawa,40.13,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01331,H3,2026-11-18,Cracker Barrel,59.58,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01332,H3,2026-11-19,Carrabba's Italian Grill,58.34,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01333,H3,2026-11-19,AT&T Internet,75.00,Bills & Utilities,Internet,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01334,H3,2026-11-19,Barnes & Noble,29.41,Shopping,Hobbies & Books,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01335,H3,2026-11-20,Local Diner,47.17,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01336,H3,2026-11-20,Sprouts Farmers Market,75.72,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01337,H3,2026-11-21,Walgreens Pharmacy,39.09,Healthcare,Pharmacy,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01338,H3,2026-11-22,Payment - Thank You,-1730.83,Card Payment,Payment,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,payment
+H3-01339,H3,2026-11-22,Payment - Thank You,-898.10,Card Payment,Payment,Discover it Cash Back ••0457,Discover,0457,Robert,false,payment
+H3-01340,H3,2026-11-22,Amazon.com,18.97,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01341,H3,2026-11-22,Payment - Thank You,-1122.75,Card Payment,Payment,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,payment
+H3-01342,H3,2026-11-23,AOL Advantage Plan,9.99,Subscriptions,Software,Discover it Cash Back ••0457,Discover,0457,Robert,true,purchase
+H3-01343,H3,2026-11-23,Amazon.com,52.79,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01344,H3,2026-11-24,Bonefish Grill,43.43,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01345,H3,2026-11-24,Publix,99.90,Groceries,Supermarket,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01346,H3,2026-11-25,SiriusXM,22.99,Subscriptions,Music,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,true,purchase
+H3-01347,H3,2026-11-26,Wawa,42.51,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01348,H3,2026-11-26,Local Diner,40.73,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01349,H3,2026-11-26,Amazon.com,76.26,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,purchase
+H3-01350,H3,2026-11-27,Costco,230.01,Groceries,Warehouse Club,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01351,H3,2026-11-28,Carrabba's Italian Grill,130.42,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01352,H3,2026-11-28,Netflix,7.99,Subscriptions,Streaming Video,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,true,purchase
+H3-01353,H3,2026-11-29,Shell,55.96,Transportation,Fuel,Bank of America Customized Cash ••2290,Bank of America,2290,Robert,false,purchase
+H3-01354,H3,2026-11-29,Columbia Restaurant,100.32,Dining,Restaurants,Discover it Cash Back ••0457,Discover,0457,Robert,false,purchase
+H3-01355,H3,2026-11-29,Amazon.com,-52.79,Shopping,Online,Wells Fargo Active Cash ••6614,Wells Fargo,6614,Linda,false,refund

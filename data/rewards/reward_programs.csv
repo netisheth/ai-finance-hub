@@ -1,0 +1,9 @@
+card_issuer,card_product,reward_unit,cents_per_point,terms_as_of,notes
+Chase,Freedom Unlimited,points,1.0,2026-12,"Ultimate Rewards points, valued at 1 cent (cash-back value). 5% on Chase Travel bookings left out: portal-only."
+American Express,Gold,points,1.0,2026-12,"Membership Rewards points, valued conservatively at 1 cent. Dining and Uber credits are not counted."
+Citi,Double Cash,cash,,2026-12,"2% total: 1% when you buy plus 1% when you pay."
+American Express,Blue Cash Preferred,cash,,2026-12,"Cash back paid as Reward Dollars."
+Capital One,Quicksilver,cash,,2026-12,
+Bank of America,Customized Cash,cash,,2026-12,"3% choice category is set to Gas in this sample. Edit the rule rows to change it."
+Wells Fargo,Active Cash,cash,,2026-12,
+Discover,it Cash Back,cash,,2026-12,"Rotating 5% categories assume the household activates each quarter."

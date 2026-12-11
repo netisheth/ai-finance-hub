@@ -1,0 +1,37 @@
+card_issuer,card_product,category,subcategory,merchant_contains,earn,period,cap_usd,cap_period,cap_group,note
+Chase,Freedom Unlimited,Dining,,,3,,,,,3x on dining
+Chase,Freedom Unlimited,Healthcare,Pharmacy,,3,,,,,3x at drugstores
+Chase,Freedom Unlimited,*,,,1.5,,,,,1.5x on everything else
+American Express,Gold,Dining,,,4,,50000,year,dining,"4x at restaurants, up to $50,000 a year"
+American Express,Gold,Groceries,Supermarket,,4,,25000,year,supermarket,"4x at US supermarkets (not warehouse clubs), up to $25,000 a year"
+American Express,Gold,Travel,Airfare,,3,,,,,3x on flights booked with the airline
+American Express,Gold,*,,,1,,,,,1x on everything else
+Citi,Double Cash,*,,,2,,,,,2% on everything
+American Express,Blue Cash Preferred,Groceries,Supermarket,,6,,6000,year,supermarket,"6% at US supermarkets (not warehouse clubs), up to $6,000 a year"
+American Express,Blue Cash Preferred,Subscriptions,Streaming Video,,6,,,,,6% on select US streaming
+American Express,Blue Cash Preferred,Transportation,Fuel|Public Transit|Rideshare,,3,,,,,"3% on gas, transit and rideshare"
+American Express,Blue Cash Preferred,*,,,1,,,,,1% on everything else
+Capital One,Quicksilver,*,,,1.5,,,,,1.5% on everything
+Bank of America,Customized Cash,Transportation,Fuel,,3,,2500,quarter,choice_grocery,"3% on gas (the chosen category), up to $2,500 a quarter shared with groceries"
+Bank of America,Customized Cash,Groceries,,,2,,2500,quarter,choice_grocery,"2% at grocery stores and wholesale clubs, shared $2,500 quarterly cap"
+Bank of America,Customized Cash,*,,,1,,,,,1% on everything else
+Wells Fargo,Active Cash,*,,,2,,,,,2% on everything
+Discover,it Cash Back,*,,Amazon|Target,5,2024Q4,1500,quarter,rotating,"5% at Amazon and Target (Q4 2024), up to $1,500 a quarter"
+Discover,it Cash Back,Dining,,,5,2025Q1,1500,quarter,rotating,"5% at restaurants (Q1 2025), up to $1,500 a quarter"
+Discover,it Cash Back,Home,Home Improvement,,5,2025Q1,1500,quarter,rotating,"5% at home improvement stores (Q1 2025)"
+Discover,it Cash Back,Subscriptions,Streaming Video,,5,2025Q1,1500,quarter,rotating,"5% on select streaming (Q1 2025)"
+Discover,it Cash Back,Groceries,,,5,2025Q2,1500,quarter,rotating,"5% at grocery stores and wholesale clubs (Q2 2025), up to $1,500 a quarter"
+Discover,it Cash Back,Subscriptions,Streaming Video,,5,2025Q2,1500,quarter,rotating,"5% on select streaming (Q2 2025)"
+Discover,it Cash Back,Transportation,Fuel|Public Transit,,5,2025Q3,1500,quarter,rotating,"5% on gas and transit (Q3 2025), up to $1,500 a quarter"
+Discover,it Cash Back,Bills & Utilities,,,5,2025Q3,1500,quarter,rotating,"5% on utilities (Q3 2025)"
+Discover,it Cash Back,*,,Amazon|Target,5,2025Q4,1500,quarter,rotating,"5% at Amazon and Target (Q4 2025), up to $1,500 a quarter"
+Discover,it Cash Back,Groceries,,,5,2026Q1,1500,quarter,rotating,"5% at grocery stores and wholesale clubs (Q1 2026), up to $1,500 a quarter"
+Discover,it Cash Back,Subscriptions,Streaming Video,,5,2026Q1,1500,quarter,rotating,"5% on select streaming (Q1 2026)"
+Discover,it Cash Back,Dining,,,5,2026Q2,1500,quarter,rotating,"5% at restaurants (Q2 2026), up to $1,500 a quarter"
+Discover,it Cash Back,Home,Home Improvement,,5,2026Q2,1500,quarter,rotating,"5% at home improvement stores (Q2 2026)"
+Discover,it Cash Back,Transportation,Fuel|Public Transit,,5,2026Q3,1500,quarter,rotating,"5% on gas and transit (Q3 2026, assumed: not confirmed), up to $1,500 a quarter"
+Discover,it Cash Back,Bills & Utilities,,,5,2026Q3,1500,quarter,rotating,"5% on utilities (Q3 2026, assumed: not confirmed)"
+Discover,it Cash Back,Dining,,,5,2026Q4,1500,quarter,rotating,"5% at restaurants (Q4 2026), up to $1,500 a quarter"
+Discover,it Cash Back,Entertainment,,,5,2026Q4,1500,quarter,rotating,"5% on entertainment (Q4 2026)"
+Discover,it Cash Back,Bills & Utilities,,,5,2026Q4,1500,quarter,rotating,"5% on utilities (Q4 2026)"
+Discover,it Cash Back,*,,,1,,,,,1% on everything else

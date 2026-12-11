@@ -1,0 +1,10 @@
+household_id,card,card_issuer,card_product,card_last4,cardholder,annual_fee,foreign_txn_fee_pct,purchase_apr_pct
+H1,Chase Freedom Unlimited ••4821,Chase,Freedom Unlimited,4821,Alex,0,3,24.99
+H1,American Express Gold ••1009,American Express,Gold,1009,Alex,325,0,26.49
+H2,Chase Freedom Unlimited ••3344,Chase,Freedom Unlimited,3344,Mike,0,3,25.49
+H2,Citi Double Cash ••7712,Citi,Double Cash,7712,Mike,0,3,24.24
+H2,American Express Blue Cash Preferred ••5520,American Express,Blue Cash Preferred,5520,Sara,95,2.7,25.24
+H2,Capital One Quicksilver ••9081,Capital One,Quicksilver,9081,Sara,0,0,29.74
+H3,Bank of America Customized Cash ••2290,Bank of America,Customized Cash,2290,Robert,0,3,23.99
+H3,Wells Fargo Active Cash ••6614,Wells Fargo,Active Cash,6614,Linda,0,3,24.49
+H3,Discover it Cash Back ••0457,Discover,it Cash Back,0457,Robert,0,0,21.24

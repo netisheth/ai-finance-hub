@@ -1,0 +1,5 @@
+# Tested with Python 3.12, streamlit 1.68, plotly 7.2 and pandas 3.1.
+# Older Streamlit versions miss features the pages use (top navigation, segmented controls, metric arrows).
+streamlit>=1.68
+plotly>=6.0
+pandas>=2.2
