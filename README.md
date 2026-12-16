@@ -37,6 +37,8 @@ Ask about rewards, fees or benefits for Chase Sapphire Preferred, Amex Gold, Cit
 it. The answer comes only from the issuers' terms, every fact cites its document and page, and when the
 terms don't say, it answers "Not in the documents."
 
+![Ask my cards: a cited answer about foreign transaction fees, and "Not in the documents." for a question the terms don't cover](docs/images/screenshots/11-ask-my-cards.png)
+
 Hybrid search (BM25 + Pinecone) → Voyage rerank → card filter and a minimum score → Claude Sonnet 5.5 with
 numbered sources → citation check. On a 20-question golden set, the final version finds the proof in the
 top 5 for 94% of questions. 88% of its answers have every claim supported by a cited source (97% of claims),
@@ -55,7 +57,7 @@ seven notebooks: [notebooks/README.md](notebooks/README.md).
 | **Bills and cards → Card rewards** | Is each purchase on the best card the family already holds? | [view](docs/images/screenshots/07-card-rewards.png) |
 | **Reports → Recap** | A printable summary of one month or the whole year | [month](docs/images/screenshots/08-recap-month.png) · [year](docs/images/screenshots/09-recap-year.png) |
 | **Reports → Transactions search** | Find any charge | [view](docs/images/screenshots/10-transactions.png) |
-| **Ask my cards** | What do my card's terms say? Cited answers, or "Not in the documents" | [design](docs/ask-my-cards.md) |
+| **Ask my cards** | What do my card's terms say? Cited answers, or "Not in the documents" | [view](docs/images/screenshots/11-ask-my-cards.png) · [design](docs/ask-my-cards.md) |
 
 The left sidebar holds the household picker and every filter (period, member, card, category, merchant).
 The selection carries across pages and is kept in the URL, so any view can be bookmarked.
