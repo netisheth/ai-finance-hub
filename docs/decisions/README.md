@@ -71,3 +71,4 @@ The short version of all 27, as the app stands today:
 | 0025 | [Polish: one theme, a period-aware Home, clearer charge charts](0025-polish-theme-and-period-aware-home.md) | Accepted | 2026-12-11 |
 | 0026 | [Filters in a left sidebar; one palette everywhere](0026-left-sidebar-and-one-palette.md) | Accepted | 2026-12-11 |
 | 0027 | [Recurring: month-by-month dot grid and a bill clock](0027-dot-grid-and-bill-clock.md) | Accepted | 2026-12-11 |
+| 0028 | [Ask My Cards: a cited Q&A assistant over card documents](0028-ask-my-cards-rag.md) | Accepted; amends 0011 | 2026-12-16 |

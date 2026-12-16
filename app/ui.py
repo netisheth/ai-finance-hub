@@ -161,7 +161,7 @@ def _chip(label: str, key: str, on_click=None, args=(), removable=True):
               disabled=not removable, help="Remove from the selection" if removable else None)
 
 
-def filter_bar() -> View:
+def filter_bar(household_only: bool = False) -> View:
     """The selection panel (ADR 0021, moved to the left sidebar in ADR 0026): household, a plain summary of
     what you are looking at, and every filter. Rendered once, for every page."""
     tx = _tx()
@@ -206,28 +206,29 @@ def filter_bar() -> View:
         widget("selectbox", st, "Household", list(HOUSEHOLDS), "f_hh", format_func=HOUSEHOLDS.get,
                after=_reset_household, label_visibility="collapsed",
                help="Switch between the three sample households.")
-        period = f"{start:%b %Y}" if start == end else f"{start:%b %Y} – {end:%b %Y}"
-        who = ", ".join(ss.f_members) if ss.f_members else "Whole household"
-        what = ", ".join(ss.f_cats + ss.f_merch) if (ss.f_cats or ss.f_merch) else "All spending"
-        cards_txt = f"<br>{len(ss.f_cards)} card{'s' * (len(ss.f_cards) > 1)}" if ss.f_cards else ""
-        st.markdown(f"<div class='sb-head'>Looking at</div><div class='sb-look'><b>{period}</b><br>{who}<br>{what}"
-                    f"{cards_txt}</div>", unsafe_allow_html=True)
-        if any(ss[k] for k in FILTER_KEYS) or ss.f_range == CUSTOM:
-            st.button("Clear all filters", type="tertiary", on_click=clear_filters, key="sel_clear",
-                      icon=":material/close:", help="Back to the whole household, last 12 months")
-        st.markdown("<div class='sb-head'>Filters</div>", unsafe_allow_html=True)
-        ranges = RANGES + ([CUSTOM] if ss.f_range == CUSTOM else [])
-        widget("selectbox", st, "Period", ranges, "f_range", after=_reset_focus,
-               help="Ranges end at the last month in the data. On Explore you can also click or drag across the "
-                    "monthly bars to pick any period, which shows here as Custom.")
-        if ss.f_range == CUSTOM:
-            _chip(f"{period}", "period", reset_period)
-        widget("multiselect", st, "Member", members, "f_members", placeholder="All members",
-               help="Who made the charge (the cardholder).")
-        widget("multiselect", st, "Card", card_opts, "f_cards", placeholder="All cards")
-        widget("multiselect", st, "Category", cats, "f_cats", placeholder="All categories")
-        widget("multiselect", st, "Merchant", sorted(merchants), "f_merch", placeholder="All merchants",
-               help="Charts on Explore and Bills set this when you click a merchant.")
+        if not household_only:   # Ask my cards: only the household applies (Neti, Dec 16)
+            period = f"{start:%b %Y}" if start == end else f"{start:%b %Y} – {end:%b %Y}"
+            who = ", ".join(ss.f_members) if ss.f_members else "Whole household"
+            what = ", ".join(ss.f_cats + ss.f_merch) if (ss.f_cats or ss.f_merch) else "All spending"
+            cards_txt = f"<br>{len(ss.f_cards)} card{'s' * (len(ss.f_cards) > 1)}" if ss.f_cards else ""
+            st.markdown(f"<div class='sb-head'>Looking at</div><div class='sb-look'><b>{period}</b><br>{who}<br>{what}"
+                        f"{cards_txt}</div>", unsafe_allow_html=True)
+            if any(ss[k] for k in FILTER_KEYS) or ss.f_range == CUSTOM:
+                st.button("Clear all filters", type="tertiary", on_click=clear_filters, key="sel_clear",
+                          icon=":material/close:", help="Back to the whole household, last 12 months")
+            st.markdown("<div class='sb-head'>Filters</div>", unsafe_allow_html=True)
+            ranges = RANGES + ([CUSTOM] if ss.f_range == CUSTOM else [])
+            widget("selectbox", st, "Period", ranges, "f_range", after=_reset_focus,
+                   help="Ranges end at the last month in the data. On Explore you can also click or drag across the "
+                        "monthly bars to pick any period, which shows here as Custom.")
+            if ss.f_range == CUSTOM:
+                _chip(f"{period}", "period", reset_period)
+            widget("multiselect", st, "Member", members, "f_members", placeholder="All members",
+                   help="Who made the charge (the cardholder).")
+            widget("multiselect", st, "Card", card_opts, "f_cards", placeholder="All cards")
+            widget("multiselect", st, "Category", cats, "f_cats", placeholder="All categories")
+            widget("multiselect", st, "Merchant", sorted(merchants), "f_merch", placeholder="All merchants",
+                   help="Charts on Explore and Bills set this when you click a merchant.")
         st.markdown(f"<div class='sb-foot'>Sample data through {end_d:%b %-d, %Y}</div>", unsafe_allow_html=True)
 
     start, end = _range_bounds(ss.f_range, last_month, first_month)  # a widget callback may have changed it

@@ -1,0 +1,15 @@
+# Ask My Cards (Week 2): the notebooks in notebooks/learn/ and the app's "Ask my cards" page.
+# Install on top of app/requirements.txt.
+pymupdf
+pymupdf4llm
+rank-bm25
+voyageai>=0.6.1
+pinecone
+python-dotenv
+numpy
+langchain-openai
+langgraph
+pyyaml
+pandas
+matplotlib
+tabulate

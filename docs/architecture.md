@@ -67,8 +67,10 @@ Slow work is cached with `st.cache_data`: the CSVs, each household's insights, a
   [0026](decisions/0026-left-sidebar-and-one-palette.md)).
 - **Each insight carries its evidence.** An insight holds the exact transaction ids that triggered it and a
   plain "how we found this" sentence ([decision 0002](decisions/0002-rule-based-insights.md)).
-- **No AI in version 1.** Rules and fixed text templates only, so every number is explainable and repeatable
-  ([decision 0011](decisions/0011-no-ai-in-v1.md)).
+- **No AI in the numbers.** Rules and fixed text templates only, so every number is explainable and repeatable
+  ([decision 0011](decisions/0011-no-ai-in-v1.md)). The one AI feature, the **Ask my cards** page, answers
+  questions about card terms from the issuers' documents and never touches spending numbers
+  (`app/ask_backend.py` → `notebooks/learn/lab.py`; [decision 0028](decisions/0028-ask-my-cards-rag.md)).
 - **Charts are Plotly.** Streamlit's built-in ECharts chart was looked at and kept as an option for later
   ([decision 0023](decisions/0023-visual-forms.md)).
 - **One palette** in `ui.py` (`CARD_COLORS`, `CARD_TINTS`, `CAT_COLORS`, `UP`, `DOWN`), used by every page.
