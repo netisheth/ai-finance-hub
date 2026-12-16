@@ -32,8 +32,9 @@ None of these are committed. They are the natural next steps if the project cont
 - **Card terms kept fresh.** A date on each reward rule and a reminder when rules are more than a year old.
 - **Income, optionally.** Let a household type in a monthly income to show card spend as a share of it
   ([0010](decisions/0010-spending-only-no-income.md)).
-- **AI, carefully.** Possible later, for example a plain-English question box, but only on top of the rules,
-  never instead of them ([0011](decisions/0011-no-ai-in-v1.md)).
+- **AI, carefully.** Started in Week 2 with **Ask my cards**, a question box that answers only from the card
+  issuers' terms, with citations ([0028](decisions/0028-ask-my-cards-rag.md), [design](ask-my-cards.md)). It
+  sits beside the rules, never instead of them ([0011](decisions/0011-no-ai-in-v1.md)).
 - **Hosting.** Publish a read-only demo on sample data (for example on Streamlit Community Cloud).
 
 ## On hold

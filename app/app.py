@@ -81,6 +81,7 @@ ui.PAGES.update({
     "rewards": st.Page("views/rewards.py", title="Card rewards", url_path="card-rewards"),
     "recap": st.Page("views/recap.py", title="Recap (month or year)", url_path="recap"),
     "transactions": st.Page("views/transactions.py", title="Transactions search", url_path="transactions"),
+    "ask": st.Page("views/ask.py", title="Ask my cards", url_path="ask"),
 })
 P = ui.PAGES
 # Streamlit serves the default page only at "/", so a /home link would say "Page not found".
@@ -89,10 +90,11 @@ aliases = [st.Page(lambda: st.switch_page(P["home"]), title="Home link", url_pat
            st.Page(lambda: st.switch_page(P["home"]), title="Overview link", url_path="overview", visibility="hidden"),
            st.Page(lambda: st.switch_page(P["explore"]), title="Spending link", url_path="spending", visibility="hidden")]
 # Three views (ADR 0021): Home and Explore up front, Bills and cards grouped, reports last.
-pg = st.navigation({"": [P["home"], P["explore"]], "Bills and cards": [P["recurring"], P["rewards"]],
+pg = st.navigation({"": [P["home"], P["explore"], P["ask"]], "Bills and cards": [P["recurring"], P["rewards"]],
                     "Reports": [P["recap"], P["transactions"]], "Links": aliases}, position="top")
 
 ui.init_state()
-st.session_state.view = ui.filter_bar()
+# Ask my cards answers from the card terms, so only the household applies there (Neti, Dec 16).
+st.session_state.view = ui.filter_bar(household_only=pg.url_path == "ask")
 ui.follow_queued()
 pg.run()

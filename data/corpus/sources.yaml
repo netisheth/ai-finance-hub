@@ -1,0 +1,201 @@
+# Ask My Cards corpus: one entry per document.
+#
+# The documents themselves are NOT committed (they belong to the issuers). Download each one into
+# data/corpus/raw/ under the `file` name below. PDF, HTML, Markdown and plain text all work.
+# For a web page, use the browser's "Save as PDF" or "Save page as… (HTML only)".
+#
+# Fields
+#   doc_id     short stable id, used in chunk ids and citations
+#   card_id    which card this is about; matches the cards in data/sample/cards.csv where one exists.
+#              Use "all" for documents that apply to every card (category definitions).
+#   doc_type   benefits_guide | rewards_terms | pricing_terms | category_definitions
+#   as_of      the date printed on the document (or the day you downloaded it). Shown with every answer,
+#              because card terms change.
+#   source     public (issuer website), account (downloaded from a cardholder account) or own (written by us)
+#   optional   true = fine to be missing; ingestion notes it and moves on. Add an optional document
+#              only when a golden eval question cannot be answered without it.
+#   url        where it came from. Starting points below came from a web search on 2026-12-14 and have
+#              NOT been opened; check each one and replace it with the page you actually saved.
+
+cards:
+  chase_sapphire_preferred: {issuer: Chase, product: Sapphire Preferred}
+  amex_gold: {issuer: American Express, product: Gold}
+  citi_double_cash: {issuer: Citi, product: Double Cash}
+  discover_it: {issuer: Discover, product: it Cash Back}
+
+documents:
+  # --- Essential: the corpus for v1 ---
+  - doc_id: csp_benefits
+    card_id: chase_sapphire_preferred
+    doc_type: benefits_guide
+    title: Chase Sapphire Preferred Guide to Benefits
+    file: csp_guide_to_benefits.pdf
+    source: account
+    url: https://www.chasecardbenefits.com
+    as_of: 2026-03-27   # PDF date
+
+  - doc_id: csp_rewards
+    card_id: chase_sapphire_preferred
+    doc_type: rewards_terms
+    title: Chase Sapphire Preferred with Ultimate Rewards Program Agreement
+    file: csp_rewards_terms.pdf
+    source: account
+    url: null
+    as_of: 2026-05-11   # PDF creation date
+  - doc_id: amex_gold_terms
+    card_id: amex_gold
+    doc_type: rewards_terms
+    title: American Express Gold Card earn rates, credits and terms
+    file: amex_gold_terms.pdf
+    source: public
+    url: https://www.americanexpress.com/us/credit-cards/card/gold-card/   # verify
+    as_of: 2026-12-14   # saved from the terms page
+
+  - doc_id: amex_mr_terms
+    card_id: amex_gold
+    doc_type: rewards_terms
+    title: Membership Rewards program terms and conditions
+    file: amex_mr_terms.pdf
+    source: public
+    url: https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-april-2026.pdf   # verify
+    as_of: 2026-11-01   # "last updated November 2026"
+    # Its "Compare Products" table lists earn rates for ~20 other Amex cards. In a first BM25 test it
+    # out-ranked the Gold terms for "groceries at a warehouse club", so it is left out.
+    drop_sections: [Compare Products]
+
+  - doc_id: citi_dc_terms
+    card_id: citi_double_cash
+    doc_type: rewards_terms
+    title: Citi Double Cash rewards and additional information
+    file: citi_dc_terms.pdf
+    source: public
+    url: https://www.citi.com/credit-cards/citi-double-cash-credit-card/additional-information   # verify
+    as_of: 2026-12-14   # saved from the page
+
+  - doc_id: citi_dc_agreement
+    card_id: citi_double_cash
+    doc_type: pricing_terms
+    title: Citi Cardmember Agreement (Double Cash)
+    file: citi_dc_agreement.pdf
+    source: public
+    url: null
+    as_of: 2026-02-20   # PDF date
+
+  - doc_id: discover_cashback_terms
+    card_id: discover_it
+    doc_type: rewards_terms
+    title: Discover Cashback Bonus program terms
+    file: discover_cashback_terms.pdf
+    source: public
+    url: null
+    as_of: 2023-05-01   # printed CM.TCIT.L.0523, (c)2023: the current published version
+
+  - doc_id: discover_calendar
+    card_id: discover_it
+    doc_type: rewards_terms
+    title: Discover 5% cashback calendar
+    file: discover_calendar.pdf
+    source: public
+    url: https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+    as_of: 2026-12-14   # saved; covers Q4 2026 and Q1 2027
+
+  - doc_id: discover_calendar_footnotes
+    card_id: discover_it
+    doc_type: rewards_terms
+    title: Discover 5% cashback calendar, offer footnotes
+    file: discover_calendar_footnotes.md
+    source: public
+    url: https://www.discover.com/credit-cards/cash-back/cashback-calendar.html
+    as_of: 2026-12-14   # footnotes copied word for word; the saved PDF cut footnote 2 off
+
+  - doc_id: category_definitions
+    card_id: all
+    doc_type: category_definitions
+    title: What counts as groceries, dining and travel, by issuer
+    file: category_definitions.md
+    source: own
+    # Written from the issuer terms above; each section cites the doc_id and page it came from.
+    derived_from: [csp_rewards, amex_gold_terms, citi_dc_terms, discover_cashback_terms, discover_calendar]
+    url: null
+    as_of: null
+
+  # --- Optional: skipped for now ---
+  - doc_id: csp_pricing
+    card_id: chase_sapphire_preferred
+    doc_type: pricing_terms
+    title: Chase Sapphire Preferred pricing and terms
+    file: csp_pricing.pdf
+    source: public
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: amex_gold_car_rental
+    card_id: amex_gold
+    doc_type: benefits_guide
+    title: Amex Car Rental Loss and Damage Insurance terms
+    file: amex_gold_car_rental.pdf
+    source: account
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: amex_gold_purchase_protection
+    card_id: amex_gold
+    doc_type: benefits_guide
+    title: Amex Purchase Protection terms
+    file: amex_gold_purchase_protection.pdf
+    source: account
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: amex_gold_trip_delay
+    card_id: amex_gold
+    doc_type: benefits_guide
+    title: Amex Trip Delay Insurance terms
+    file: amex_gold_trip_delay.pdf
+    source: account
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: amex_gold_baggage
+    card_id: amex_gold
+    doc_type: benefits_guide
+    title: Amex Baggage Insurance Plan terms
+    file: amex_gold_baggage.pdf
+    source: account
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: amex_gold_pricing
+    card_id: amex_gold
+    doc_type: pricing_terms
+    title: American Express Gold Card rates and fees
+    file: amex_gold_pricing.pdf
+    source: public
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: citi_dc_pricing
+    card_id: citi_double_cash
+    doc_type: pricing_terms
+    title: Citi Double Cash pricing and information
+    file: citi_dc_pricing.pdf
+    source: public
+    url: null
+    as_of: null
+    optional: true
+
+  - doc_id: discover_it_agreement
+    card_id: discover_it
+    doc_type: pricing_terms
+    title: Discover it Cardmember Agreement
+    file: discover_it_agreement.pdf
+    source: account
+    url: null
+    as_of: null
+    optional: true

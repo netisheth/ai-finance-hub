@@ -14,7 +14,8 @@ questions:
 ![Home page for the sample young family](docs/images/screenshots/00-hero.png)
 
 > **Status:** a working portfolio prototype on generated sample data. No bank connections and no real
-> personal data. Every insight is a plain rule you can read, not an AI guess.
+> personal data. Every insight is a plain rule you can read, not an AI guess. The one AI feature,
+> **Ask my cards**, answers only from the card issuers' own terms and cites the page.
 
 ## What it finds
 
@@ -30,6 +31,20 @@ worth a call**:
 It also flags one-off things to check: double charges, unusual purchases, travel spikes and categories that
 moved. See [worked examples](docs/examples.md) for how each number is reached.
 
+## Ask my cards (Week 2: RAG)
+
+Ask about rewards, fees or benefits for Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover
+it. The answer comes only from the issuers' terms, every fact cites its document and page, and when the
+terms don't say, it answers "Not in the documents."
+
+Hybrid search (BM25 + Pinecone) → Voyage rerank → card filter and a minimum score → Claude Sonnet 5.5 with
+numbered sources → citation check. On a 20-question golden set, the final version finds the proof in the
+top 5 for 94% of questions. 88% of its answers have every claim supported by a cited source (97% of claims),
+and it refuses all 3 questions it should, in about 6 seconds and 2 cents an answer.
+
+Design, experiments and results: [docs/ask-my-cards.md](docs/ask-my-cards.md). It is built step by step in
+seven notebooks: [notebooks/README.md](notebooks/README.md).
+
 ## The pages
 
 | Page | Question it answers | Screenshot |
@@ -40,6 +55,7 @@ moved. See [worked examples](docs/examples.md) for how each number is reached.
 | **Bills and cards → Card rewards** | Is each purchase on the best card the family already holds? | [view](docs/images/screenshots/07-card-rewards.png) |
 | **Reports → Recap** | A printable summary of one month or the whole year | [month](docs/images/screenshots/08-recap-month.png) · [year](docs/images/screenshots/09-recap-year.png) |
 | **Reports → Transactions search** | Find any charge | [view](docs/images/screenshots/10-transactions.png) |
+| **Ask my cards** | What do my card's terms say? Cited answers, or "Not in the documents" | [design](docs/ask-my-cards.md) |
 
 The left sidebar holds the household picker and every filter (period, member, card, category, merchant).
 The selection carries across pages and is kept in the URL, so any view can be bookmarked.
@@ -62,6 +78,10 @@ streamlit run app/app.py
 ```
 
 The dashboard opens at http://localhost:8501. Run it from the project folder.
+
+The **Ask my cards** page also needs `pip install -r notebooks/requirements.txt`, API keys in `.env` (copy
+`.env.example`) and the issuer documents. See [notebooks/README.md](notebooks/README.md). Without them,
+that page says what is missing and every other page works as before.
 
 On a Mac whose only Python is 3.9, use [uv](https://docs.astral.sh/uv/) to get 3.12:
 `uv venv --python 3.12 .venv && uv pip install -r app/requirements.txt`.
@@ -110,7 +130,8 @@ More in [architecture](docs/architecture.md).
 | [Sample data](docs/sample-data.md) | The households, the columns, the categories and the planted problems |
 | [Testing](docs/testing.md) | What each test checks, and how to retake the screenshots |
 | [Roadmap and limitations](docs/roadmap.md) | What is built, what could come next, and what is out of scope |
-| [Decision log](docs/decisions/README.md) | 27 short records of every major decision, and why |
+| [Ask My Cards](docs/ask-my-cards.md) | The RAG assistant: pipeline, experiments, eval results and known gaps |
+| [Decision log](docs/decisions/README.md) | 28 short records of every major decision, and why |
 
 ## Project structure
 
@@ -125,11 +146,15 @@ ai-finance-hub/
 │   ├── rewards.py           # values each purchase on every family card
 │   ├── recurring_calc.py    # price history and next-charge dates
 │   ├── yearly_recap.py      # the year in review
+│   ├── ask_backend.py       # Ask my cards: wraps the RAG pipeline in notebooks/learn/lab.py
 │   └── views/               # one file per page
 ├── data/
 │   ├── sample/              # generated households, cards and the answer key
-│   └── rewards/             # card reward rules, editable without touching code
+│   ├── rewards/             # card reward rules, editable without touching code
+│   └── corpus/sources.yaml  # Ask my cards: the issuer documents (not committed) and where they came from
 ├── docs/                    # the documents listed above, decisions and screenshots
+├── evals/                   # Ask my cards: 20-question golden set and the experiment results
+├── notebooks/learn/         # Ask my cards, step by step (read, chunk, search, answer, test, experiments)
 ├── scripts/
 │   ├── generate_sample_data.py
 │   └── take_screenshots.py

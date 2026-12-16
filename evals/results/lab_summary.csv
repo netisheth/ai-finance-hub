@@ -1,0 +1,6 @@
+name,prompt,card_filter,min_score,k,per_card,hit@k,evidence@k,mrr,must_refuse_ok,wrong_refusals,faithful,claim_support,correctness,comparison_correctness
+v1_baseline,v1,False,0.3,5,False,0.94,0.73,0.82,2/3,q19,0.61,0.95,3.61,3.56
+v2_card_filter,v1,True,0.3,5,False,0.94,0.73,0.82,2/3,q19,0.56,0.96,3.61,3.44
+v3_prompt_v2,v2,True,0.3,5,False,0.94,0.73,0.82,3/3,q01,0.75,0.98,3.81,3.56
+v4_min_score_045,v2,True,0.45,5,False,0.94,0.73,0.82,3/3,-,0.88,0.97,3.71,3.67
+v5_per_card,v2,True,0.45,8,True,0.94,0.77,0.83,3/3,-,0.59,0.95,3.82,3.67

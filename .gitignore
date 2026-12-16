@@ -8,3 +8,14 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Environment secrets (API keys, tokens)
+.env
+.env.*
+!.env.example
+
+# Ask My Cards: issuer documents and generated data stay local
+data/corpus/raw/*
+!data/corpus/raw/.gitkeep
+data/corpus/processed/
+evals/runs/

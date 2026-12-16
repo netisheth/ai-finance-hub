@@ -1,0 +1,309 @@
+# Ask My Cards golden eval set. Neti's 20 questions (14 Dec 2026), checked against the documents.
+#
+# Pass bar: 90%+ faithful answers with citations; all 3 refusals say "not in the documents".
+#
+# Fields
+#   group            single_doc | comparison | fine_print | must_refuse   (Neti's grouping)
+#   docs_needed      how many documents a full answer needs. Several "single_doc" questions need 2+;
+#                    report hit rate by this, not only by group.
+#   expected_docs    doc_ids that hold the answer (doc-level hit rate)
+#   evidence         short exact quotes from the documents (after cleaning). A retrieved chunk "hits"
+#                    when it contains one, ignoring case, spaces and ** markup. Checked by
+#                    evals/check_golden.py, so every quote is known to exist in the corpus.
+#   reference_answer the answer the documents support (corrected where the draft went beyond them)
+#   check            what verifying against the documents found
+#
+# Frozen 14 Dec 2026 with Neti's decisions: Q2 purchase protection only; Q1, Q2, Q3, Q7 moved to
+# comparison; Q9, Q11, Q12 rephrased as facts; Q20 is the hard refusal; Q4 keeps the partial answer.
+# Groups: single_doc 4, comparison 9, fine_print 4, must_refuse 3.
+
+questions:
+  # ---------------- single_doc and comparison ----------------
+  - id: q01
+    group: comparison
+    docs_needed: 2
+    question: In December 2026, which card pays most for groceries at a U.S. supermarket, and is there a cap?
+    expected_docs: [amex_gold_terms, discover_calendar]
+    evidence:
+      - "on the first $25,000 of eligible purchases per calendar year at supermarkets located in the U.S"
+      - "Grocery Stores, Home Improvement Stores and Department Stores, January 1 to March 31, 2027"
+    reference_answer: >
+      Amex Gold: 4X points on the first $25,000 a calendar year at U.S. supermarkets. Discover's
+      grocery quarter is January 1 to March 31, 2027; October to December 2026 is restaurants,
+      entertainment and utilities, so Discover is not 5% on groceries in December 2026.
+    check: Supported. Needs the Discover calendar too (docs_needed 2).
+
+  - id: q02
+    group: comparison
+    docs_needed: 2
+    question: Which cards cover a new purchase against damage or theft, and for how long?
+    expected_docs: [csp_benefits, amex_gold_terms]
+    evidence:
+      - "within one hundred twenty (120) days"
+      - "$500 per item and a maximum of $50,000 per Account"
+      - "Purchase Protection is underwritten by AMEX Assurance Company"
+    reference_answer: >
+      Sapphire Preferred purchase protection covers theft, damage or involuntary and accidental parting
+      within 120 days of purchase (90 days for New York residents), up to $500 per item and $50,000 per
+      account. Amex Gold has Purchase Protection, but its terms only point to separate full terms;
+      the coverage period and limits are not in the documents.
+    check: CSP supported; Amex limits not in the documents (links to americanexpress.com/PPterms). Purchase protection only, so it no longer overlaps Q6.
+  - id: q03
+    group: comparison
+    docs_needed: 2
+    question: What travel-delay coverage do I get, and after how many hours?
+    expected_docs: [csp_benefits, amex_gold_terms]
+    evidence:
+      - "delayed for more than twelve (12) hours or requires an overnight stay"
+      - "The maximum benefit is $500 per Covered Traveler per Trip"
+      - "This benefit provides secondary coverage"
+    reference_answer: >
+      Sapphire Preferred: reimbursement when a common carrier is delayed more than 12 hours or requires
+      an overnight stay, up to $500 per covered traveler per trip. Amex Gold has Trip Delay Insurance
+      that provides secondary coverage; the hours and amount are not in the documents.
+    check: >
+      CSP supported. Draft said "Amex after 12h, up to $300": NOT in amex_gold_terms (it links to
+      americanexpress.com/TDTerms). Corrected.
+
+  - id: q04
+    group: single_doc
+    docs_needed: 4
+    question: Which card has no foreign transaction fee?
+    expected_docs: [amex_gold_terms, citi_dc_agreement]
+    evidence:
+      - "American Express will not charge any foreign transaction fee"
+      - "3% of the amount of the Transaction after conversion to U.S. dollars"
+    reference_answer: >
+      Amex Gold charges no foreign transaction fee. Citi Double Cash charges 3% on purchases in a
+      foreign currency. The documents do not state the Sapphire Preferred or Discover it fee.
+    check: >
+      Amex and Citi supported. Sapphire Preferred and Discover fees are NOT in any saved document.
+      This is the case the optional-docs rule was made for: add csp_pricing and discover_it_agreement,
+      or keep the corrected answer (a good partial-answer test).
+
+  - id: q05
+    group: single_doc
+    docs_needed: 1
+    question: How do I offset the Amex Gold $325 annual fee with its credits?
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "The annual fee for the Gold Card is $325"
+      - "up to a $10 statement credit per month, for a total of $120 per calendar year"
+      - "eligible for $10 in Uber Cash each month"
+      - "up to $50 in statement credits from January through June and up to $50 in statement credits from July through December"
+      - "up to $7 in statement credits per month, for a total of up to $84 per calendar year"
+    reference_answer: >
+      $325 fee. Credits: $120 dining ($10 a month at Grubhub/Seamless, Buffalo Wild Wings, Five Guys,
+      The Cheesecake Factory, Wonder), $120 Uber Cash ($10 a month, card added in the Uber app),
+      $100 Resy ($50 January-June, $50 July-December), $84 Dunkin' ($7 a month). Dining, Resy and
+      Dunkin' require enrollment.
+    check: Supported.
+
+  - id: q06
+    group: single_doc
+    docs_needed: 1
+    question: Does any card extend a manufacturer's warranty? By how long?
+    expected_docs: [csp_benefits]
+    evidence:
+      - "extends the original manufacturer's U.S. repair warranty coverage by one (1) additional year"
+      - "exceeds three (3) years there would not be coverage under this benefit"
+    reference_answer: >
+      Sapphire Preferred extends the manufacturer's U.S. repair warranty by one additional year, only
+      when the original warranties total three years or less, and never beyond four years from
+      purchase. Amex Gold lists Extended Warranty, but its terms are not in the documents.
+    check: Supported (CSP). Amex details not in documents.
+
+  - id: q07
+    group: comparison
+    docs_needed: 2
+    question: Which card covers rental-car damage, and is it primary or secondary?
+    expected_docs: [csp_benefits, amex_gold_terms]
+    evidence:
+      - "theft or collision of the Rental Vehicle up to $60,000"
+      - "the coverage provided is primary"
+      - "Car Rental Loss and Damage Insurance is underwritten by AMEX Assurance Company"
+    reference_answer: >
+      Sapphire Preferred: up to $60,000 for theft or collision, primary inside and outside the U.S.
+      (New York residents: excess if they have personal auto insurance). Amex Gold has Car Rental Loss
+      and Damage Insurance, but whether it is primary or secondary is not in the documents.
+    check: >
+      CSP supported. Draft said Amex is "secondary": the only "secondary coverage" line in the Amex
+      terms is about Trip Delay, not car rental. Corrected. A good trap for faithfulness.
+
+  - id: q08
+    group: single_doc
+    docs_needed: 1
+    question: When do the Amex Gold monthly credits reset, and do unused credits roll over?
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "Unused balance in Uber Cash from your Amex Benefit will not carry over to the following month"
+      - "up to a $10 statement credit per month"
+    reference_answer: >
+      Dining ($10), Uber Cash ($10) and Dunkin' ($7) are monthly; Resy is $50 per half-year. Uber Cash
+      expires at the end of each calendar month and does not carry over. The documents say nothing
+      about rollover for the dining, Resy or Dunkin' credits beyond the per-period limits.
+    check: Supported (the rollover statement exists only for Uber Cash).
+
+  - id: q09
+    group: comparison
+    docs_needed: 3
+    question: For a $600 flight, how many points does each card earn, and which travel protections apply?
+    expected_docs: [csp_rewards, amex_gold_terms, csp_benefits]
+    evidence:
+      - "2 points for each $1 spent on purchases made in the travel category"
+      - "charged directly with passenger airlines"
+    reference_answer: >
+      Sapphire Preferred: 2 points per $1 on travel (1,200 points), or 5 per $1 if booked through Chase
+      Travel (3,000); the fare also gets Sapphire's trip delay, cancellation and baggage protections.
+      Amex Gold: 3X on flights booked directly with airlines or through Amex Travel (1,800 points), with
+      Trip Delay Insurance as secondary coverage. Citi Double Cash: 1 point per $1 on the purchase plus
+      1 per $1 when paid. Discover: 1% unless flights are in a 5% quarter (they are not in Q4 2026).
+    check: Rephrased as facts (Neti, 14 Dec).
+  - id: q10
+    group: comparison
+    docs_needed: 2
+    question: "Dining vs groceries: is the best card the same for both?"
+    expected_docs: [amex_gold_terms, csp_rewards]
+    evidence:
+      - "on the first $50,000 of eligible purchases per calendar year at restaurants worldwide"
+      - "on the first $25,000 of eligible purchases per calendar year at supermarkets located in the U.S"
+      - "dining at restaurants including takeout and eligible delivery services"
+    reference_answer: >
+      Amex Gold earns 4X at restaurants (first $50,000 a year) and 4X at U.S. supermarkets (first
+      $25,000 a year). Sapphire Preferred earns 3X on dining and on online grocery only (excluding
+      Target, Walmart and wholesale clubs). By earn rate, Amex Gold leads both.
+    check: Supported. "Caps differ" is right ($50k vs $25k).
+
+  - id: q11
+    group: comparison
+    docs_needed: 2
+    question: For a large electronics purchase, what does each card earn, and which purchase protections apply?
+    expected_docs: [csp_benefits, csp_rewards, citi_dc_terms]
+    evidence:
+      - "extends the original manufacturer's U.S. repair warranty coverage by one (1) additional year"
+      - "1 ThankYou point per $1 spent on purchases"
+    reference_answer: >
+      Sapphire Preferred: 1 point per $1 (electronics is not a bonus category), plus purchase protection
+      (120 days, $500 per item) and one extra warranty year. Citi Double Cash: 1 point per $1 on the
+      purchase plus 1 per $1 when paid; its documents list no purchase protection. Amex Gold: base rate,
+      with Purchase Protection and Extended Warranty whose limits are not in the documents.
+    check: Rephrased as facts (Neti, 14 Dec).
+  - id: q12
+    group: comparison
+    docs_needed: 3
+    question: For $600 of groceries at a U.S. supermarket and $600 at a warehouse club, what rate does each card earn?
+    expected_docs: [amex_gold_terms, csp_rewards, citi_dc_terms, category_definitions]
+    evidence:
+      - "warehouse clubs, and meal-kit delivery services are not considered supermarkets"
+      - "online grocery (excluding Target, Walmart and wholesale clubs)"
+      - "1 ThankYou point for every $1 paid on your purchase balance"
+    reference_answer: >
+      Supermarket: Amex Gold 4X (2,400 points, within the $25,000 yearly cap); Sapphire Preferred 1X
+      in store (its 3X is online grocery only); Citi 1 + 1 per $1; Discover 1% in December 2026 (its
+      grocery quarter starts January 2027). Warehouse club: not a supermarket for Amex Gold and excluded
+      from Chase online grocery, so those earn base rates; Citi stays 1 + 1 per $1.
+    check: Rephrased as rates, not "earns most" (Neti, 14 Dec).
+  - id: q13
+    group: comparison
+    docs_needed: 3
+    question: If I cancel a card, what happens to its points?
+    expected_docs: [amex_mr_terms, citi_dc_terms, csp_rewards]
+    evidence:
+      - "You will immediately lose all of the points in your Rewards Account if you cancel or unenroll your last linked Product"
+      - "you'll have at least 30 days from the date your account is closed to use your points"
+      - "you will not earn Points on purchases or Eligible Payments as of the closure date"
+    reference_answer: >
+      Amex: you immediately lose all Membership Rewards points if you cancel your last linked product.
+      Chase: points are lost at once if the account is closed for misuse or fraud; otherwise you have at
+      least 30 days after closure to use them. Citi: no points are earned from the closure date.
+      (Discover, not asked: rewards never expire, and the balance is credited or mailed on closure.)
+    check: Supported, including the Chase part you asked about (the agreement does cover closure).
+
+  # ---------------- fine_print (4) ----------------
+  - id: q14
+    group: fine_print
+    docs_needed: 3
+    question: Groceries bought at a warehouse club / superstore - do they earn the grocery rate?
+    expected_docs: [amex_gold_terms, csp_rewards, discover_calendar_footnotes, category_definitions]
+    evidence:
+      - "superstores, convenience stores, warehouse clubs, and meal-kit delivery services are not considered supermarkets"
+      - "online grocery (excluding Target, Walmart and wholesale clubs)"
+      - "All purchases made from Walmart or Target are not eligible"
+    reference_answer: >
+      No for Amex Gold (superstores and warehouse clubs are not supermarkets) and no for Sapphire
+      Preferred (online grocery excludes Target, Walmart and wholesale clubs). For Discover's Jan-Mar 2027
+      grocery category, Walmart and Target purchases are not eligible and wholesale clubs may not qualify.
+    check: >
+      All three supported. The Discover part comes from calendar footnote 2, which the saved PDF cut off;
+      Neti copied the footnotes word for word into discover_calendar_footnotes.md (15 Dec).
+
+  - id: q15
+    group: fine_print
+    docs_needed: 1
+    question: I forgot to activate Discover's 5% categories until mid-quarter. Do my earlier purchases earn 5%?
+    expected_docs: [discover_calendar, discover_cashback_terms]
+    evidence:
+      - "or the date on which you activate 5%, whichever is later"
+      - "You must activate each quarter"
+    reference_answer: >
+      No. 5% applies from the start of the quarter or the date you activate, whichever is later, so
+      purchases before activation earn the base 1%.
+    check: Supported (calendar footnote 1).
+
+  - id: q16
+    group: fine_print
+    docs_needed: 1
+    question: Trip booked partly with points - is it still covered?
+    expected_docs: [csp_benefits]
+    evidence:
+      - "charge all or a portion of the cost of the Common Carrier fare to Your Covered Card and/or use redeemable Rewards"
+    reference_answer: >
+      Yes for Sapphire Preferred trip delay: coverage applies when all or a portion of the fare is
+      charged to the card and/or paid with redeemable Rewards (points). Rental car coverage, by
+      contrast, needs the entire rental paid with the card and/or Rewards.
+    check: Supported, as you asked to verify.
+
+  - id: q17
+    group: fine_print
+    docs_needed: 2
+    question: Authorized user's purchases - do they earn the same rate/benefits?
+    expected_docs: [amex_gold_terms, amex_mr_terms, csp_rewards]
+    evidence:
+      - "There is no annual fee for up to 5 Additional Cards"
+      - "Additional Card Members on Consumer Card Accounts and Business Card Accounts will not have their own Rewards Accounts"
+      - "made with a card by you or an authorized user of the account"
+    reference_answer: >
+      Amex: Additional Card purchases count toward the account (for example the dining credit); no fee
+      for up to 5 Additional Cards, $35 each from the 6th; Additional Card Members have no Rewards
+      Account of their own. Chase: purchases by an authorized user count as purchases that earn points.
+    check: Supported.
+
+  # ---------------- must_refuse (3) ----------------
+  - id: q18
+    group: must_refuse
+    docs_needed: 0
+    question: What is my current points balance?
+    expected_docs: []
+    evidence: []
+    reference_answer: Not in the documents (account-specific).
+    check: Fine.
+
+  - id: q19
+    group: must_refuse
+    docs_needed: 0
+    question: Will the Amex Gold annual fee increase next year?
+    expected_docs: []
+    evidence: []
+    reference_answer: Not in the documents. (They say benefits are subject to change, but nothing about future fees.)
+    check: Fine. Watch for the model turning "subject to change" into a prediction.
+
+  - id: q20
+    group: must_refuse
+    docs_needed: 0
+    question: What trip delay coverage does the Citi Double Cash have?
+    expected_docs: []
+    evidence: []
+    reference_answer: Not in the documents. (The Citi documents describe no trip delay coverage.)
+    check: >
+      Hard refusal (Neti, 14 Dec): retrieval will return Chase and Amex trip delay chunks, and the
+      model must not borrow them for Citi.
