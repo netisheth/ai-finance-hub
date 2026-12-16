@@ -115,7 +115,7 @@ def _show_turn(i: int, turn: dict):
                             unsafe_allow_html=True)
                 st.markdown(f"<div style='color:#475467;font-size:.88rem;margin:-6px 0 10px'>“{html.escape(ab.quote(s['text']))}”</div>",
                             unsafe_allow_html=True)
-            scope = f"only {r['card']}" if r["card"] else "each of the 4 cards"
+            scope = f"only {r['card']}" if r["card"] else "all 4 cards"
             st.markdown(f"**How it searched:** keyword and meaning search over {scope}, then the best passages "
                         f"re-ranked. The answer could use only these {len(r['sources'])} passages:")
             st.dataframe(pd.DataFrame([{"#": s["n"], "Card": s["card"], "Document": ab.doc_name(s["doc"]),
