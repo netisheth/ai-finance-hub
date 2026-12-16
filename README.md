@@ -1,170 +1,164 @@
 # AI Finance Hub
 
-**A household spending dashboard that puts every credit card in one place and tells a family what is worth acting on.**
+**One dashboard for every credit card in a household: where the money went, what is worth acting on, and
+what your cards' own terms say.**
 
-Most families spend on several cards, held by different people, at different banks. Nobody sees the whole
-picture, so the same subscription gets paid twice, prices creep up, fees go unnoticed, and groceries land on
-the card that pays the least back. This dashboard brings all of those cards together and answers three
-questions:
+Families spend on several cards, held by different people, at different banks. Nobody sees the whole
+picture, so subscriptions get paid twice, prices creep up and groceries land on the card that pays the
+least back. AI Finance Hub puts the cards together and answers four questions:
 
-1. **Did this month go OK?**
-2. **Where did the money go, and who spent it?**
-3. **What should we do about it?** (with a dollar value a year for each item)
+| | Question | Where |
+| --- | --- | --- |
+| 1 | Did this month go OK? | Home |
+| 2 | Where did the money go, and who spent it? | Explore |
+| 3 | What should we do about it, and what is each fix worth a year? | Home, Bills and cards |
+| 4 | What do my cards' terms actually say? | **Ask my cards** (cited answers) |
 
 ![Home page for the sample young family](docs/images/screenshots/00-hero.png)
 
-> **Status:** a working portfolio prototype on generated sample data. No bank connections and no real
-> personal data. Every insight is a plain rule you can read, not an AI guess. The one AI feature,
-> **Ask my cards**, answers only from the card issuers' own terms and cites the page.
+> A working portfolio prototype on generated sample data: no bank connections, no real personal data. The
+> dashboard runs on plain rules you can read. The one AI feature, **Ask my cards**, answers only from the
+> issuers' terms and cites the page.
 
-## What it finds
+## How it fits together
 
-For the sample young family (two parents, two kids, four cards), the dashboard finds **about $4,452 a year
-worth a call**:
+```mermaid
+flowchart LR
+    subgraph W1["Week 1 · Dashboard (rules, no AI)"]
+        CSV[("Sample card<br/>transactions")] --> R["Rule engines<br/>insights · rewards · recurring"]
+        R --> F["Ranked to-do list<br/>($ a year each)"]
+    end
+    subgraph W2["Week 2 · Ask my cards (RAG)"]
+        D[("9 issuer<br/>documents")] --> P["Search · rerank<br/>· cited answer"]
+    end
+    F --> APP["Streamlit app<br/>Home · Explore · Bills and cards · Reports · Ask my cards"]
+    P --> APP
+    HH(["Household picker"]) -.-> APP
+```
+
+## Part 1 · The dashboard
+
+For the sample young family (four cards), it finds **about $4,452 a year worth a call**:
 
 | Type | Example | A year |
 | --- | --- | --- |
 | Price rises | Daycare up 10%, car insurance up 28%, internet promo ended | $3,263 |
-| Duplicates and overlaps | Netflix billed on two cards, two music plans, two cloud plans | $547 |
+| Duplicates and overlaps | Netflix billed on two cards, two music plans | $547 |
 | Better card for the purchase | Kids' spending on a 1% card when a 2% card is in the family | $642 |
 
-It also flags one-off things to check: double charges, unusual purchases, travel spikes and categories that
-moved. See [worked examples](docs/examples.md) for how each number is reached.
+Every finding is a readable rule, not a guess. [Worked examples](docs/examples.md) show how each number is
+reached, and the [page guide](docs/pages.md) explains every chart.
 
-## Ask my cards (Week 2: RAG)
+## Part 2 · Ask my cards (RAG)
 
-Ask about rewards, fees or benefits for Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover
-it. The answer comes only from the issuers' terms, every fact cites its document and page, and when the
-terms don't say, it answers "Not in the documents."
+> **Use case:** helps a household answer reward, fee and benefit questions about Chase Sapphire Preferred,
+> Amex Gold, Citi Double Cash and Discover it, from the issuers' own terms, inside the dashboard, with
+> **97% of claims supported by a cited source** and a clear **"Not in the documents."** when the terms don't say.
 
-![Ask my cards: a cited answer about foreign transaction fees, and "Not in the documents." for a question the terms don't cover](docs/images/screenshots/11-ask-my-cards.png)
+![Ask my cards: a cited answer and a refusal](docs/images/screenshots/11-ask-my-cards.png)
 
-Hybrid search (BM25 + Pinecone) → Voyage rerank → card filter and a minimum score → Claude Sonnet 5.5 with
-numbered sources → citation check. On a 20-question golden set, the final version finds the proof in the
-top 5 for 94% of questions. 88% of its answers have every claim supported by a cited source (97% of claims),
-and it refuses all 3 questions it should, in about 6 seconds and 2 cents an answer.
+### How a question is answered
 
-Design, experiments and results: [docs/ask-my-cards.md](docs/ask-my-cards.md). It is built step by step in
-seven notebooks: [notebooks/README.md](notebooks/README.md).
+```mermaid
+flowchart LR
+    Q["Question"] --> C{"Names<br/>one card?"}
+    C -- yes --> S1["Search only<br/>that card"]
+    C -- no --> S2["Search<br/>all 4 cards"]
+    S1 & S2 --> H["Hybrid search<br/>BM25 + Pinecone<br/>merged with RRF"]
+    H --> RR["Voyage rerank<br/>keep top 5"]
+    RR --> M{"Best score<br/>≥ 0.45?"}
+    M -- no --> NO["Not in the documents."]
+    M -- yes --> G["Claude Sonnet 5.5<br/>answers from numbered sources"]
+    G --> V{"Refused, or a<br/>citation invalid?"}
+    V -- yes --> NO
+    V -- no --> A["Answer with [n] citations<br/>card · document · page"]
+```
 
-## The pages
+The documents are read once, cleaned (repeated headers and footers dropped), cut into 425 chunks of 1,200
+characters that keep their card, document and page, then embedded with `voyage-4` into Pinecone. Three
+checks guard the "I don't know" path: weak evidence, the model's own refusal, and missing or invalid
+citations. Details in [docs/ask-my-cards.md](docs/ask-my-cards.md).
 
-| Page | Question it answers | Screenshot |
-| --- | --- | --- |
-| **Home** | Did this month go OK, and what should we do? | [view](docs/images/screenshots/01-home-young-family.png) |
-| **Explore** | When, on what, by whom, and which charges? Every click narrows the selection. | [view](docs/images/screenshots/04-explore.png) |
-| **Bills and cards → Recurring and fees** | What repeats, on which card, what went up, and what is due next? | [view](docs/images/screenshots/06-recurring-and-fees.png) |
-| **Bills and cards → Card rewards** | Is each purchase on the best card the family already holds? | [view](docs/images/screenshots/07-card-rewards.png) |
-| **Reports → Recap** | A printable summary of one month or the whole year | [month](docs/images/screenshots/08-recap-month.png) · [year](docs/images/screenshots/09-recap-year.png) |
-| **Reports → Transactions search** | Find any charge | [view](docs/images/screenshots/10-transactions.png) |
-| **Ask my cards** | What do my card's terms say? Cited answers, or "Not in the documents" | [view](docs/images/screenshots/11-ask-my-cards.png) · [design](docs/ask-my-cards.md) |
+### How it was tested
 
-The left sidebar holds the household picker and every filter (period, member, card, category, merchant).
-The selection carries across pages and is kept in the URL, so any view can be bookmarked.
-The [page guide](docs/pages.md) explains every chart and what a click does.
+```mermaid
+flowchart LR
+    GS["20-question golden set<br/>reference answer + exact proof quotes"] --> RUN["Run a version"]
+    RUN --> RET["Retrieval<br/>proof in top 5?"]
+    RUN --> JUD["Judge (GPT-5 mini)<br/>is each claim in its cited source?"]
+    RUN --> REF["Refusals<br/>3 must-refuse questions"]
+    RET & JUD & REF --> CMP["Compare with<br/>the last version"]
+    CMP -- "change one thing" --> RUN
+```
+
+The golden set ([`evals/golden_set.yaml`](evals/golden_set.yaml)) has 4 single-document, 9 comparison,
+4 fine-print and 3 must-refuse questions. Five versions were tried, one change at a time:
+
+| Version | One change | Answers fully supported | Must-refuse refused |
+| --- | --- | --- | --- |
+| v1 | Hybrid search + rerank, first prompt | 61% | 2 of 3 |
+| v2 | Search only the card the question names | 56% | 2 of 3 |
+| v3 | Prompt v2: sources in tags, refusal check last | 75% | 3 of 3 |
+| **v4** | **Minimum rerank score 0.45** | **88%** | **3 of 3** |
+| v5 | Search each card, 8 chunks | 59% | 3 of 3 |
+
+**Final (v4):** proof found in the top 5 for 94% of questions, 97% of claims supported, all 3 refusals right,
+no wrong refusals, about 6 seconds and 2 cents an answer. The lesson: retrieval stayed at 94% throughout. The
+gains came from how the evidence was framed and when to refuse. More chunks (v5) made answers worse.
+
+Known gaps: comparison questions are the weakest, a few facts are not in the documents (so the right answer
+is partial), and the documents are refreshed by hand. All results: [`evals/results/`](evals/results/).
+Built step by step in seven notebooks: [notebooks/README.md](notebooks/README.md).
+
+## Testing the dashboard
+
+The sample data has 38 planted problems (duplicates, price rises, double charges) in an answer key. The
+rules find all 37 they are meant to find. Run the four checks with
+`for t in tests/validate_*.py; do python "$t"; done`. More in [testing](docs/testing.md).
 
 ## Run it
 
-You need Python 3.10 or newer (it is built and tested on 3.12).
+Python 3.10 or newer (built on 3.12), from the project folder:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-```
-
-```bash
 pip install -r app/requirements.txt
-```
-
-```bash
 streamlit run app/app.py
 ```
 
-The dashboard opens at http://localhost:8501. Run it from the project folder.
+It opens at http://localhost:8501. **Ask my cards** also needs `pip install -r notebooks/requirements.txt`,
+the Voyage, Pinecone and OpenRouter keys in `.env` (copy `.env.example`) and the issuer documents (see
+[notebooks/README.md](notebooks/README.md)). Without them, that page says what is missing and the rest works.
 
-The **Ask my cards** page also needs `pip install -r notebooks/requirements.txt`, API keys in `.env` (copy
-`.env.example`) and the issuer documents. See [notebooks/README.md](notebooks/README.md). Without them,
-that page says what is missing and every other page works as before.
+## Learn more
 
-On a Mac whose only Python is 3.9, use [uv](https://docs.astral.sh/uv/) to get 3.12:
-`uv venv --python 3.12 .venv && uv pip install -r app/requirements.txt`.
-
-The sample data is already in `data/sample/`. To rebuild it (same seed, same files every time):
-
-```bash
-python3 scripts/generate_sample_data.py
-```
-
-## Check it works
-
-Four test scripts check the rules against known answers. Run them from the project folder:
-
-```bash
-for t in tests/validate_*.py; do python "$t"; done
-```
-
-The sample data has 38 planted problems (duplicates, price rises, double charges and so on) listed in an
-answer key, and the insight rules find all 37 they are meant to find. See [testing](docs/testing.md).
-
-## How it is built
-
-Python, pandas, [Streamlit](https://streamlit.io) for the pages and [Plotly](https://plotly.com/python/) for
-the charts. The app reads CSV files directly; there is no database. All the logic (insights, card rewards,
-price history, the to-do list) is plain pandas with no Streamlit inside, so it can be tested on its own.
-
-```
-CSV files ──► data.py ──► rule engines ─────────► findings.py ──────────► pages
-              (load)      insights.py             (one ranked to-do list)
-                          rewards.py
-                          recurring_calc.py
-```
-
-More in [architecture](docs/architecture.md).
-
-## Documentation
-
-| Read this | To learn |
+| Read | For |
 | --- | --- |
-| [Project overview](docs/overview.md) | The problem, who it is for, the sample households, and what makes it different |
-| [User journey](docs/user-journey.md) | A monthly check-in, step by step |
-| [Worked examples](docs/examples.md) | Real findings from the sample data and how each was worked out |
-| [Page guide](docs/pages.md) | Every page and chart, and what a click does |
-| [Architecture](docs/architecture.md) | Files, data flow and the main design choices in the code |
-| [Sample data](docs/sample-data.md) | The households, the columns, the categories and the planted problems |
-| [Testing](docs/testing.md) | What each test checks, and how to retake the screenshots |
-| [Roadmap and limitations](docs/roadmap.md) | What is built, what could come next, and what is out of scope |
-| [Ask My Cards](docs/ask-my-cards.md) | The RAG assistant: pipeline, experiments, eval results and known gaps |
-| [Decision log](docs/decisions/README.md) | 28 short records of every major decision, and why |
+| [Project overview](docs/overview.md) · [User journey](docs/user-journey.md) | The problem, who it is for, a monthly check-in |
+| [Page guide](docs/pages.md) · [Worked examples](docs/examples.md) | Every page and chart, and how findings are worked out |
+| [Ask My Cards](docs/ask-my-cards.md) | Pipeline, experiments, eval results and known gaps |
+| [Architecture](docs/architecture.md) · [Sample data](docs/sample-data.md) | Code layout, data flow, the households and planted problems |
+| [Decision log](docs/decisions/README.md) · [Roadmap](docs/roadmap.md) | Every major decision and why, what's next and out of scope |
 
-## Project structure
+<details>
+<summary>Project structure</summary>
 
 ```
 ai-finance-hub/
-├── app/
-│   ├── app.py               # starts the app: theme, navigation, sidebar
-│   ├── ui.py                # shared selection, filters, colours, cards and tiles
-│   ├── data.py              # loads the CSVs
-│   ├── insights.py          # every insight rule (duplicates, price rises, fees, spikes ...)
-│   ├── findings.py          # turns insights and card switches into one ranked to-do list
-│   ├── rewards.py           # values each purchase on every family card
-│   ├── recurring_calc.py    # price history and next-charge dates
-│   ├── yearly_recap.py      # the year in review
-│   ├── ask_backend.py       # Ask my cards: wraps the RAG pipeline in notebooks/learn/lab.py
-│   └── views/               # one file per page
+├── app/                     # Streamlit app: app.py, shared ui.py, rule engines, views/ (one file per page)
+│   └── ask_backend.py       # Ask my cards: wraps the RAG pipeline in notebooks/learn/lab.py
 ├── data/
 │   ├── sample/              # generated households, cards and the answer key
 │   ├── rewards/             # card reward rules, editable without touching code
-│   └── corpus/sources.yaml  # Ask my cards: the issuer documents (not committed) and where they came from
-├── docs/                    # the documents listed above, decisions and screenshots
-├── evals/                   # Ask my cards: 20-question golden set and the experiment results
+│   └── corpus/sources.yaml  # the issuer documents (not committed) and where they came from
+├── docs/                    # guides, decisions and screenshots
+├── evals/                   # golden set and experiment results
 ├── notebooks/learn/         # Ask my cards, step by step (read, chunk, search, answer, test, experiments)
-├── scripts/
-│   ├── generate_sample_data.py
-│   └── take_screenshots.py
+├── scripts/                 # sample-data generator, screenshot script
 └── tests/                   # four validation scripts
 ```
 
-## Limitations
+</details>
 
-Sample data only, credit cards only (no income or bank accounts), US-style cards and categories, and reward
-rates checked against 2026 card terms but not updated automatically. See
-[roadmap and limitations](docs/roadmap.md).
+**Limitations:** sample data only, credit cards only (no income or bank accounts), US cards and categories,
+and card terms saved in Dec 2026 and not updated automatically.
