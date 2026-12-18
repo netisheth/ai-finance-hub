@@ -27,8 +27,9 @@ node tests/validate_opportunities.js
 - The trace tests compare the same request with and without recording, verify rankings
   and citation numbers, and check failures using simulated providers and temporary files.
 - The evaluation tests check offline imports, grading, custom questions, evidence matching,
-  missing grades, manual overrides and comparisons. Install PyYAML from the notebook
-  requirements to load the answer key.
+  missing grades, manual overrides and comparisons. They also verify that an incomplete
+  judge response and a blocked question produce distinct warnings. Install PyYAML from
+  the notebook requirements to load the answer key.
 - The JavaScript checks match each of the five opportunities to its charges and test how
   the results change when the input transactions change.
 
@@ -47,9 +48,12 @@ transactions. Select Amazon.com to see $704.07 across 16 transactions.
 Switch to Subscriptions and expand **Show 5 more**. The gap between the monthly
 comparison and the chart should stay the same when you expand or collapse the list.
 
-Run `python tests/smoke_wallet.py` for the Ask My Cards interface. The browser
-supplies simulated replies to test citation links, card selection, duplicate replies,
-refusals, retries and clearing the conversation. This does not test live retrieval.
+Run `python tests/smoke_wallet.py` for the Ask My Cards interface. At 1366, 390 and
+320 pixels wide, the browser supplies simulated replies to test card selection, duplicate
+replies, refusals, retries and clearing the conversation. It checks that **View sources**
+is visible before a long answer, repeated card names collapse into one label, and a
+citation opens the original passage even when the numbering skips an uncited source.
+The [live checks](#live-card-questions) below exercise retrieval.
 
 Navigation testing also checks that **Other categories** keeps the same category set across
 the prior period, the 12 bars, and month selections. The four largest categories
@@ -89,6 +93,30 @@ original refusal reason. Note the question ID and any missing or unsupported cla
 notes local. Count a provider or setup error as blocked and a withheld draft with bad
 citations as a citation failure. Neither is a successful evidence-based refusal.
 
+### Check a saved run
+
+Use the folder printed at the end of the run. From the repository root, replace
+`RUN_DIRECTORY` below with that folder's name to reopen the report offline.
+
+```bash
+python scripts/evaluate_cards.py --report "evals/runs/cards/RUN_DIRECTORY"
+```
+
+The [evaluation notebook](../notebooks/learn/step8_evaluate.ipynb) can also open that
+directory. Read the totals and the affected IDs before deciding what needs another test.
+
+| Observation | Check |
+| --- | --- |
+| Request blocked | Inspect `reason` and the last recorded stage. A setup, retrieval or generation failure can leave no answer to grade. |
+| Judge result missing or incomplete | Inspect `judge_error`, `correctness` and `faithful` independently. In the December 18 extended run, X12 scored 5/5 on correctness but lacked a claim review and remained unrated. |
+| Claim flagged despite a high correctness score | Check the question for supplied amounts and dates. The claim judge sees only the answer and cited passages. |
+| Scope check passes but answer discusses another product | Check the section heading on the cited page, particularly in shared rewards documents. |
+
+The CLI exits with status 1 for either a blocked request or a judge error. A saved
+answer remains available for inspection. Keep manual verdicts in the run’s local
+`reviews.json`. The [December 18 review](evaluation-review.md) reports the original
+automated grades and records analysis separately.
+
 ## Screenshots
 
 Leave the four-card app running. In a second terminal, install the capture tools once,
@@ -102,6 +130,8 @@ python scripts/take_screenshots.py
 
 The script uses `http://localhost:8501` by default and makes no model calls.
 Set `APP_URL` to change the server address or `CHROME_PATH` to use an installed browser.
+The two [wallet answer captures](ask-my-cards.md#try-two-questions) separately replay
+saved results from Q04 and Q20. The standard screenshot script captures the dashboard.
 
 For the [classic screenshots](images/screenshots/), run `streamlit run app/classic.py`
 instead and point `python scripts/classic_screenshots.py` at that server. Set `ONLY=07`
@@ -126,9 +156,9 @@ python tests/validate_rewards.py
 | Script | Checks | Recorded on Dec 11, 2026 |
 | --- | --- | --- |
 | `validate_insights.py` | Every insight rule against the answer key, for all three households. It also lists the extra findings that are not in the answer key, so they can be reviewed by eye. | 37 of 37 planted problems found (the 38th, seasonal kids' spending, is a pattern, not an alert) |
-| `validate_findings.py` | The to-do list and one-off checks: every finding lands in exactly one list, to-dos are ranked by dollars a year, card switches are worth $10 or more and use only held cards, the money-leaks total adds up, and the young family's known totals (price rises $3,263, duplicates $547) | 33 checks pass |
+| `validate_findings.py` | Every finding lands in one list. Tasks rank by annual savings, switches use held cards and save at least $10, and totals reconcile. The young family shows $3,263 in price increases and $547 in duplicates. | 33 checks pass |
 | `validate_recurring.py` | Price rises are found at the right month, usage-based bills (electricity, water) are not called price rises, next charges fall in the right window, stopped plans get no next charge, and a duplicate Netflix shows two upcoming charges | 15 checks pass |
-| `validate_rewards.py` | Card rewards: only held cards are suggested, the best-card plan is never below what was earned, fees and payments earn nothing, own-cards mode keeps each purchase with its holder, the 6% grocery cap and the Discover rotating cap hold, warehouse clubs are not supermarkets, refunds take rewards back | 31 checks pass |
+| `validate_rewards.py` | Recommendations use held cards and match or improve on actual rewards. Fees and payments earn nothing. Refunds reverse rewards. Own-cards mode preserves the holder. The 6% grocery and Discover rotating caps apply, with warehouse clubs excluded from supermarkets. | 31 checks pass |
 
 The original page checks included opening a category from a chart, inspecting price
 history and selecting a card category. These were one-off browser checks. See the

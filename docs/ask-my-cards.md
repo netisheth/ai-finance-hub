@@ -12,16 +12,22 @@ when it matters.
 | Ask | What to check |
 | --- | --- |
 | Which card has no foreign transaction fee? | Open the citations. In the saved corpus, Amex Gold has no foreign transaction fee and Citi Double Cash lists 3%. The saved Chase and Discover documents leave this fee open. |
-| What trip delay coverage does the Citi Double Cash have? | The saved v4 run returned **“Not in the documents.”** A different card’s travel guide cannot establish Citi coverage. |
+| What trip delay coverage does the Citi Double Cash have? | The scope narrows to Citi. The wallet says it could not verify coverage in the saved Citi documents. A different card’s travel guide cannot establish Citi coverage. |
 
 A single selected card restricts both search methods to its documents. With **All 4 cards**,
 the app detects a uniquely named product or searches across the corpus. **Search scope**
 shows which cards were eligible for that question. **Cited** lists only the cards referenced
 by the answer. **View sources** counts distinct cited passages and keeps the original
-numbers, so a sequence like [1], [2], [4] is expected when [3] was unused.
+numbers. For example, a citation can skip from `[2]` to `[4]` when `[3]` was unused.
+Select a number to open its page and excerpt. The app never adds household transactions
+to the question.
 
-The sample household
-changes the cards shown in the interface. It never adds transaction rows to the question.
+| Q04 · All four cards eligible, two cited | Q20 · Search narrowed to Citi |
+| --- | --- |
+| [![Wallet answer on foreign transaction fees citing Amex Gold and Citi Double Cash](images/four-cards/ask-fee.png)](images/four-cards/ask-fee.png) | [![Wallet shows Citi Double Cash as the effective scope and says the saved terms cannot verify trip-delay coverage](images/four-cards/ask-decline.png)](images/four-cards/ask-decline.png) |
+
+These screenshots replay the December 18 v4 recheck results in the updated wallet.
+Open either image to enlarge it. The underlying search and answer settings stayed the same.
 
 ## How it works
 
@@ -41,7 +47,21 @@ changes the cards shown in the interface. It never adds transaction rows to the 
 The [Streamlit adapter](../app/ask_ui.py) calls the existing [backend](../app/ask_backend.py).
 The app and Step 7 experiments use the same [Python functions](../notebooks/learn/lab.py).
 [Step 5](../notebooks/learn/step5_answer.ipynb) also demonstrates the flow in LangGraph.
-See the [architecture diagram](architecture.md) for the data paths and service boundaries.
+See [the request flow](architecture.md#what-happens-when-someone-asks-a-question) for the
+data paths and [Q04’s citation map](architecture.md#follow-a-citation-back-to-the-page)
+for the document and page behind each source number.
+
+## December 18 evaluation
+
+The [new evaluation review](evaluation-review.md) compares the saved v4 run with a recheck
+of the same 20 questions and separately reports 24 new scenarios. The recheck retrieved
+the same number of reference phrases (32/44). The judge found every claim supported in
+14 of 17 answers, one fewer than in the original run. Both live runs declined every
+question that required a refusal. One extended answer lacked a usable claim grade.
+
+The traces also exposed two limits. A shared Amex rewards file contains terms for several
+products, so a matching card label can still lead to irrelevant text. And the claim judge
+could flag a valid calculation when one input came from the user's question.
 
 ## Results from the saved v4 run
 
@@ -101,6 +121,10 @@ The timing helper used a zero score threshold and allowed up to eight passages f
 questions. That explains why the timed Citi query reached generation when the v4 test
 stopped early. The timing sample cannot establish live v4 latency or price.
 
+In the December 18 runs with the actual v4 settings, median request time was 6.19 seconds
+for the original questions and 4.72 seconds for the additional checks. [Six requests](evaluation-review.md#timing-and-retries)
+took over 15 seconds. Those measurements include retry waits and exclude judge time.
+
 ## Run it locally
 
 With a configured environment, use `streamlit run app/app.py` from the project root.
@@ -145,10 +169,10 @@ Pass a specific JSON file path to either command to revisit a previous request.
 | Final | Up to five reranked passages. A top score below 0.45 stops the request before generation. |
 | Cited | Final passages referenced in the accepted answer. Check the supporting quotes in **View sources**. |
 
-For example, a Chase document with two merged passages and zero final passages
-was considered and then dropped during reranking. Zero returned passages alone
-cannot establish whether a document contains a fee. A dash means a stage was
-unavailable. Compare scores within a stage because the scales differ.
+For Q04 in the recheck, the one Chase passage in the merged list dropped out during
+reranking. No Discover passage appeared in either top 20. Neither observation establishes
+whether those cards charge a fee. A dash means a stage was unavailable. Compare scores
+within a stage because the scales differ.
 
 Each valid attempt writes a private JSON file in `.local/ask-traces/`, which Git ignores.
 It includes the question, accepted answer or refusal/error reason, retrieval metadata,
@@ -163,9 +187,18 @@ recording, restart with `python -m streamlit run app/app.py` without the flag.
 ## Evaluate your questions
 
 The wallet and the [test script](../scripts/evaluate_cards.py) use the same v4 answer
-function. Recording starts with the request. Each search step contributes its results
-as it runs. The wallet saves the trace on completion or failure when recording is enabled.
-Scoring happens afterward and cannot change the answer.
+function. A trace starts with the request. Each search step contributes its results
+as it runs. Scoring happens afterward and cannot change the answer.
+
+| Goal | How to do it | New provider calls |
+| --- | --- | --- |
+| Record the next wallet question | Launch Streamlit with `AI_FINANCE_EVAL=1` | Normal retrieval and any generation, no judge |
+| Inspect a saved request | `python scripts/show_trace.py --details` | None |
+| Import wallet traces into a report | `python scripts/evaluate_cards.py --traces` | None |
+| Run new questions against the app backend | `--question`, `--questions` or `--golden` | Live requests, plus optional `--judge` calls |
+
+Running a benchmark in another terminal leaves wallet recording unchanged. Wallet
+questions never append themselves to the reference set.
 
 ### Review an answer you already saw
 
@@ -252,10 +285,12 @@ are tracked separately from justified refusals. Model scores may vary between ru
 | Faithfulness and correctness | The optional judge checks claims against the cited passages. With a reference, it also scores completeness and correctness from 1 to 5. |
 | Pass rate | Passes divided by graded attempts. Always check the graded count alongside the total. Unrated and blocked attempts are excluded. |
 
-`--judge` sends the answer and cited evidence for an extra assessment, plus a separate
-comparison when a reference is present. These calls can cost money. The default judge
-is `openai/gpt-5-mini` via OpenRouter. Set `JUDGE_MODEL` to change it. Review its
-claims and omissions before treating a score as conclusive.
+`--judge` sends the answer and cited evidence for a claim assessment. A separate
+correctness assessment includes the question, answer and reference when available.
+The claim assessment omits the original question, which matters for [user-supplied
+amounts and dates](evaluation-review.md#when-the-judge-missed-the-question).
+These calls can cost money. The default judge is `openai/gpt-5-mini` via OpenRouter.
+Set `JUDGE_MODEL` to change it. Review the flagged claims and omissions.
 
 A correct required refusal passes. A wrong refusal, an answer where refusal was
 required, or invalid citations fail. A service error is blocked. For judged answers,
@@ -271,6 +306,12 @@ and available pipeline token counts. Judge time is separate. Keep test files pri
 and clear notebook outputs before committing. Use `--report RUN_FOLDER` to reopen a
 saved evaluation or append `--compare PREVIOUS_FOLDER` to compare the latest attempts
 for matching questions and selected cards.
+
+If a run reports a problem, the CLI lists blocked request IDs and incomplete judge
+results separately. Inspect `reason` for failed requests and `judge_error` for missing
+assessments in `results.csv`. Either warning returns exit code 1. Successfully saved
+answers remain available. [Review a saved run offline](testing.md#check-a-saved-run)
+before repeating any paid requests.
 
 ## Limits of the saved documents
 

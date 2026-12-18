@@ -6,7 +6,7 @@ Mike and Sara spent **$6,765.39** in November. Their statement history shows two
 
 [![November overview for Mike and Sara with a monthly spending trend, four cards, review items and category totals](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
 
-[Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [RAG experiments](docs/ask-my-cards.md) · [Test results](evals/results/lab_report.md) · [Screenshots](docs/images/four-cards/)
+[Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [RAG experiments](docs/ask-my-cards.md) · [Evaluation review](docs/evaluation-review.md) · [Screenshots](docs/images/four-cards/)
 
 ## Walk through the household
 
@@ -23,32 +23,41 @@ The [synthetic household](data/sample/four_cards/) has 2,003 transactions over 2
 
 ## Ask My Cards
 
-My wallet accepts free-text questions about Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover it. With **All 4 cards** selected, a question that names one product can narrow the search automatically. A selected card explicitly scopes the search.
+Ask about Chase Sapphire Preferred, Amex Gold, Citi Double Cash or Discover it. Choose one card to restrict the search, or leave **All 4 cards** selected. In that mode, naming one product narrows the search automatically.
 
 - **“Which card has no foreign transaction fee?”** Compare **Search scope** with the cards listed under **Cited**. Open **View sources** to read the supporting excerpts.
 - **“What trip delay coverage does the Citi Double Cash have?”** In the saved run, the best Citi passage scored 0.41 against a 0.45 cutoff. The assistant declined to answer. Missing evidence does not establish that a benefit is absent.
 
 [![Ask My Cards in the wallet, alongside annual reward estimates and fees](docs/images/four-cards/wallet.png)](docs/images/four-cards/wallet.png)
 
-The [Streamlit component](app/client/) sends a question and optional product selection to the [Python adapter](app/ask_ui.py). The [v4 pipeline](app/ask_backend.py) searches nine issuer documents using BM25 and Pinecone, merges the results and reranks up to 20 candidates with Voyage. It takes five passages into the evidence check. The answer must use valid citation numbers. The wallet shows the document, page and excerpt for each citation. Optional local traces retain retrieval scores.
+### Follow a citation
+
+In the December 18 recheck, **all four cards** were eligible for the fee question. The [v4 pipeline](app/ask_backend.py) combined keyword and vector search across nine documents. Voyage reranked 20 candidates. The answer model saw five passages and cited four of them, covering Amex and Citi. Select `[5]` in that answer to see the Citi agreement excerpt from page 5. The saved terms leave Chase and Discover fees unresolved.
+
+[![The foreign fee question moves from four eligible cards through search and reranking to a cited answer. Weak evidence stops generation on the Citi trip-delay question.](docs/images/ask-answer-path.png)](docs/architecture.md#what-happens-when-someone-asks-a-question)
 
 The model receives no automatically attached transactions or chat history. Treat each question as independent. Questions and evidence use external services, so keep personal details out of the input. This demo uses synthetic data and has no bank connections.
 
-[![Application architecture separating household calculations from issuer-document search](docs/images/finance-hub-architecture.png)](docs/architecture.md)
+[Compare both wallet replies](docs/ask-my-cards.md#try-two-questions) · [Explore the two data paths](docs/architecture.md) · [Inspect the request handler](app/ask_ui.py) · [See how the wallet displays sources](app/client/wallet.js)
 
 ## What the evaluation found
 
-The [20-question test set](evals/golden_set.yaml) contains 17 answerable questions and three that require a refusal. These are the **saved v4 results** for the original issuer snapshot. The redesigned interface uses that same retrieval and answer code.
+The app keeps **v4**. In the [original experiments](evals/results/lab_report.md), v5 searched each card separately and used up to eight passages. It found more reference quotes (77% vs. 73%), but the share of fully supported answers fell from 88% to 59%.
 
-| Check | Result |
-| --- | ---: |
-| At least one reference quote in the top five | 16/17 |
-| Individual claims supported, according to a separate model judge | 97% |
-| Answers with every claim supported | 15/17 (88%) |
-| Unsupported questions declined | 3/3 |
-| Answerable questions declined | 0/17 |
+On December 18, 2026, I repeated the [20 original questions](evals/golden_set.yaml) with v4 and tested [24 additional scenarios](evals/extended_checks.yaml) separately. The dashboard, tracing and evaluation tools use the same answer pipeline.
 
-In [v5](evals/results/lab_summary.csv), searching each card separately with up to eight passages raised reference quote coverage from 73% to 77%. The share of fully supported answers fell to 59%. The app keeps v4. This small test set and an automated judge leave room for errors, so the interface shows the evidence. [Timing measurements](docs/ask-my-cards.md#timing-and-cost) came from a separate five-request run with different settings.
+| Measure | Saved v4 | v4 recheck | Extended checks |
+| --- | ---: | ---: | ---: |
+| Questions with a reference quote in the top five | 16/17 | 16/17 | 18/18 |
+| Individual claims judged supported | 97% | 98.3% | 91.5% |
+| Answers with every claim judged supported | 15/17 | 14/17 | 12/17 |
+| Correct refusals | 3/3 | 3/3 | 6/6 |
+| Incorrect refusals | 0 | 0 | 0 |
+| Mean correctness out of 5 | 3.71 | 3.76 | 4.78 |
+
+One extended answer lacked a claim grade. A separate issue emerged when the judge challenged a correct calculation because it never saw the purchase amount in the question. The assistant also missed evidence in some comparisons. In one case, all five final passages came from Chase even though the question asked about Chase and Amex.
+
+[Read the evaluation review](docs/evaluation-review.md) for the actual questions, grading limits, response times and next experiments. The [historical version table](evals/results/lab_summary.csv) preserves the original results.
 
 ## Run locally
 
@@ -79,6 +88,10 @@ and run comparisons. The [evaluation guide](docs/ask-my-cards.md#evaluate-your-q
 also covers live questions, test files and the optional model judge. Run the
 [24 additional checks](evals/extended_checks.yaml) separately from the
 [original benchmark](docs/ask-my-cards.md#recheck-v4-and-test-new-questions).
+
+### Try the portfolio preview
+
+The separate [Streamlit preview](https://github.com/netisheth/ai-finance-hub/blob/demo/streamlit-public/demo/README.md) pairs the synthetic household with 15 saved examples. It runs without API keys. Its interface can differ from this build. For the live walkthrough and evaluation, use `app/app.py` on this branch.
 
 ## Verify the build
 
