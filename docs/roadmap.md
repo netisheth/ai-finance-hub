@@ -1,5 +1,8 @@
 # Roadmap and limitations
 
+> **Classic dashboard.** These plans and limitations describe the earlier dashboard.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
 This is a portfolio prototype on sample data ([decision 0016](decisions/0016-roadmap-scope.md)). It is meant
 to show product thinking, data work and dashboard design, not to be a finance service.
 

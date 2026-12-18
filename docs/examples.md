@@ -1,5 +1,8 @@
 # Worked examples
 
+> **Classic dashboard.** The calculations below use the original sample households and rules.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
 Real findings from the sample data, with the rule behind each one and how its number is worked out.
 All numbers come from the dashboard with its default view (last 12 months, December 2025 to November 2026)
 unless a date is given. The same rule text appears in the app under **How?** on each to-do item.

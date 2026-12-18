@@ -1,12 +1,15 @@
 # Household spending dashboard: visuals and insights
 
-Dec 11, 2026 · Living version: https://claude.ai/artifact/8J34rDT33utKWnPNup9Ca6
+> **Classic dashboard.** This proposal predates the three-household dashboard.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
+December 11, 2026
 
 > **This is the original design (Dec 11, 2026), kept for history.** The dashboard has since been redesigned
 > into three views (Home, Explore, Bills and cards) plus Reports, with one shared selection in a left sidebar.
-> For the dashboard as it is today, read the [page guide](pages.md). For what changed and why, see decisions
+> For the later classic dashboard, read the [page guide](pages.md). For what changed and why, see decisions
 > [0021](decisions/0021-three-views-one-selection.md) to [0027](decisions/0027-dot-grid-and-bill-clock.md)
-> and the summary in the [decision log](decisions/README.md#where-we-ended-up).
+> and the summary in the [decision log](decisions/README.md#original-dashboard).
 
 ## Summary
 

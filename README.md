@@ -1,168 +1,83 @@
 # AI Finance Hub
 
-**A household spending dashboard that puts every credit card in one place and tells a family what is worth acting on.**
+**See where the household spent money, review charges worth a second look and check the fine print on the same four cards.**
 
-Most families spend on several cards, held by different people, at different banks. Nobody sees the whole
-picture, so the same subscription gets paid twice, prices creep up, fees go unnoticed, and groceries land on
-the card that pays the least back. This dashboard brings all of those cards together and answers three
-questions:
+Mike and Sara spent **$6,765.39** in November. Their statement history shows two Netflix charges on different cards. Are both plans still needed? A second question comes up before a trip abroad. Which card charges a foreign transaction fee, and where does the issuer say so?
 
-1. **Did this month go OK?**
-2. **Where did the money go, and who spent it?**
-3. **What should we do about it?** (with a dollar value a year for each item)
+[![November overview for Mike and Sara with a monthly spending trend, four cards, review items and category totals](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
 
-![Home page for the sample young family](docs/images/screenshots/00-hero.png)
+[Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [RAG experiments](docs/ask-my-cards.md) · [Test results](evals/results/lab_report.md) · [Screenshots](docs/images/four-cards/)
 
-> **Status:** a working portfolio prototype on generated sample data. No bank connections and no real
-> personal data. Every insight is a plain rule you can read, not an AI guess. The one AI feature,
-> **Ask my cards**, answers only from the card issuers' own terms and cites the page.
+## Walk through the household
 
-## What it finds
-
-For the sample young family (two parents, two kids, four cards), the dashboard finds **about $4,452 a year
-worth a call**:
-
-| Type | Example | A year |
+| Screen | Try it | Phone |
 | --- | --- | --- |
-| Price rises | Daycare up 10%, car insurance up 28%, internet promo ended | $3,263 |
-| Duplicates and overlaps | Netflix billed on two cards, two music plans, two cloud plans | $547 |
-| Better card for the purchase | Kids' spending on a 1% card when a 2% card is in the family | $642 |
+| [Overview](docs/images/four-cards/overview.png) | Compare November with October. Select a category to see its charges. | [View](docs/images/four-cards/phone-overview.png) |
+| [Explore](docs/images/four-cards/explore.png) | Search for Netflix, then open a transaction to check the card and cardholder. | |
+| [Opportunities](docs/images/four-cards/opportunities.png) | Inspect the 24 purchases behind the estimate for kids’ expenses. | |
+| [My wallet](docs/images/four-cards/wallet.png) | Check annual rewards after fees. Type a question about a benefit and follow its citations. | [View](docs/images/four-cards/phone-wallet.png) |
 
-It also flags one-off things to check: double charges, unusual purchases, travel spikes and categories that
-moved. See [worked examples](docs/examples.md) for how each number is reached.
+The [synthetic household](data/sample/four_cards/) has 2,003 transactions over 24 months. Spending, recurring charges and rewards use explicit rules. For example, the same $24,094 of kids’ purchases at 1% and 2% produces an **estimated $240.94 difference**. That assumes eligible purchases, points worth 1¢ and full payment of the Citi balance. The comparison covers December 2025 through November 2026. Changing the dashboard month keeps that annual period fixed.
 
-## Ask my cards (Week 2: RAG)
+## Ask My Cards
 
-Ask about rewards, fees or benefits for Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover
-it. The answer comes only from the issuers' terms, every fact cites its document and page, and when the
-terms don't say, it answers "Not in the documents."
+My wallet accepts free-text questions about Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover it. With **All 4 cards** selected, a question that names one product can narrow the search automatically. A selected card explicitly scopes the search.
 
-Hybrid search (BM25 + Pinecone) → Voyage rerank → card filter and a minimum score → Claude Sonnet 5.5 with
-numbered sources → citation check. On a 20-question golden set, the final version finds the proof in the
-top 5 for 94% of questions. 88% of its answers have every claim supported by a cited source (97% of claims),
-and it refuses all 3 questions it should, in about 6 seconds and 2 cents an answer.
+- **“Which card has no foreign transaction fee?”** Open **View sources** to compare the cited excerpts with the full list of retrieved passages.
+- **“What trip delay coverage does the Citi Double Cash have?”** In the saved run, the best Citi passage scored 0.41 against a 0.45 cutoff. The assistant declined to answer. Missing evidence does not establish that a benefit is absent.
 
-Design, experiments and results: [docs/ask-my-cards.md](docs/ask-my-cards.md). It is built step by step in
-seven notebooks: [notebooks/README.md](notebooks/README.md).
+[![Ask My Cards in the wallet, alongside annual reward estimates and fees](docs/images/four-cards/wallet.png)](docs/images/four-cards/wallet.png)
 
-## The pages
+The [Streamlit component](app/client/) sends a question and optional product selection to the [Python adapter](app/ask_ui.py). The [v4 pipeline](app/ask_backend.py) searches nine issuer documents using BM25 and Pinecone, merges the results and reranks up to 20 candidates with Voyage. It takes five passages into the evidence check. The answer must use valid citation numbers. Users can inspect the document, page, quoted text and search scores.
 
-| Page | Question it answers | Screenshot |
-| --- | --- | --- |
-| **Home** | Did this month go OK, and what should we do? | [view](docs/images/screenshots/01-home-young-family.png) |
-| **Explore** | When, on what, by whom, and which charges? Every click narrows the selection. | [view](docs/images/screenshots/04-explore.png) |
-| **Bills and cards → Recurring and fees** | What repeats, on which card, what went up, and what is due next? | [view](docs/images/screenshots/06-recurring-and-fees.png) |
-| **Bills and cards → Card rewards** | Is each purchase on the best card the family already holds? | [view](docs/images/screenshots/07-card-rewards.png) |
-| **Reports → Recap** | A printable summary of one month or the whole year | [month](docs/images/screenshots/08-recap-month.png) · [year](docs/images/screenshots/09-recap-year.png) |
-| **Reports → Transactions search** | Find any charge | [view](docs/images/screenshots/10-transactions.png) |
-| **Ask my cards** | What do my card's terms say? Cited answers, or "Not in the documents" | [design](docs/ask-my-cards.md) |
+The model receives no automatically attached transactions or chat history. Treat each question as independent. Questions and evidence use external services, so keep personal details out of the input. This demo uses synthetic data and has no bank connections.
 
-The left sidebar holds the household picker and every filter (period, member, card, category, merchant).
-The selection carries across pages and is kept in the URL, so any view can be bookmarked.
-The [page guide](docs/pages.md) explains every chart and what a click does.
+[![Application architecture separating household calculations from issuer-document search](docs/images/finance-hub-architecture.png)](docs/architecture.md)
 
-## Run it
+## What the evaluation found
 
-You need Python 3.10 or newer (it is built and tested on 3.12).
+The [20-question test set](evals/golden_set.yaml) contains 17 answerable questions and three that require a refusal. These are the **saved v4 results** for the original issuer snapshot. The redesigned interface uses that same retrieval and answer code.
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-```
+| Check | Result |
+| --- | ---: |
+| At least one reference quote in the top five | 16/17 |
+| Individual claims supported, according to a separate model judge | 97% |
+| Answers with every claim supported | 15/17 (88%) |
+| Unsupported questions declined | 3/3 |
+| Answerable questions declined | 0/17 |
+
+In [v5](evals/results/lab_summary.csv), searching each card separately with up to eight passages raised reference quote coverage from 73% to 77%. The share of fully supported answers fell to 59%. The app keeps v4. This small test set and an automated judge leave room for errors, so the interface shows the evidence. [Timing measurements](docs/ask-my-cards.md#timing-and-cost) came from a separate five-request run with different settings.
+
+## Run locally
+
+Use Python 3.12 from the project root. For a fresh environment on macOS or Linux, run the following commands. The dashboard, filters and estimates work without API keys.
 
 ```bash
-pip install -r app/requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/app.py
 ```
+
+Open [localhost:8501](http://localhost:8501). On Windows, activate with `.venv\Scripts\Activate.ps1`. The browser assets ship with the app. There is no frontend build step.
+
+### Enable live questions
+
+**Already configured for Week 2?** Keep the same environment, local files and Pinecone index. Run `python scripts/check_demo_setup.py --live` before launching. It checks local prerequisites offline. Try both questions above to confirm live access.
+
+For a new installation, install `notebooks/requirements.txt` in the same environment. Supply `VOYAGE_API_KEY`, `PINECONE_API_KEY` and `OPENROUTER_API_KEY` via a local `.env` or environment variables. Use [.env.example](.env.example) as a template. Keep keys and issuer documents out of Git.
+
+Place the [nine expected files](app/issuer_files.py) in `data/corpus/raw/`. The [manifest](data/corpus/sources.yaml) lists issuer sources and additional optional documents. For a fresh index, follow [notebook steps 1–4](notebooks/README.md) with the same snapshot. Step 4 replaces the `learn` namespace in `ask-my-cards`. Skip it if the existing index matches. Missing setup produces a configuration message when asking a question.
+
+## Verify the build
 
 ```bash
-streamlit run app/app.py
+python scripts/generate_four_cards.py --check
+python tests/validate_four_cards.py
+python tests/validate_ask_ui.py
+node tests/validate_opportunities.js
 ```
 
-The dashboard opens at http://localhost:8501. Run it from the project folder.
+The wallet tests use simulated provider calls. Node.js is only needed for the JavaScript checks. See the [test guide](docs/testing.md) for the browser walkthrough, live checks and screenshot commands.
 
-The **Ask my cards** page also needs `pip install -r notebooks/requirements.txt`, API keys in `.env` (copy
-`.env.example`) and the issuer documents. See [notebooks/README.md](notebooks/README.md). Without them,
-that page says what is missing and every other page works as before.
-
-On a Mac whose only Python is 3.9, use [uv](https://docs.astral.sh/uv/) to get 3.12:
-`uv venv --python 3.12 .venv && uv pip install -r app/requirements.txt`.
-
-The sample data is already in `data/sample/`. To rebuild it (same seed, same files every time):
-
-```bash
-python3 scripts/generate_sample_data.py
-```
-
-## Check it works
-
-Four test scripts check the rules against known answers. Run them from the project folder:
-
-```bash
-for t in tests/validate_*.py; do python "$t"; done
-```
-
-The sample data has 38 planted problems (duplicates, price rises, double charges and so on) listed in an
-answer key, and the insight rules find all 37 they are meant to find. See [testing](docs/testing.md).
-
-## How it is built
-
-Python, pandas, [Streamlit](https://streamlit.io) for the pages and [Plotly](https://plotly.com/python/) for
-the charts. The app reads CSV files directly; there is no database. All the logic (insights, card rewards,
-price history, the to-do list) is plain pandas with no Streamlit inside, so it can be tested on its own.
-
-```
-CSV files ──► data.py ──► rule engines ─────────► findings.py ──────────► pages
-              (load)      insights.py             (one ranked to-do list)
-                          rewards.py
-                          recurring_calc.py
-```
-
-More in [architecture](docs/architecture.md).
-
-## Documentation
-
-| Read this | To learn |
-| --- | --- |
-| [Project overview](docs/overview.md) | The problem, who it is for, the sample households, and what makes it different |
-| [User journey](docs/user-journey.md) | A monthly check-in, step by step |
-| [Worked examples](docs/examples.md) | Real findings from the sample data and how each was worked out |
-| [Page guide](docs/pages.md) | Every page and chart, and what a click does |
-| [Architecture](docs/architecture.md) | Files, data flow and the main design choices in the code |
-| [Sample data](docs/sample-data.md) | The households, the columns, the categories and the planted problems |
-| [Testing](docs/testing.md) | What each test checks, and how to retake the screenshots |
-| [Roadmap and limitations](docs/roadmap.md) | What is built, what could come next, and what is out of scope |
-| [Ask My Cards](docs/ask-my-cards.md) | The RAG assistant: pipeline, experiments, eval results and known gaps |
-| [Decision log](docs/decisions/README.md) | 28 short records of every major decision, and why |
-
-## Project structure
-
-```
-ai-finance-hub/
-├── app/
-│   ├── app.py               # starts the app: theme, navigation, sidebar
-│   ├── ui.py                # shared selection, filters, colours, cards and tiles
-│   ├── data.py              # loads the CSVs
-│   ├── insights.py          # every insight rule (duplicates, price rises, fees, spikes ...)
-│   ├── findings.py          # turns insights and card switches into one ranked to-do list
-│   ├── rewards.py           # values each purchase on every family card
-│   ├── recurring_calc.py    # price history and next-charge dates
-│   ├── yearly_recap.py      # the year in review
-│   ├── ask_backend.py       # Ask my cards: wraps the RAG pipeline in notebooks/learn/lab.py
-│   └── views/               # one file per page
-├── data/
-│   ├── sample/              # generated households, cards and the answer key
-│   ├── rewards/             # card reward rules, editable without touching code
-│   └── corpus/sources.yaml  # Ask my cards: the issuer documents (not committed) and where they came from
-├── docs/                    # the documents listed above, decisions and screenshots
-├── evals/                   # Ask my cards: 20-question golden set and the experiment results
-├── notebooks/learn/         # Ask my cards, step by step (read, chunk, search, answer, test, experiments)
-├── scripts/
-│   ├── generate_sample_data.py
-│   └── take_screenshots.py
-└── tests/                   # four validation scripts
-```
-
-## Limitations
-
-Sample data only, credit cards only (no income or bank accounts), US-style cards and categories, and reward
-rates checked against 2026 card terms but not updated automatically. See
-[roadmap and limitations](docs/roadmap.md).
+The [original dashboard](app/classic.py) and households H1–H3 remain available with `python -m streamlit run app/classic.py`. The [decision log](docs/decisions/README.md) explains the four-card consolidation. The [seven notebooks](notebooks/README.md) document how the RAG pipeline was built and evaluated.

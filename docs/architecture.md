@@ -1,96 +1,120 @@
-# Architecture
+# AI Finance Hub architecture
 
-_Living document. Update it whenever a decision record changes the design._
+The app answers two kinds of question. **“What did we spend?”** uses the household ledger.
+**“What does this card cover?”** uses issuer documents. Both views refer to the same four
+products, but each has its own evidence and calculation path.
 
-## In one picture
+[![Two paths through AI Finance Hub. Python and the browser compute household spending. A separate search over issuer documents returns cited card terms or declines to answer.](images/finance-hub-architecture.png)](images/finance-hub-architecture.svg)
 
-```mermaid
-flowchart LR
-    G[scripts/generate_sample_data.py] --> S[(data/sample/*.csv)]
-    R[(data/rewards/*.csv)] --> RW
-    S --> D[data.py<br/>load + derived columns]
-    D --> I[insights.py<br/>insight rules]
-    D --> RW[rewards.py<br/>card rewards]
-    D --> RC[recurring_calc.py<br/>price history, next charges]
-    I --> F[findings.py<br/>one ranked to-do list]
-    RW --> F
-    F --> UI[ui.py<br/>selection, filters, theme]
-    RC --> UI
-    UI --> P[views/<br/>Home, Explore, Recurring,<br/>Card rewards, Recap, Transactions]
+[Open the scalable diagram](images/finance-hub-architecture.svg) or [read the RAG experiments](ask-my-cards.md)
+
+## One purchase, two questions
+
+In **Opportunities**, Mike and Sara can inspect 24 kids’ purchases totaling **$24,094** on Amex Gold
+from December 2025 through November 2026. At the demo rates, that spending earns $240.94 at 1%
+or $481.88 at 2%. The $240.94 difference is an estimate for the same purchases. The check on the
+arithmetic is the list of 24 charges in **Explore**.
+
+A follow-up question about **how Citi Double Cash earns its second 1%** belongs in **My wallet**.
+The app can send the question and the selected product to Ask My Cards. The answer must cite
+issuer terms. It cannot establish whether Mike paid the balance. Full payment is an assumption
+in the comparison, and the spending rows stay out of retrieval and generation.
+
+## Application components
+
+| Responsibility | Code | How it works |
+| --- | --- | --- |
+| Streamlit host | [app.py](../app/app.py) | Serves one bundled browser component, caches the synthetic household and routes new question events. |
+| Four-card household | [household.py](../app/household.py) | Validates card identities and transaction rows, converts dollars to integer cents and computes yearly reward estimates and fees. |
+| Browser interface | [app/client](../app/client/) | HTML, CSS and JavaScript render Overview, Explore, Opportunities and My wallet. Filtering, charts and transaction detail use the same set of rows. |
+| Question handling | [ask_ui.py](../app/ask_ui.py) | Checks question length and card selection, maps the selected product to its corpus name and returns a cited answer, a refusal or an error. |
+| RAG configuration | [ask_backend.py](../app/ask_backend.py) | Loads the cached search resources and calls the v4 retrieval and answer functions. |
+| Shared RAG code | [lab.py](../notebooks/learn/lab.py) | Implements document preparation, search, prompt construction, generation and citation checks. The experiments use these same functions. |
+
+### Spending and rewards
+
+The [four-card generator](../scripts/generate_four_cards.py) derives household H4 from the synthetic
+H2 family. It maps the products to the four covered by the issuer corpus, updates membership fees
+and drops balance payments to avoid counting purchases twice. The [two CSVs](../data/sample/four_cards/)
+hold 2,003 rows across 24 months and four cards. No bank connection is required.
+
+The monthly total adds purchases, fees and interest, with refunds recorded as negative amounts.
+For November 2026, the four card totals sum to $6,765.39 across 73 rows. The annual rewards view
+uses a separate, labeled 12-month period. It applies the demo rates to purchases and refunds,
+rounds once per card and deducts that card’s annual fee. It does not infer an actual points balance,
+quarterly activation or redeemed credits. The [household tests](../tests/validate_four_cards.py)
+check the totals, product mappings and reconciliation to the source rows.
+
+The [browser rules](../app/client/findings.js) keep each finding with the transactions behind
+it. They compare specific merchants in this demo, including Netflix, Spotify, GEICO and daycare.
+Two recurring charges can indicate separate accounts, so the overlap estimate assumes that
+the smaller payment could stop. A price increase instead measures **added cost**. Adding the
+two would overstate what the household could save.
+
+### Document preparation
+
+The [issuer manifest](../data/corpus/sources.yaml) records document sources. The evaluated
+snapshot used eight PDFs and a Markdown file containing calendar footnotes. The notebooks built
+the Pinecone index ahead of time. On first use, the app reads the local files, reconstructs the
+BM25 index and connects to the existing Pinecone index `ask-my-cards`, namespace `learn`.
+
+For documents of at least three pages, the cleaner removes lines repeated on at least half the
+pages. Each page becomes chunks of up to 1,200 characters with 150 characters of overlap.
+The evaluated snapshot produced 425 chunks carrying card, document and page metadata.
+If the issuer files change, rebuild the vector index from the same snapshot so local and remote
+chunk IDs agree. A change to the demo ledger alone requires no reindexing.
+
+### What happens when someone asks a question
+
+1. **Scope the search.** A selected card takes priority. Otherwise, the backend looks for a single
+   named product using whole-word matches. With no unique match it searches across all four cards.
+   Each question stands alone, even when earlier turns are visible.
+2. **Retrieve two ranked lists.** BM25 looks for matching terms in the local chunks.
+   Voyage `voyage-4` embeds the question for vector search in Pinecone. Each path returns up
+   to 20 matches and applies the same product filter when one is set.
+3. **Merge and rerank.** Reciprocal rank fusion combines ranks by chunk ID with a rank constant
+   of 60. The best 20 candidates go to Voyage `rerank-2.5`, which selects up to five passages.
+4. **Decide whether to generate.** If the best score is below 0.45, the backend declines before
+   calling the answer model. Otherwise, prompt v2 gives the model the question and numbered
+   evidence through OpenRouter. It permits a partial answer that identifies missing evidence.
+5. **Validate citations.** A model refusal, missing source numbers or a number outside the
+   retrieved range results in **“Not in the documents.”** The interface withholds rejected drafts.
+   For an accepted answer, it can display the cited documents, pages and excerpts.
+
+The citation check tests whether the numbers refer to retrieved passages. Whether the passage
+actually supports a claim is a separate question, measured in the [saved evaluation](../evals/results/lab_report.md).
+The judge runs during evaluation. [Step 5](../notebooks/learn/step5_answer.ipynb) demonstrates
+LangGraph, while Streamlit calls the Python functions directly.
+
+## What leaves the app
+
+The browser receives the synthetic household for local interaction. A question event carries
+the typed question, the card selection and a request ID. The model workflow does not attach
+the transaction ledger, dashboard filters or chat history. Text entered into the question box
+does go to external services, so keep account identifiers and private financial details out of it.
+
+The server keeps provider keys in its environment. Voyage processes the query and reranking
+candidates, Pinecone stores issuer vectors and metadata, and the answer model receives the
+selected passages and question. A missing file, provider error or setup problem is distinct
+from a refusal. The spending views remain usable without the issuer files or provider keys.
+
+## Running and checking both interfaces
+
+Run these commands from the repository root after [installing the app dependencies](../README.md).
+
+```bash
+python scripts/generate_four_cards.py --check
+python tests/validate_four_cards.py
+streamlit run app/app.py
 ```
 
-The app is small on purpose: CSV files in, plain pandas logic in the middle, Streamlit pages on top. There is
-no database and no server besides Streamlit ([decision 0015](decisions/0015-streamlit-plotly-prototype.md)).
-About 5,800 transactions load in well under a second.
+The first two checks run without provider credentials. With Node installed, run
+`node tests/validate_opportunities.js` to check how the findings respond to changed or
+missing charges. For the live assistant, see the
+[notebook setup](../notebooks/README.md) and [testing guide](testing.md).
 
-## Layers
-
-| Layer | Files | What it does | Uses Streamlit? |
-| --- | --- | --- | --- |
-| Data | `data/sample/*.csv`, `data/rewards/*.csv` | Generated transactions, cards and answer key; editable card reward rules | No |
-| Loading | `app/data.py` | Reads the CSVs, adds derived columns (month, card label, is spend) | No |
-| Rules | `app/insights.py` | Every insight rule: duplicates, overlaps, price rises, new and forgotten plans, fees, double charges, suspicious charges, unusual purchases, travel spikes, creep, category movers | No |
-| | `app/rewards.py` | Values every purchase on every family card, counting caps and rotating categories | No |
-| | `app/recurring_calc.py` | Price changes and the next expected charge of each plan | No |
-| | `app/findings.py` | Turns insights and card switches into one list of to-dos (ranked by dollars a year) and one list of one-off checks, plus the money-leaks total | No |
-| Shared UI | `app/ui.py` | The shared selection and sidebar filters, the URL, colours, cards, tiles, page headers, links between pages | Yes |
-| | `app/yearly_recap.py` | The year in review text and charts | Yes |
-| Pages | `app/views/*.py` | One file per page | Yes |
-| Entry | `app/app.py` | Theme CSS, navigation, aliases for old links, then runs the page | Yes |
-
-**Why the split matters:** everything in the *Rules* layer is plain pandas with no Streamlit, so the four
-test scripts in `tests/` can import and check it directly, without starting the app.
-
-## How a page is drawn
-
-Each time the user clicks anything, Streamlit runs the script from the top:
-
-1. `app.py` sets the theme and the navigation (pages in a top bar).
-2. `ui.init_state()` reads the URL the first time (`?hh=H2&range=…&cat=Groceries`) into the session.
-3. `ui.filter_bar()` draws the left sidebar and returns a **`View`**: the household's rows, the filtered
-   spending, the period's first and last month, and the cards. It also writes the selection back to the URL.
-4. `ui.follow_queued()` handles a jump from another page (for example *Show me* on Home opening Explore with
-   that finding's rows).
-5. The page in `views/` reads the `View` and draws its charts.
-
-Slow work is cached with `st.cache_data`: the CSVs, each household's insights, and the rewards simulation.
-
-## Main design choices in the code
-
-- **Rules are data where possible.** Card reward rates, caps and rotating quarters live in
-  `data/rewards/reward_rules.csv`, so a change in card terms is a CSV edit, not a code change
-  ([decision 0019](decisions/0019-card-rewards-page.md)).
-- **One findings model.** Every finding has one id, so *Mark OK* hides it on every page at once
-  ([decision 0022](decisions/0022-one-findings-list.md)).
-- **One selection, one click rule.** Filters live in one place (the sidebar), every page reads them, and on
-  Explore every click narrows them ([decisions 0021](decisions/0021-three-views-one-selection.md),
-  [0026](decisions/0026-left-sidebar-and-one-palette.md)).
-- **Each insight carries its evidence.** An insight holds the exact transaction ids that triggered it and a
-  plain "how we found this" sentence ([decision 0002](decisions/0002-rule-based-insights.md)).
-- **No AI in the numbers.** Rules and fixed text templates only, so every number is explainable and repeatable
-  ([decision 0011](decisions/0011-no-ai-in-v1.md)). The one AI feature, the **Ask my cards** page, answers
-  questions about card terms from the issuers' documents and never touches spending numbers
-  (`app/ask_backend.py` → `notebooks/learn/lab.py`; [decision 0028](decisions/0028-ask-my-cards-rag.md)).
-- **Charts are Plotly.** Streamlit's built-in ECharts chart was looked at and kept as an option for later
-  ([decision 0023](decisions/0023-visual-forms.md)).
-- **One palette** in `ui.py` (`CARD_COLORS`, `CARD_TINTS`, `CAT_COLORS`, `UP`, `DOWN`), used by every page.
-
-## Data model
-
-One flat transactions table with the same columns for every household, plus a small cards table
-([decision 0008](decisions/0008-clean-csv-schema.md)). **Spend** is every row except card payments; refunds
-are negative and net against their category. Full column list in [sample data](sample-data.md).
-
-## Gotchas for whoever works on it next
-
-- Streamlit does not reload code changes on its own in this setup: restart `streamlit run` after an edit.
-- Streamlit serves the default page only at `/`. `app.py` adds hidden pages so `/home`, `/overview` and
-  `/spending` (old links) still open the right page.
-- A Plotly chart's click handler must not read a variable name that is reused later in the script.
-- Numeric-looking category labels (like "2025") need a numeric axis with tick text, or Plotly treats them as
-  numbers.
-- Text annotations on a Plotly log axis take `log10` of the y value.
-
-## Later phases (not started)
-
-See [roadmap and limitations](roadmap.md).
+The original dashboard remains available with `streamlit run app/classic.py`.
+It uses the H1–H3 sample households, sidebar filters and Plotly views. The original
+pandas modules for insights, rewards, recurring expenses and findings remain available
+for their regression tests. Its earlier [design decisions](decisions/README.md)
+explain how that implementation evolved.

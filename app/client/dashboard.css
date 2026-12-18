@@ -1,0 +1,929 @@
+/* Explore */
+.movement {
+  display: grid;
+  grid-template-columns: minmax(214px, 26%) minmax(0, 1fr);
+  gap: calc(var(--gap) + 8px);
+  align-items: center;
+}
+.periodSummary {
+  display: grid;
+  gap: 17px;
+}
+.periodSummary h2,
+.rewardChart h2 {
+  margin-bottom: 4px;
+}
+.monthValue {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.047em;
+  font-weight: 700;
+}
+.changeText {
+  font-size: 0.85rem;
+}
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  background: var(--light);
+  color: var(--green);
+  border-radius: 7px;
+  padding: 7px 10px;
+  width: fit-content;
+}
+.historyPlot {
+  min-width: 0;
+}
+.monthBars {
+  position: relative;
+  display: flex;
+  height: 130px;
+  margin-top: 12px;
+  isolation: isolate;
+}
+.monthBars:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 25px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #e9eeee 0px,
+    #e9eeee 1px,
+    transparent 1px,
+    transparent 33.3333%
+  );
+  border-bottom: 1px solid var(--border);
+  z-index: -1;
+}
+.column {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.colName {
+  color: var(--muted);
+  font-size: 0.825rem;
+  line-height: 18px;
+}
+.colPlot {
+  position: relative;
+  flex: 1;
+  width: 59%;
+  max-width: 46px;
+}
+.colPlot i {
+  position: absolute;
+  background: #a9d7cf;
+  left: 0;
+  right: 0;
+  border-radius: 6px 6px 0 0;
+}
+.highlight i,
+.column:focus-visible i,
+.column:hover i {
+  background: var(--teal);
+}
+.highlight .colName {
+  color: var(--green);
+  font-weight: 700;
+}
+.yearly i {
+  background: #4daba0;
+}
+.chosenPeriod {
+  border-bottom: 2px solid var(--teal);
+}
+.hoverValue {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  background: #153139;
+  border-radius: 8px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  color: white;
+}
+.column:is(:hover, :focus-visible) .hoverValue {
+  display: block;
+}
+.column:nth-child(-n + 3) .hoverValue {
+  left: 0;
+  transform: none;
+}
+.column:nth-last-child(-n + 3) .hoverValue {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.rankGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ranking .titlebar {
+  min-height: 34px;
+  flex-wrap: wrap;
+}
+.ranking .row {
+  gap: 6px;
+}
+.priorKey {
+  width: 2px;
+  height: 13px;
+  background: #4c6068;
+  margin-left: 6px;
+}
+.rankList {
+  display: grid;
+  margin-top: 13px;
+}
+.rankRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32% 1fr minmax(79px, 20%);
+  gap: 13px;
+  min-height: 39px;
+  font-size: 0.9rem;
+}
+.rankLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.rankRow:hover .rankLabel {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rankTrack,
+.gainTrack {
+  height: 9px;
+  background: #f0f4f4;
+  border-radius: 8px;
+  position: relative;
+}
+.rankTrack i,
+.gainTrack i {
+  display: block;
+  border-radius: inherit;
+  height: 100%;
+}
+.rankTrack em {
+  display: block;
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 2px;
+  background: #4c6068;
+  box-shadow: 0 0 0 1px #fff9;
+}
+.rankRow .money {
+  text-align: right;
+}
+.segment {
+  display: inline-flex;
+  gap: 2px;
+  background: #eff4f4;
+  padding: 3px;
+  border-radius: 10px;
+}
+.segment button {
+  font-size: 0.835rem;
+  line-height: 1.4;
+  padding: 5px 11px;
+  font-weight: bold;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.segment button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--green);
+  box-shadow: 0 1px 4px #17313c14;
+}
+/* Opportunity evidence */
+.gains,
+.overlap {
+  padding: 6px 18px 19px;
+}
+.gains .priceLine,
+.overlap .priceLine {
+  padding: 11px 0 9px;
+}
+.gainTrack {
+  height: 8px;
+  background: #e2ebeb;
+}
+.gainTrack i {
+  background: #d5a252;
+}
+.gains > div + div .gainTrack i {
+  background: #128779;
+}
+.gains > div + div {
+  margin-top: 7px;
+}
+.overlapKey {
+  padding-top: 9px;
+  font-size: 0.9rem;
+}
+.overlapKey > div,
+.monthsPaid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.overlapKey > div {
+  font-size: 0.795rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.monthsPaid span {
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  background: #e4ebeb;
+  color: var(--muted);
+}
+.monthsPaid span.paid {
+  background: #d6efe8;
+  color: var(--green);
+}
+.overlapItem + .overlapItem .paid {
+  background: #e3e6fc;
+  color: #5361ba;
+}
+.pricePlot {
+  background: #f5f8f8;
+  padding: 17px 20px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+}
+.changeTag {
+  color: #955313;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.stepPrices {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 98px;
+  padding: 14px 0 11px;
+}
+.stepArea svg {
+  display: block;
+  width: 100%;
+  height: 98px;
+}
+.stepLabels {
+  position: relative;
+  height: 19px;
+}
+.stepLabels span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.stepLabels span:first-child {
+  left: 0;
+  transform: none;
+}
+.stepLabels span:nth-child(2) {
+  left: 28.26%;
+}
+.stepLabels span:nth-child(3) {
+  left: 54.35%;
+}
+.stepLabels span:nth-child(4) {
+  left: 80.43%;
+}
+.stepLabels span:last-child {
+  right: 0;
+  transform: none;
+}
+/* Wallet and card questions */
+.walletGrid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: start;
+  gap: var(--gap);
+  min-width: 0;
+}
+.walletContent {
+  grid-template-columns: minmax(0, 1fr);
+}
+.questions .titlebar {
+  flex-wrap: wrap;
+  gap: 13px;
+}
+.questions .selector select {
+  font-size: 0.89rem;
+}
+.demoFlag {
+  margin-top: 5px;
+}
+#composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 15px;
+  border: 1px solid #b1c8c5;
+  box-shadow: 0 2px 7px #073e3708;
+  margin-top: 20px;
+}
+#composer:focus-within {
+  outline: 3px solid #dcf2ed;
+  border-color: var(--green);
+}
+#freeAsk {
+  outline: none;
+  resize: none;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 3px 2px;
+  font: inherit;
+  letter-spacing: -0.01em;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+}
+#freeAsk::placeholder {
+  color: #667b81;
+}
+#composer .cta {
+  min-height: 39px;
+  padding-inline: 21px;
+}
+#composer .cta:disabled {
+  opacity: 0.73;
+}
+.starterTitle {
+  margin: 19px 0 9px;
+}
+.suggestions {
+  display: grid;
+  gap: 8px;
+}
+.suggestion {
+  width: fit-content;
+  text-align: left;
+  line-height: 1.32;
+  padding: 9px 13px;
+  border-radius: 11px;
+  color: var(--green);
+  font-size: 0.9125rem;
+  background: #edf7f4;
+}
+.suggestion:hover {
+  background: #dff2ec;
+}
+#history {
+  max-height: 444px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bdd5d2 transparent;
+  overflow-wrap: anywhere;
+  padding: 0 5px 0 0;
+  margin-top: 20px;
+}
+#history:empty {
+  display: none;
+}
+.exchange + .exchange {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.userText {
+  background: var(--green);
+  color: white;
+  border-radius: 15px 15px 3px 15px;
+  font-size: 0.955rem;
+  padding: 12px 16px;
+  width: fit-content;
+  max-width: 91%;
+  margin-left: auto;
+  white-space: pre-wrap;
+}
+.reply {
+  margin-top: 17px;
+}
+.reply .row {
+  gap: 6px;
+  color: var(--green);
+}
+.reply p {
+  margin-top: 7px;
+  font-size: 0.968rem;
+}
+.reply .source {
+  margin-top: 12px;
+  padding: 12px 14px;
+}
+.ref {
+  margin-top: 12px;
+}
+.ref blockquote {
+  margin: 7px 0 0;
+}
+.chatActions {
+  justify-content: space-between;
+  align-items: start;
+  margin-top: 16px;
+}
+.moreQs summary,
+.benefits summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--green);
+  font-size: 0.9rem;
+}
+.moreQs[open] {
+  width: 100%;
+}
+.moreQs .suggestions {
+  margin-top: 12px;
+}
+.chatActions .link {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+.returnLink {
+  margin-top: 16px;
+}
+.legendR {
+  margin: 21px 0 6px;
+}
+.legendR .row {
+  gap: 6px;
+}
+.legendR .dot + .dot {
+  margin-left: 9px;
+}
+.rewardRows {
+  display: grid;
+}
+.rewardRow {
+  padding: 10px 0;
+  text-align: left;
+  font-size: 0.92rem;
+}
+.rewardRow .row {
+  font-weight: bold;
+}
+.rewardRow .money {
+  font-size: 1.025rem;
+}
+.rewardRow:hover .row {
+  text-decoration: underline;
+}
+.rewardRow > .meta {
+  line-height: 1.1;
+  display: block;
+  font-size: 0.793rem;
+}
+.pairStrip {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0;
+  max-width: calc(100% - 60px);
+}
+.pairStrip i {
+  display: block;
+  border-radius: 7px;
+  height: 7px;
+  background: #0b897a;
+}
+.pairStrip i + i {
+  background: #e5a349;
+  height: 5px;
+}
+.pairStrip i[style='width:0%'] {
+  display: none;
+}
+.benefits {
+  margin-top: 11px;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+.benefits summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+.benefits summary::-webkit-details-marker {
+  display: none;
+}
+.benefits[open] summary svg {
+  transform: rotate(180deg);
+}
+.benefitRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.902rem;
+  margin-top: 16px;
+}
+.benefitRow small {
+  display: block;
+}
+.benefitRow .link {
+  margin-left: auto;
+}
+@media (max-width: 1050px) {
+  .rankRow {
+    gap: 10px;
+    font-size: 0.85rem;
+    grid-template-columns: 36% 1fr 80px;
+  }
+  .walletGrid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .questions .selector {
+    max-width: 100%;
+  }
+  .rankGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 820px) {
+  .movement,
+  .rankGrid,
+  .walletGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .movement {
+    gap: 21px;
+  }
+  .periodSummary {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .periodSummary > div + div {
+    text-align: right;
+  }
+  .periodSummary .monthValue {
+    font-size: 1.53rem;
+  }
+  .monthBars {
+    height: 110px;
+  }
+  .rankRow {
+    grid-template-columns: 33% 1fr 81px;
+    font-size: 0.9rem;
+    min-height: 43px;
+  }
+  .questions {
+    scroll-margin-top: 16px;
+    scroll-margin-bottom: 86px;
+  }
+  .detailed {
+    scroll-margin-bottom: 88px;
+  }
+}
+@media (max-width: 570px) {
+  .periodSummary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .changeText {
+    font-size: 0.77rem;
+  }
+  .periodSummary .monthValue {
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+  .periodSummary .small {
+    font-size: 0.785rem;
+  }
+  .periodSummary h2 {
+    font-size: 1.05rem;
+  }
+  .historyPlot .spread {
+    gap: 4px;
+  }
+  .monthBars {
+    height: 105px;
+    margin-inline: -4px;
+  }
+  .colPlot {
+    width: 67%;
+  }
+  .colPlot i {
+    border-radius: 4px 4px 0 0;
+  }
+  .colName {
+    font-size: 0.73rem;
+    letter-spacing: -0.04em;
+  }
+  .rankRow {
+    grid-template-columns: 36% 1fr 72px;
+    font-size: 0.835rem;
+    gap: 8px;
+  }
+  .rankRow .mini {
+    display: none;
+  }
+  .ranking .titlebar {
+    gap: 6px;
+  }
+  .segment button {
+    font-size: 0.78rem;
+    padding: 6px 8px;
+  }
+  .pricePlot,
+  .overlap,
+  .gains {
+    padding-inline: 12px;
+  }
+  .pricePlot .spread {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pricePlot .changeTag {
+    font-size: 0.8rem;
+  }
+  .overlap .priceLine,
+  .gains .priceLine {
+    gap: 8px;
+  }
+  .step {
+    font-size: 0.74rem;
+  }
+  .questions .titlebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 8px;
+  }
+  .questions .titlebar > div {
+    display: contents;
+  }
+  .questions .titlebar h2 {
+    gap: 6px;
+  }
+  .questions .selector {
+    grid-row: 1;
+    grid-column: 2;
+    max-width: 142px;
+    justify-self: end;
+  }
+  .questions .selector select {
+    font-size: 0.804rem;
+    min-height: 38px;
+    padding: 8px 25px 8px 10px;
+  }
+  .questions .selector > svg {
+    right: 7px;
+    width: 14px;
+  }
+  .demoFlag {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  #composer {
+    padding: 9px;
+    gap: 4px;
+    margin-top: 15px;
+  }
+  #freeAsk {
+    min-height: 68px;
+  }
+  #composer .cta {
+    padding-inline: 13px;
+    font-size: 0.88rem;
+  }
+  .suggestion {
+    font-size: 0.865rem;
+    text-align: left;
+  }
+  #history {
+    max-height: 45svh;
+    margin-top: 14px;
+  }
+  .userText,
+  .reply p {
+    font-size: 0.93rem;
+  }
+  .reply .source {
+    padding: 11px;
+    font-size: 0.838rem;
+  }
+  .reply .source summary {
+    gap: 7px;
+  }
+  .rewardRow .row {
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .questions .selector {
+    max-width: 111px;
+  }
+  .questions h2 {
+    font-size: 1rem;
+  }
+  .questions .titlebar h2 svg {
+    width: 16px;
+  }
+  .periodSummary > div + div {
+    text-align: left;
+  }
+  .colName {
+    font-size: 0.695rem;
+  }
+  .questions .titlebar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .questions .titlebar .demoFlag {
+    order: 3;
+  }
+  .segment button {
+    padding: 6px;
+  }
+  .monthBars .column:nth-child(even):not(:last-child):not(.highlight) .colName {
+    visibility: hidden;
+  }
+}
+.currentKey {
+  height: 8px;
+  width: 17px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #007e73 0 33%, #6a78d4 33% 67%, #f2ac53 67%);
+}
+.overlapItem + .overlapItem {
+  margin-top: 6px;
+}
+@media (max-width: 570px) {
+  .periodSummary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .periodSummary > div:first-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .periodSummary > div:first-child h2 {
+    margin: 0;
+  }
+  .periodSummary > div + div {
+    text-align: left;
+  }
+  .periodSummary .monthValue {
+    font-size: 1.72rem;
+  }
+  .periodSummary .changeText {
+    margin-top: 3px;
+    font-size: 0.84rem;
+  }
+  .movement {
+    gap: 15px;
+  }
+  .questions .selector {
+    max-width: 120px;
+  }
+}
+@media (max-width: 570px) {
+  #history {
+    max-height: 51svh;
+  }
+  .reply p {
+    line-height: 1.45;
+  }
+  .questions .titlebar .demoFlag {
+    font-size: 0.79rem;
+  }
+}
+@media (hover: none) {
+  .column:hover:not(:focus-visible) .hoverValue {
+    display: none;
+  }
+}
+
+/* Live question states and source inspection */
+.waitNote,
+.loadingAnswer {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.responseCopy {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cite {
+  font-size: 0.82rem;
+  vertical-align: baseline;
+  color: #00685d;
+  background: #dcf1eb;
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin-inline: 2px;
+  font-weight: bold;
+}
+.declined,
+.chatError {
+  padding: 14px 16px;
+  background: #f3f7f6;
+  margin-top: 9px;
+  border-radius: 13px;
+}
+.chatError {
+  background: #fff6e7;
+  color: #614221;
+}
+.chatError .link {
+  margin-top: 8px;
+}
+.source table {
+  margin-top: 10px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.835rem;
+}
+.source td,
+.source th {
+  border-bottom: 1px solid #d6e2e0;
+  text-align: left;
+  padding: 8px 7px;
+  vertical-align: top;
+}
+.source td small {
+  display: block;
+  font-size: 0.795rem;
+}
+.source h3 {
+  margin-top: 22px;
+  font-size: 1rem;
+}
+.source .ref:focus {
+  outline: 2px solid #82cfc1;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.source .ref {
+  scroll-margin: 6px;
+}
+.reply .source .meta {
+  font-size: 0.82rem;
+}
+@media (max-width: 570px) {
+  .source td,
+  .source th {
+    font-size: 0.76rem;
+    padding: 7px 3px;
+  }
+  .source td small {
+    font-size: 0.72rem;
+  }
+  .source td:first-child,
+  .source th:first-child {
+    width: 17px;
+  }
+  .source td:nth-child(3),
+  .source th:nth-child(3) {
+    width: 48px;
+  }
+  .source td:last-child,
+  .source th:last-child {
+    width: 35px;
+  }
+}
+
+.benefitNote {
+  margin: 6px 0 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

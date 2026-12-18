@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">AI Finance Hub application architecture</title>
+<desc id="diagram-desc">Two independent paths in the same Streamlit interface. Synthetic household CSVs feed deterministic calculations in Python and the browser. Ask My Cards searches issuer terms with a card filter, BM25 and Pinecone. Reciprocal rank fusion and Voyage reranking select up to five passages. Weak evidence, model refusals or invalid citations prevent a displayed answer. Household rows are never attached to a model request.</desc>
+<style>text {font-family:'DM Sans',Arial,sans-serif}</style>
+<rect x="0" y="0" width="1600" height="1180" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g id="app-header">
+<rect x="44" y="67" width="9" height="17" rx="3" fill="#086F63" stroke="none" stroke-width="2"/>
+<rect x="57" y="56" width="9" height="28" rx="3" fill="#086F63" stroke="none" stroke-width="2"/>
+<rect x="70" y="45" width="9" height="39" rx="3" fill="#086F63" stroke="none" stroke-width="2"/>
+<text x="98" y="83" text-anchor="start" font-size="44" font-weight="700" fill="#162935" letter-spacing="-1">AI Finance Hub</text>
+<text x="1552" y="59" text-anchor="end" font-size="20" font-weight="700" fill="#405763" letter-spacing="1.35">APPLICATION ARCHITECTURE</text>
+<text x="1552" y="91" text-anchor="end" font-size="24" font-weight="400" fill="#162935" letter-spacing="0">Streamlit with an HTML, CSS and JavaScript component</text>
+</g>
+<g id="household-spending">
+<rect x="40" y="128" width="492" height="964" rx="28" fill="#EFF8F5" stroke="none" stroke-width="2"/>
+<g transform="translate(74 165) scale(1.5000)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20 M6 15h4"/></g>
+<text x="126" y="194" text-anchor="start" font-size="32" font-weight="700" fill="#086F63" letter-spacing="0">Household spending</text>
+<rect x="70" y="230" width="432" height="148" rx="18" fill="#FFFFFF" stroke="#BDDED6" stroke-width="2"/>
+<g transform="translate(95 251) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20 M2 15h20 M9 9v12"/></g>
+<text x="137" y="275" text-anchor="start" font-size="26" font-weight="700" fill="#086F63" letter-spacing="0">Demo household</text>
+<text x="95" y="319" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">2,003 transactions on four cards</text>
+<text x="95" y="351" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Card and transaction CSV files</text>
+<path d="M286 382V412" stroke="#086F63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 407h16l-8 12Z" fill="#086F63"/>
+<rect x="70" y="425" width="432" height="182" rx="18" fill="#FFFFFF" stroke="#BDDED6" stroke-width="2"/>
+<g transform="translate(95 446) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8 M8 12h.15 M12 12h.15 M16 12h.15 M8 17h.15 M12 17h.15 M16 17h.15"/></g>
+<text x="137" y="470" text-anchor="start" font-size="26" font-weight="700" fill="#086F63" letter-spacing="0">Python calculations</text>
+<text x="95" y="514" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Store amounts in cents.</text>
+<text x="95" y="546" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Estimate rewards and deduct</text>
+<text x="95" y="578" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">annual membership fees.</text>
+<path d="M286 611V641" stroke="#086F63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 636h16l-8 12Z" fill="#086F63"/>
+<rect x="70" y="653" width="432" height="182" rx="18" fill="#FFFFFF" stroke="#BDDED6" stroke-width="2"/>
+<g transform="translate(95 674) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M7 17v-3 M12 17v-6 M17 17v-4"/></g>
+<text x="137" y="698" text-anchor="start" font-size="26" font-weight="700" fill="#086F63" letter-spacing="0">Browser calculations</text>
+<text x="95" y="742" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Filter by month, merchant or card.</text>
+<text x="95" y="774" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Total the charges and compare</text>
+<text x="95" y="806" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">recurring bills over time.</text>
+<path d="M286 839V869" stroke="#086F63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M278 864h16l-8 12Z" fill="#086F63"/>
+<rect x="70" y="881" width="432" height="178" rx="18" fill="#0A625B" stroke="none" stroke-width="2"/>
+<text x="97" y="923" text-anchor="start" font-size="20" font-weight="700" fill="#B6E6D9" letter-spacing="1.3">NOVEMBER 2026</text>
+<text x="95" y="986" text-anchor="start" font-size="54" font-weight="700" fill="#FFFFFF" letter-spacing="-1">$6,765.39</text>
+<text x="97" y="1028" text-anchor="start" font-size="23" font-weight="400" fill="#FFFFFF" letter-spacing="0">73 transactions across four cards</text>
+</g>
+<g id="ask-my-cards">
+<rect x="556" y="128" width="1004" height="964" rx="28" fill="#F2F5FB" stroke="none" stroke-width="2"/>
+<g transform="translate(590 163) scale(1.5000)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4z M7 8h10 M7 13h6"/></g>
+<text x="641" y="194" text-anchor="start" font-size="32" font-weight="700" fill="#3B549B" letter-spacing="0">Ask my cards</text>
+<text x="1524" y="192" text-anchor="end" font-size="22" font-weight="400" fill="#405763" letter-spacing="0">Retrieval-augmented generation  /  v4</text>
+<g id="issuer-index">
+<rect x="586" y="230" width="460" height="148" rx="18" fill="#FFFFFF" stroke="#D2DDF1" stroke-width="2"/>
+<g transform="translate(614 251) scale(1.1667)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 2h10l5 5v15H5z M14 2v6h6 M9 13h7 M9 17h5"/></g>
+<text x="656" y="275" text-anchor="start" font-size="27" font-weight="700" fill="#3B549B" letter-spacing="0">Index setup</text>
+<text x="614" y="316" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">9 issuer documents, 425 passages</text>
+<text x="614" y="348" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">1,200 chars with 150-char overlap</text>
+</g>
+<g id="wallet-question">
+<rect x="1070" y="230" width="460" height="148" rx="18" fill="#FFFFFF" stroke="#D2DDF1" stroke-width="2"/>
+<g transform="translate(1097 251) scale(1.1667)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M6 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4z M7 8h10 M7 13h6"/></g>
+<text x="1139" y="275" text-anchor="start" font-size="27" font-weight="700" fill="#3B549B" letter-spacing="0">My wallet</text>
+<text x="1097" y="316" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Question and optional card</text>
+<text x="1097" y="348" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Filter by selected or detected card.</text>
+<path d="M816 379v13q0 7 7 7h470q7 0 7-7v-13" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1058 399V414" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1050 409h16l-8 12Z" fill="#3B549B"/>
+</g>
+<g id="hybrid-retrieval">
+<rect x="586" y="425" width="944" height="120" rx="18" fill="#FFFFFF" stroke="#D2DDF1" stroke-width="2"/>
+<path d="M1058 447V523" stroke="#D2DDF1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(615 448) scale(1.1667)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></g>
+<text x="657" y="472" text-anchor="start" font-size="27" font-weight="700" fill="#3B549B" letter-spacing="0">Keyword search</text>
+<text x="615" y="514" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">BM25 ranks up to 20 passages.</text>
+<g transform="translate(1097 448) scale(1.1667)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></g>
+<text x="1139" y="472" text-anchor="start" font-size="27" font-weight="700" fill="#3B549B" letter-spacing="0">Vector search</text>
+<text x="1097" y="514" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Pinecone with voyage-4, top 20</text>
+<path d="M1058 549V577" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1050 572h16l-8 12Z" fill="#3B549B"/>
+</g>
+<g id="fusion-and-rerank">
+<rect x="586" y="590" width="944" height="117" rx="18" fill="#E2EAFA" stroke="#D2DDF1" stroke-width="2"/>
+<g transform="translate(615 612) scale(1.1667)" fill="none" stroke="#3B549B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 5h4 M4 12h8 M4 19h16"/></g>
+<text x="657" y="636" text-anchor="start" font-size="27" font-weight="700" fill="#3B549B" letter-spacing="0">Merge and rerank</text>
+<text x="615" y="676" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Reciprocal rank fusion keeps up to 20. Voyage rerank-2.5 selects the top 5.</text>
+</g>
+<g id="answer-decision">
+<path d="M816 711V783" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M808 778h16l-8 12Z" fill="#3B549B"/>
+<path d="M1300 711V783" stroke="#894510" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1292 778h16l-8 12Z" fill="#894510"/>
+<text x="837" y="756" text-anchor="start" font-size="21" font-weight="700" fill="#3B549B" letter-spacing="0">Top score ≥ 0.45</text>
+<text x="1320" y="756" text-anchor="start" font-size="21" font-weight="700" fill="#894510" letter-spacing="0">Top score &lt; 0.45</text>
+<rect x="586" y="796" width="460" height="116" rx="18" fill="#FFFFFF" stroke="#D2DDF1" stroke-width="2"/>
+<text x="614" y="840" text-anchor="start" font-size="26" font-weight="700" fill="#162935" letter-spacing="0">Answer model, prompt v2</text>
+<text x="614" y="879" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Check the model’s citation IDs.</text>
+<path d="M816 916V943" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M808 938h16l-8 12Z" fill="#3B549B"/>
+<rect x="586" y="956" width="460" height="103" rx="18" fill="#DFEFE8" stroke="#B8D8CB" stroke-width="2"/>
+<g transform="translate(614 975) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><path d="M7.5 12l3.25 3.25L17 9"/></g>
+<text x="656" y="999" text-anchor="start" font-size="27" font-weight="700" fill="#086F63" letter-spacing="0">Cited answer</text>
+<text x="614" y="1035" text-anchor="start" font-size="22" font-weight="400" fill="#086F63" letter-spacing="0">Show the card, document and page.</text>
+<path d="M1046 853h45" stroke="#894510" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1086 845v16l12-8Z" fill="#894510"/>
+<rect x="1103" y="796" width="427" height="263" rx="18" fill="#FFF4E1" stroke="#EACF9D" stroke-width="2"/>
+<g transform="translate(1129 817) scale(1.1667)" fill="none" stroke="#894510" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z M8 12h8"/></g>
+<text x="1171" y="841" text-anchor="start" font-size="27" font-weight="700" fill="#894510" letter-spacing="0">Decline to answer</text>
+<text x="1129" y="888" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Low score, model refusal or</text>
+<text x="1129" y="920" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">a failed citation check</text>
+<path d="M1130 950h368" stroke="#E3C695" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="1129" y="1009" text-anchor="start" font-size="26" font-weight="700" fill="#894510" letter-spacing="0">“Not in the documents.”</text>
+</g>
+</g>
+<g id="data-boundary">
+<g transform="translate(54 1122) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3 M12 15v2"/></g>
+<text x="96" y="1145" text-anchor="start" font-size="23" font-weight="700" fill="#086F63" letter-spacing="0">Data boundary</text>
+<text x="283" y="1145" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">The model receives the question and issuer passages. The app never attaches household transactions.</text>
+</g>
+</svg>

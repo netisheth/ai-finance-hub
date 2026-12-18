@@ -4,9 +4,15 @@ Short records of major product and design decisions (one file per decision, numb
 Format: Status, Date, Context, Decision, Consequences. Later records can amend or replace earlier ones; each
 file says which.
 
-## Where we ended up
+## Current application
 
-The short version of all 27, as the app stands today:
+[Decision 0028](0028-ask-my-cards-rag.md) introduced cited card questions.
+[Decision 0029](0029-four-card-household.md) brings the same four products into the household dashboard.
+See the [architecture](../architecture.md) for the two data paths.
+
+## Original dashboard
+
+Decisions 0001–0027 describe the classic dashboard in `app/classic.py`.
 
 - **Scope:** a portfolio prototype on generated sample data, credit card spending only, no bank linking, no
   AI (0005, 0010, 0011, 0016).
@@ -72,3 +78,4 @@ The short version of all 27, as the app stands today:
 | 0026 | [Filters in a left sidebar; one palette everywhere](0026-left-sidebar-and-one-palette.md) | Accepted | 2026-12-11 |
 | 0027 | [Recurring: month-by-month dot grid and a bill clock](0027-dot-grid-and-bill-clock.md) | Accepted | 2026-12-11 |
 | 0028 | [Ask My Cards: a cited Q&A assistant over card documents](0028-ask-my-cards-rag.md) | Accepted; amends 0011 | 2026-12-16 |
+| 0029 | [One four-card demo household](0029-four-card-household.md) | Implemented for review | 2026-12-18 |

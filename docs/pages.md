@@ -1,5 +1,8 @@
 # Page guide
 
+> **Classic dashboard.** The screenshots and navigation below belong to the earlier interface.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
 Every page, every chart, and what a click does. The screenshots show the sample young family with the
 default view (last 12 months). To retake them, see [testing](testing.md#screenshots).
 

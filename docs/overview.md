@@ -1,5 +1,8 @@
 # Project overview
 
+> **Classic dashboard.** This overview covers the original three households.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
 ## The problem
 
 A typical household spends on three or four credit cards. Each person has their own, each card is at a

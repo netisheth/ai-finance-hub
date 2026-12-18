@@ -1,61 +1,106 @@
 # Testing
 
-The project checks its logic against **known right answers**. The sample data was generated with problems
-planted on purpose (a duplicate Netflix, a price rise, a double charge ...), and every one is written down in
-`data/sample/answer_key.csv` ([decision 0009](decisions/0009-planted-scenarios-answer-key.md)). The tests
-check that the rules find them, and that the numbers add up.
+Run the commands from the project root with the [project environment](../README.md) active.
 
-The tests are plain Python scripts, with no test framework to install. Each prints `PASS` or `FAIL` per
-check and ends with an error code if anything fails. They import the rule engines directly, so the app does not
-need to be running.
+## Four-card app
 
-## Run them
-
-From the project folder, with the virtual environment active:
+The offline checks need no running server, issuer files or API keys. The last command
+uses Node.js with its built-in libraries.
 
 ```bash
-for t in tests/validate_*.py; do python "$t"; done
+python scripts/check_demo_setup.py
+python scripts/generate_four_cards.py --check
+python tests/validate_four_cards.py
+python tests/validate_ask_ui.py
+node tests/validate_opportunities.js
 ```
 
-## What each one checks
+- The setup check flags missing dependencies and warns about any missing chat configuration.
+- The generator compares the checked-in [four-card sample](../data/sample/four_cards/) with a
+  fresh copy derived from the original young family. `--check` leaves the files untouched.
+- The household tests check card identities, transaction counts, spending totals, refunds,
+  fees, reward rates and the charges behind the estimates.
+- The wallet tests simulate retrieval and generation. They check the card scope, exclusion
+  of transaction data, citation handling, refusals and errors.
+- The JavaScript checks match each of the five opportunities to its charges and test how
+  the results change when the input transactions change.
 
-| Script | Checks | Result today |
+### Check the interface
+
+Start the app with `streamlit run app/app.py`. Try these steps on a laptop and at phone width.
+
+1. Open **Overview** for November 2026. Confirm **$6,765.39** in spending. In **Explore**,
+   check for 73 transactions before filtering. Select a card, then clear the filter.
+2. Open **Opportunities → Rewards on kids’ expenses → View 24 charges**. The 24 purchases
+   total $24,094. **Back to review** should return to the comparison. The illustrative
+   difference between 1% and 2% is $240.94.
+3. Open **My wallet** and confirm all four cards appear. Change the month. Spending should
+   update while the annual rewards comparison stays on December 2025 through November 2026.
+
+## Live card questions
+
+After [setting up Ask My Cards](ask-my-cards.md#run-it-locally), run
+`python scripts/check_demo_setup.py --live` to require the local chat prerequisites.
+This check makes no network calls. Verify the live index and provider access separately
+by asking both questions with **All 4 cards** selected.
+
+| Question | Expected behavior in the saved v4 run |
+| --- | --- |
+| Which card has no foreign transaction fee? | Open **View sources** and match the Amex Gold claim to the cited document and page. |
+| What trip delay coverage does the Citi Double Cash have? | The app declines with “Not in the documents.” The best rerank score was 0.41, below the 0.45 cutoff. |
+
+A missing key or provider error means the live check is incomplete. Only count a refusal
+when the service successfully evaluates the available evidence.
+
+## Screenshots
+
+Leave the four-card app running. In a second terminal, install the capture tools once,
+then run the script to refresh the desktop and mobile images in [four-cards](images/four-cards/).
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/take_screenshots.py
+```
+
+The script uses `http://localhost:8501` by default and makes no model calls.
+Set `APP_URL` to change the server address or `CHROME_PATH` to use an installed browser.
+
+For the [classic screenshots](images/screenshots/), run `streamlit run app/classic.py`
+instead and point `python scripts/classic_screenshots.py` at that server. Set `ONLY=07`
+to retake only classic shots starting with `07`. [Earlier designs](images/archive/) are
+retained for reference.
+
+## Classic dashboard tests
+
+The original three households contain deliberately planted problems, including duplicate
+subscriptions and price increases. The tests compare the rules with the
+[answer key](../data/sample/answer_key.csv) described in
+[decision 0009](decisions/0009-planted-scenarios-answer-key.md).
+Run these four checks independently of the new household.
+
+```bash
+python tests/validate_insights.py
+python tests/validate_findings.py
+python tests/validate_recurring.py
+python tests/validate_rewards.py
+```
+
+| Script | Checks | Recorded on Dec 11, 2026 |
 | --- | --- | --- |
 | `validate_insights.py` | Every insight rule against the answer key, for all three households. It also lists the extra findings that are not in the answer key, so they can be reviewed by eye. | 37 of 37 planted problems found (the 38th, seasonal kids' spending, is a pattern, not an alert) |
 | `validate_findings.py` | The to-do list and one-off checks: every finding lands in exactly one list, to-dos are ranked by dollars a year, card switches are worth $10 or more and use only held cards, the money-leaks total adds up, and the young family's known totals (price rises $3,263, duplicates $547) | 33 checks pass |
 | `validate_recurring.py` | Price rises are found at the right month, usage-based bills (electricity, water) are not called price rises, next charges fall in the right window, stopped plans get no next charge, and a duplicate Netflix shows two upcoming charges | 15 checks pass |
 | `validate_rewards.py` | Card rewards: only held cards are suggested, the best-card plan is never below what was earned, fees and payments earn nothing, own-cards mode keeps each purchase with its holder, the 6% grocery cap and the Discover rotating cap hold, warehouse clubs are not supermarkets, refunds take rewards back | 31 checks pass |
 
-Results above were last run on Dec 11, 2026.
+The original page checks included opening a category from a chart, inspecting price
+history and selecting a card category. These were one-off browser checks. See the
+[classic roadmap](roadmap.md) for the original testing plans.
 
-## Checking the pages
+### Rebuilding the sample data
 
-The pages themselves were checked by hand and with Playwright click checks during the build (for example: a
-bridge step opens Explore with the right category, a dot-grid row opens the price history, a card fit matrix
-row adds its category). Those click scripts were one-off and are not part of the repo yet; turning them into a
-proper UI test is on the [roadmap](roadmap.md).
-
-## Screenshots
-
-The images in `docs/images/screenshots/` are made by `scripts/take_screenshots.py`. Start the app, then:
-
-```bash
-uv run --no-project --with playwright python scripts/take_screenshots.py
-```
-
-- `APP_URL` points it at another address (the default is http://localhost:8501).
-- `CHROME_PATH` points it at a Chrome or Chromium binary if Playwright's own browser is not installed.
-- `ONLY=07` retakes only the shots whose names start with `07`.
-
-Streamlit scrolls inside the page, so a normal full-page screenshot only shows the top. The script measures
-the page and grows the window to fit before each shot. Older screenshots from earlier designs are kept in
-`docs/images/archive/` for the history of the project.
-
-## Rebuilding the sample data
-
-```bash
-python3 scripts/generate_sample_data.py
-```
-
-The generator uses a fixed seed, so it writes byte-identical files every time. If you change it, run all four
-tests again, and update the answer key if a planted problem moved.
+`python scripts/generate_sample_data.py` rewrites the original samples with a fixed seed.
+After changes, rerun the four classic tests and update the answer key if a planted problem
+moved. Then run `python scripts/generate_four_cards.py --check`. If the young family
+changed intentionally, regenerate the four-card files with `python scripts/generate_four_cards.py`
+and repeat the four-card checks.

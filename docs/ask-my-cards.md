@@ -1,94 +1,116 @@
 # Ask My Cards
 
-**A cited Q&A assistant over the issuers' own card terms.** Ask about rewards, fees or benefits for four
-cards (Chase Sapphire Preferred, Amex Gold, Citi Double Cash, Discover it). Every fact cites the document and
-page it came from. When the documents don't answer, it says "Not in the documents."
+Open **My wallet** in [AI Finance Hub](../README.md) and ask about the terms of Chase Sapphire
+Preferred, Amex Gold, Citi Double Cash or Discover it. The assistant searches issuer documents
+for the answer. The dashboard calculates household spending and estimated rewards independently.
 
-This is the Week 2 project (RAG) of the AI Finance Hub. It lives in the app as the **Ask my cards** page and
-in [`notebooks/learn/`](../notebooks/README.md), with one notebook per pipeline step.
+## Try two questions
 
-## Results (final version, v4)
+Keep **All 4 cards** selected. Each question runs independently, so include the card name
+when it matters.
 
-| Measure | Result | Target |
-| --- | --- | --- |
-| Proof found in the top 5 (hit@5) | 94% | |
-| Answers with every claim supported by a cited source | 88% | |
-| Claims supported by a cited source | 97% | at least 90% |
-| Must-refuse questions refused | 3 of 3 | 3 of 3 |
-| Answerable questions wrongly refused | 0 | 0 |
-| Time per answer | about 6 s (1 to 13 s) | under 15 s |
-| Cost per answer | about $0.02 | |
+| Ask | What to check |
+| --- | --- |
+| Which card has no foreign transaction fee? | Open the citations. In the saved corpus, Amex Gold has no foreign transaction fee and Citi Double Cash lists 3%. The saved Chase and Discover documents leave this fee open. |
+| What trip delay coverage does the Citi Double Cash have? | The saved v4 run returned **“Not in the documents.”** A different card’s travel guide cannot establish Citi coverage. |
 
-Scored on a 20-question golden set ([`evals/golden_set.yaml`](../evals/golden_set.yaml)): 4 single-document,
-9 comparison, 4 fine-print and 3 must-refuse questions, each with a reference answer and exact proof quotes.
-The full results are in [`evals/results/`](../evals/results/).
+A single selected card restricts both search methods to its documents. With **All 4 cards**,
+the app detects a uniquely named product or searches across the corpus. The sample household
+changes the cards shown in the interface. It never adds transaction rows to the question.
 
 ## How it works
 
-```
-Build once:  9 issuer docs ─► read + clean ─► chunk (1,200 chars, 150 overlap) ─► embed (voyage-4) ─► Pinecone + BM25
+1. **Prepare the evidence.** The [issuer manifest](../data/corpus/sources.yaml) records the
+   source files. The evaluated snapshot produced 425 chunks from nine documents. Each chunk
+   retains its card, document and page. Fixed 1,200-character chunks with 150 characters of
+   overlap scored 65% on keyword hit@5, compared with 59% for section-based chunks.
+2. **Search and rerank.** BM25 finds exact terms, while a Voyage `voyage-4` embedding and
+   Pinecone find similar meanings. Reciprocal rank fusion merges the lists. Voyage
+   `rerank-2.5` selects up to five passages from 20 candidates.
+3. **Answer or decline.** A best score below 0.45 stops generation. Otherwise, prompt v2
+   supplies the numbered evidence, a reminder to decline when the evidence is insufficient
+   and the question. The app withholds a model refusal or a draft with missing or invalid
+   citation numbers. Users can inspect the cited passages and the search results.
 
-Each question:
-  question ─► card filter ─► hybrid search ─► merge (RRF) ─► rerank ─► score check ─► generate ─► citation check ─► answer
-              (1 card named:  (BM25 top 20 +    (k = 60)     (rerank-2.5,  (best score   (Claude       (every [n]
-               search only it)  Pinecone top 20)               top 5)        ≥ 0.45?)      Sonnet 5.5)   valid?)
-                                                                                 │             │             │
-                                                                                 └────── "Not in the documents." ──┘
-```
+The [Streamlit adapter](../app/ask_ui.py) calls the existing [backend](../app/ask_backend.py).
+The app and Step 7 experiments use the same [Python functions](../notebooks/learn/lab.py).
+[Step 5](../notebooks/learn/step5_answer.ipynb) also demonstrates the flow in LangGraph.
+See the [architecture diagram](architecture.md) for the data paths and service boundaries.
 
-- **Corpus:** 9 documents, 425 chunks. The issuer documents are not committed because they belong to the
-  issuers. [`data/corpus/sources.yaml`](../data/corpus/sources.yaml) lists each file, where it came from and
-  its date.
-- **Cleaning:** lines that repeat on at least half of a document's pages (headers, footers, URLs) are dropped.
-- **Chunking:** fixed chunks scored slightly better than structure-aware ones (keyword hit@5 65% vs 59%) and
-  are simpler. Each chunk keeps its card, document and page, which become the citation.
-- **Hybrid search:** keyword search finds exact terms ("$325", "Costco"), and meaning search finds paraphrases
-  ("broken phone" for purchase protection). Rerank orders the merged list.
-- **Three refusal checks:** weak evidence (before the model is called), the model's own refusal, and missing
-  or invalid citations.
-- **Prompt (v2):** rules first, then the sources in `<context>` tags (best first, each labelled with its card,
-  document and page), then a refusal check, with the question last. The text is in
-  [`notebooks/learn/lab.py`](../notebooks/learn/lab.py).
-- **Judge:** a different model family (GPT-5 mini) splits each answer into claims and checks each one against
-  the cited sources.
+## Results from the saved v4 run
 
-## What was tried
+The [20-question evaluation set](../evals/golden_set.yaml) includes four single-document
+questions, nine comparisons, four fine-print questions and three that require a refusal.
+The first 17 questions have 44 reference quotes in total. The metrics below describe the
+saved evaluation of the answer pipeline, before the interface redesign.
 
-Each version changes one thing ([`step7_experiments.ipynb`](../notebooks/learn/step7_experiments.ipynb)).
+| Measure | Result |
+| --- | ---: |
+| At least one reference quote in the top five, hit@5 | 16/17 (94%) |
+| Individual reference quotes retrieved, evidence@5 | 32/44 (73%) |
+| Mean reciprocal rank of the first matching passage | 0.82 |
+| Answers with every claim supported by the cited sources | 15/17 (88%) |
+| Individual claims supported by the cited sources | 97% |
+| Questions correctly declined | 3/3 |
+| Answerable questions wrongly declined | 0/17 |
+| Mean correctness against reference answers | 3.71/5 |
 
-| Version | Change | Fully supported | Must-refuse | Outcome |
-| --- | --- | --- | --- | --- |
-| v1 | Hybrid search + rerank, first prompt | 61% | 2 of 3 | Q19 (future fee) hedged instead of refusing |
-| v2 | Card filter for one-card questions | 56% | 2 of 3 | Q20's top score fell from 0.79 to 0.41 |
-| v3 | Prompt v2 (slide-11 order, refusal check last) | 75% | 3 of 3 | Fixed Q19, but wrongly refused q01 |
-| **v4** | **Minimum rerank score 0.45** | **88%** | **3 of 3** | **Q20 refused before the model; no wrong refusals. Final** |
-| v5 | Per-card search, 8 chunks (2 per card) | 59% | 3 of 3 | Evidence 0.73 to 0.77, but answers padded; not kept |
+The saved run used Claude Sonnet 5.5 for answers and GPT-5 mini as an evaluation judge.
+The runtime checks citation IDs. The judge separately checked whether each claim followed
+from the cited text. Two answers, q01 and q10, contained unsupported claims. Both involved
+grocery rewards. The 97% claim score cleared the 90% target, but a claim score alone can
+hide incomplete answers.
 
-What the numbers say:
+## Why version 4
 
-- **Framing beats volume.** Retrieval barely moved (hit@5 0.94 throughout). The gains came from how the
-  evidence was presented and when the system refused. Giving the model more chunks (v5) made answers worse.
-- **Rerank scores alone can't decide refusals.** Answerable questions scored 0.58 to 0.76 and must-refuse
-  ones 0.61 to 0.79. A cutoff only works after the card filter removes other cards' text.
-- **Check the judge.** The first judge marked correct claims as unsupported, because cleaned chunks no longer
-  named the card. Labelling each source with its card fixed it. Re-scoring the same answers moves the scores
-  by about 0.05, so smaller gaps are noise.
+| Version | Main change | Fully supported answers | Correct refusals |
+| --- | --- | ---: | ---: |
+| v1 | Hybrid search, reranking and the first prompt | 61% | 2/3 |
+| v2 | Restrict retrieval to a named card | 56% | 2/3 |
+| v3 | Prompt v2 with a refusal check just before the question | 75% | 3/3 |
+| **v4** | **Raise the minimum rerank score from 0.30 to 0.45** | **88%** | **3/3** |
+| v5 | For broad questions, keep up to two passages per card | 59% | 3/3 |
 
-## Known gaps
+- **Card scope mattered.** For the Citi trip-delay question, the top match fell from 0.79
+  to 0.41 after filtering. That let v4 stop before generation. In v3 the assistant also
+  wrongly declined an answerable grocery question. The v4 run had no incorrect refusals.
+- **More passages came with a tradeoff.** In v5, evidence coverage rose from 73% to 77%,
+  but fully supported answers fell to 59%. The app keeps v4. This small test set and model
+  variability limit what can be inferred from individual score changes.
+- **The judge needed the card labels too.** Without them, a quote could support a claim
+  while omitting the name of the card. Adding the source metadata gave the judge that context.
 
-- **Not in the corpus:** Amex trip delay hours, the Chase and Discover foreign transaction fees, and the Amex
-  warranty and rental car terms. The right answer to those is partial.
-- **Comparison questions are the weakest** (correctness 3.7 of 5). With 5 chunks for 4 cards, a card can be
-  missed, and the Amex Membership Rewards table (about 20 Amex cards) can crowd out the Gold card's own terms.
-- **Freshness is manual:** re-download a document, update its date in `sources.yaml` and re-run Step 4. The
-  Discover 5% calendar changes every quarter.
-- **Skipped on purpose:** agentic RAG and GraphRAG. The questions are one-shot lookups over a small, fixed
-  corpus, so neither had a job to do.
+[Experiment notebook](../notebooks/learn/step7_experiments.ipynb) ·
+[Version table](../evals/results/lab_summary.csv) · [Question-level results](../evals/results/lab_report.md)
 
-## Run it
+## Timing and cost
 
-See [`notebooks/README.md`](../notebooks/README.md). In short: put the documents in `data/corpus/raw/`, copy
-`.env.example` to `.env` and add the Voyage, Pinecone and OpenRouter keys, then
-`pip install -r notebooks/requirements.txt` and run the notebooks in order. Once Step 4 has filled Pinecone,
-the app's **Ask my cards** page works too. Without the keys, that page says what is missing, and the rest of
-the app runs as before.
+In the [separate five-request profile](../evals/results/lab_timing.csv), **two requests met
+the 15-second target**. Median elapsed time was **31.3 seconds**. Three requests included
+about 30 seconds of embedding waits each. Subtracting those waits gives an estimated median
+of 6.1 seconds. The median estimated cost was $0.020 per request using the token price
+assumptions in `lab.py`.
+
+The timing helper used a zero score threshold and allowed up to eight passages for broad
+questions. That explains why the timed Citi query reached generation when the v4 test
+stopped early. The timing sample cannot establish live v4 latency or price.
+
+## Run it locally
+
+With a configured environment, use `streamlit run app/app.py` from the project root.
+For a fresh setup, follow the [installation guide](../README.md) and
+[notebook instructions](../notebooks/README.md). Keep issuer files and keys out of Git.
+The app uses the existing Pinecone index. Step 4 replaces the contents of the `learn`
+namespace when rebuilding it, so skip that step if the index already matches the local files.
+
+A configuration or connection error is different from an evidence-based refusal. The
+spending views work independently. See the [live checks](testing.md#live-card-questions)
+and [recording walkthrough](demo.md).
+
+## Limits of the saved documents
+
+Some comparisons need more evidence than five passages cover. The snapshot lacks the exact
+Amex trip-delay threshold, full Amex rental and warranty conditions, and the foreign transaction
+fees for Chase and Discover. Verify missing or time-sensitive details with the issuer.
+Refreshing the corpus is manual, especially for Discover’s rotating calendar. A refresh
+requires updating the source dates, rebuilding the matching index and checking the results again.

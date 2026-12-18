@@ -1,5 +1,8 @@
 # User journey: a monthly check-in
 
+> **Classic dashboard.** This walkthrough follows Sara in the original young family.
+> See the [current four-card app](../README.md) or run the [classic app](../app/classic.py) with `streamlit run app/classic.py`.
+
 This walks through one sitting, the way the dashboard is meant to be used. It follows **Sara**, from the
 sample young family, on the first weekend of December 2026. The data runs to the end of November.
 

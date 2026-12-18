@@ -1,79 +1,58 @@
-"""Retake the screenshots in docs/images/screenshots/.
+"""Capture the real four-card UI in Chromium. No model calls or account credentials.
 
-Start the dashboard first (streamlit run app/app.py), then run:
-
-    uv run --no-project --with playwright python scripts/take_screenshots.py
-
-Options (environment variables):
-    APP_URL      where the dashboard runs (default http://localhost:8501)
-    CHROME_PATH  a Chrome or Chromium binary, if Playwright's own browser is not installed
-
-Streamlit scrolls inside the page, so a normal "full page" screenshot only shows the top.
-This script measures the content height and grows the window to fit before each shot.
+Launch Streamlit first. Install Playwright and its Chromium browser, or set CHROME_PATH.
+Override APP_URL if the local app is on a different port.
 """
-import asyncio
 import os
 from pathlib import Path
 
-from playwright.async_api import async_playwright
+from playwright.sync_api import sync_playwright
 
-URL = os.environ.get("APP_URL", "http://localhost:8501").rstrip("/")
-OUT = Path(__file__).resolve().parent.parent / "docs" / "images" / "screenshots"
-WIDTH = 1440
-
-# (file name, path and query, optional button to click after loading)
-# "00-hero" is only the top of Home, at a normal window size, for the README.
-SHOTS = [
-    ("00-hero", "/?hh=H2", None),
-    ("01-home-young-family", "/?hh=H2", None),
-    ("02-home-single-professional", "/?hh=H1", None),
-    ("03-home-retired-couple", "/?hh=H3", None),
-    ("04-explore", "/explore?hh=H2", None),
-    ("05-explore-groceries", "/explore?hh=H2&cat=Groceries", None),
-    ("06-recurring-and-fees", "/recurring?hh=H2", None),
-    ("07-card-rewards", "/card-rewards?hh=H2", None),
-    ("08-recap-month", "/recap?hh=H2", None),
-    ("09-recap-year", "/recap?hh=H2", "Year"),
-    ("10-transactions", "/transactions?hh=H2", None),
-]
+OUT = Path(__file__).resolve().parents[1] / "docs/images/four-cards"
+URL = os.environ.get("APP_URL", "http://localhost:8501")
+PAGES = ("Overview", "Explore", "Opportunities", "My wallet")
 
 
-async def content_height(page) -> int:
-    return await page.evaluate(
-        """() => {
-            const m = document.querySelector('[data-testid="stMain"]') || document.body;
-            return Math.max(m.scrollHeight, document.body.scrollHeight);
-        }"""
-    )
-
-
-async def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    launch = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(**launch)
-        only = os.environ.get("ONLY")  # e.g. ONLY=09 retakes just the shots whose name starts with 09
-        for name, path, click in SHOTS:
-            if only and not name.startswith(only):
-                continue
-            page = await browser.new_page(viewport={"width": WIDTH, "height": 1000}, device_scale_factor=2)
-            await page.goto(URL + path)
-            await page.wait_for_selector('[data-testid="stMain"]')
-            await page.wait_for_timeout(7000)
-            if click:
-                await page.locator('[data-testid="stButtonGroup"]').get_by_text(click, exact=True).first.click()
-                await page.wait_for_timeout(7000)
-            text = await page.inner_text("body")
-            if "Traceback" in text:
-                print(f"!! {name}: the page shows an error")
-            height = 900 if name == "00-hero" else min(await content_height(page) + 40, 9000)
-            await page.set_viewport_size({"width": WIDTH, "height": height})
-            await page.wait_for_timeout(2500)
-            await page.screenshot(path=str(OUT / f"{name}.png"))
-            print(f"saved {name}.png ({WIDTH}x{height})")
-            await page.close()
-        await browser.close()
+def capture(browser, phone=False):
+    width, height = (390, 844) if phone else (1440, 900)
+    page = browser.new_page(viewport={"width": width, "height": height},
+                            device_scale_factor=2 if phone else 1, has_touch=phone)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(URL)
+    app = page.frame_locator('iframe[title$="finance_hub"]')
+    app.get_by_role("heading", name="Household overview").wait_for()
+    app.get_by_text("$6,765.39", exact=True).first.wait_for()
+    body = app.locator("body")
+    body.evaluate("e => document.fonts.ready.then(() => true)")
+    for index, title in enumerate(PAGES):
+        page.set_viewport_size({"width": width, "height": height})
+        if index:
+            app.get_by_role("link", name=title, exact=True).click()
+            app.get_by_role("heading", name=title, exact=True).first.wait_for()
+        if title == "My wallet":
+            app.locator("#freeAsk").wait_for()
+            app.get_by_text("Compare card benefits", exact=True).click()
+        page.mouse.move(1, 1)
+        body.evaluate("e => window.scrollTo(0, 0)")
+        size = body.evaluate("e => [e.scrollWidth, Math.ceil(e.getBoundingClientRect().height)]")
+        assert size[0] <= width, (title, size[0], width)
+        if phone and index in (1, 2):
+            continue
+        # Streamlit wraps the app in an iframe. Grow the viewport to include the footer.
+        page.set_viewport_size({"width": width, "height": size[1]})
+        body.evaluate("e => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
+        name = ("phone-" if phone else "") + title.lower().replace("my ", "")
+        page.screenshot(path=OUT / f"{name}.png", animations="disabled")
+        print(name, width, size[1])
+    assert not errors, errors
+    page.close()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    OUT.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
+        capture(browser)
+        capture(browser, phone=True)
+        browser.close()

@@ -1,0 +1,5 @@
+household_id,card,card_issuer,card_product,card_last4,cardholder,annual_fee
+H4,Chase Sapphire Preferred ••3344,Chase,Sapphire Preferred,3344,Mike,95
+H4,American Express Gold ••5520,American Express,Gold,5520,Sara,325
+H4,Citi Double Cash ••7712,Citi,Double Cash,7712,Mike,0
+H4,Discover it Cash Back ••9081,Discover,it Cash Back,9081,Sara,0
