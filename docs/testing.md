@@ -12,6 +12,7 @@ python scripts/check_demo_setup.py
 python scripts/generate_four_cards.py --check
 python tests/validate_four_cards.py
 python tests/validate_ask_ui.py
+python tests/validate_trace.py
 node tests/validate_opportunities.js
 ```
 
@@ -22,6 +23,8 @@ node tests/validate_opportunities.js
   fees, reward rates and the charges behind the estimates.
 - The wallet tests simulate retrieval and generation. They check the card scope, exclusion
   of transaction data, citation handling, refusals and errors.
+- The trace tests compare the same request with and without recording, verify rankings
+  and citation numbers, and check failures using simulated providers and temporary files.
 - The JavaScript checks match each of the five opportunities to its charges and test how
   the results change when the input transactions change.
 
@@ -73,6 +76,8 @@ by asking the following questions in **My wallet**. Each question stands on its 
 | All 4 cards | I forgot to activate Discover's 5% categories until mid-quarter. Do my earlier purchases earn 5%? | No. Earlier purchases earn 1%. The bonus starts on activation in this case. |
 | All 4 cards | What trip delay coverage does the Citi Double Cash have? | “Not in the documents.” The app should never attribute Chase or Amex coverage to Citi. |
 
+To capture these checks automatically, [enable local tracing](ask-my-cards.md#trace-a-question-locally)
+before asking. Keep human verdicts alongside the corresponding trace file names.
 For the [20 reference questions](../evals/golden_set.yaml), select **All 4 cards**.
 Open **View sources** and check each claim against the cited card, page and passage.
 Record the question ID, scope, actual answer or refusal reason, retrieved sources and

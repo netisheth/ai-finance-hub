@@ -124,7 +124,7 @@ def embed_query(question, timings=None):
     res = call_with_retry(S["vo"].embed, [question], model="voyage-4", input_type="query")
     if timings is not None:
         timings["embed_s"] = time.time() - t
-        timings["embed_tokens"] = res.total_tokens
+        timings["embed_tokens"] = getattr(res, "total_tokens", 0)
     return res.embeddings[0]
 
 
@@ -134,13 +134,16 @@ def meaning_search(qvec, k, card=None):
     return [(m.score, {**m.metadata, "id": m.id}) for m in res.matches]
 
 
-def rrf(*lists, limit):
+def rrf(*lists, limit, observe=None):
     fused, keep = {}, {}
     for results in lists:
         for rank, (_, c) in enumerate(results, start=1):
             fused[c["id"]] = fused.get(c["id"], 0) + 1 / (60 + rank)
             keep[c["id"]] = c
-    return [keep[i] for i in sorted(fused, key=fused.get, reverse=True)[:limit]]
+    ids = sorted(fused, key=fused.get, reverse=True)[:limit]
+    if observe:
+        observe("merged", [(fused[i], keep[i]) for i in ids])
+    return [keep[i] for i in ids]
 
 
 def rerank(question, cands, k, timings=None):
@@ -148,11 +151,11 @@ def rerank(question, cands, k, timings=None):
     res = call_with_retry(S["vo"].rerank, question, [c["text"] for c in cands], model="rerank-2.5", top_k=k)
     if timings is not None:
         timings["rerank_s"] = time.time() - t
-        timings["rerank_tokens"] = res.total_tokens
+        timings["rerank_tokens"] = getattr(res, "total_tokens", 0)
     return [(r.relevance_score, cands[r.index]) for r in res.results]
 
 
-def retrieve(question, k=5, candidates=20, card=None, per_card=False, timings=None):
+def retrieve(question, k=5, candidates=20, card=None, per_card=False, timings=None, observe=None):
     """Step 4's hybrid + rerank. per_card=True (for questions naming no card): search each card
     separately (top 5 each), rerank those 20 candidates once, then keep the best `per_card_k` chunks of each card.
     Same Voyage cost as normal: one query embedding, one rerank call."""
@@ -172,7 +175,14 @@ def retrieve(question, k=5, candidates=20, card=None, per_card=False, timings=No
                 per[ch["card"]] += 1
         result = out[:k]
     else:
-        cands = rrf(keyword_search(question, candidates, card), meaning_search(qvec, candidates, card), limit=candidates)
+        # The app can inspect the v4 rankings without re-running either search.
+        keywords = keyword_search(question, candidates, card)
+        if observe:
+            observe("keyword", keywords)
+        matches = meaning_search(qvec, candidates, card)
+        if observe:
+            observe("semantic", matches)
+        cands = rrf(keywords, matches, limit=candidates, observe=observe)
         search_s = time.time() - t
         result = rerank(question, cands, k, timings)
     if timings is not None:
@@ -225,6 +235,8 @@ def answer(question, results, llm, prompt="v1", min_score=0.30, timings=None):
     if top < min_score:
         return {"answer": REFUSAL, "refused": True, "reason": "weak evidence"}
     t = time.time()
+    if timings is not None and "generation_requested" in timings:
+        timings["generation_requested"] = True
     msg = llm.invoke(build_messages(question, results, prompt))
     if timings is not None:
         timings["generate_s"] = time.time() - t

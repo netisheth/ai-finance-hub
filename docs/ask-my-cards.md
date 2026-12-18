@@ -107,6 +107,53 @@ A configuration or connection error is different from an evidence-based refusal.
 spending views work independently. See the [live checks](testing.md#live-card-questions)
 and [recording walkthrough](demo.md).
 
+## Trace a question locally
+
+Recording is off by default. For a private test run, stop Streamlit and launch from
+the repository root in your configured terminal on macOS or Linux.
+
+```bash
+AI_FINANCE_EVAL=1 python -m streamlit run app/app.py --server.address 127.0.0.1
+```
+
+Open **My wallet → All 4 cards**. Ask “Which card has no foreign transaction fee?”
+again. Earlier requests cannot be reconstructed. From a second terminal at the
+repository root, inspect the latest completed request.
+
+```bash
+python scripts/show_trace.py
+python scripts/show_trace.py --details
+```
+
+The first command prints the file name, question, selected card, effective search
+scope, document counts, final passage numbers, citation flags, result and time.
+The second adds the ordered passage IDs, pages and scores at every recorded stage.
+Pass a specific JSON file path to either command to revisit a previous request.
+
+| Column | How to read it |
+| --- | --- |
+| Local | Passage count in the local keyword index. The remote vector index can differ. |
+| Scope | Whether this card was eligible after applying the selection or detecting a card name. |
+| BM25 and Vector | Passages in each search's first 20 results. |
+| Merged | Passages in the combined top 20 after removing duplicates and combining ranks. |
+| Final | Up to five reranked passages. A top score below 0.45 stops the request before generation. |
+| Cited | Final passages referenced in the accepted answer. Check the supporting quotes in **View sources**. |
+
+For example, a Chase document with two merged passages and zero final passages
+was considered and then dropped during reranking. Zero returned passages alone
+cannot establish whether a document contains a fee. A dash means a stage was
+unavailable. Compare scores within a stage because the scales differ.
+
+Each valid attempt writes a private JSON file in `.local/ask-traces/`, which Git ignores.
+It includes the question, accepted answer or refusal/error reason, retrieval metadata,
+model and prompt settings, timings and available token counts. It omits raw passages,
+rejected drafts, provider diagnostics, account rows and chat history. Anything you type in
+the question can appear in the file. Live questions still use the configured providers.
+
+Use this mode only on your own machine. **Clear chat** clears the conversation and
+leaves the files on disk. Delete the files in that folder when finished. To stop
+recording, restart with `python -m streamlit run app/app.py` without the flag.
+
 ## Limits of the saved documents
 
 Some comparisons need more evidence than five passages cover. The snapshot lacks the exact

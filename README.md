@@ -71,12 +71,15 @@ For a new installation, install `notebooks/requirements.txt` in the same environ
 
 Place the [nine expected files](app/issuer_files.py) in `data/corpus/raw/`. The [manifest](data/corpus/sources.yaml) lists issuer sources and additional optional documents. For a fresh index, follow [notebook steps 1–4](notebooks/README.md) with the same snapshot. Step 4 replaces the `learn` namespace in `ask-my-cards`. Skip it if the existing index matches. Missing setup produces a configuration message when asking a question.
 
+For local testing, [trace a question](docs/ask-my-cards.md#trace-a-question-locally) to see which documents appeared in each search, which passages reached the model and which it cited. Recording is off by default.
+
 ## Verify the build
 
 ```bash
 python scripts/generate_four_cards.py --check
 python tests/validate_four_cards.py
 python tests/validate_ask_ui.py
+python tests/validate_trace.py
 node tests/validate_opportunities.js
 ```
 

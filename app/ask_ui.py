@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import ask_backend as backend
+import eval_trace
 from issuer_files import ISSUER_FILES
 
 RAW = Path(__file__).resolve().parents[1] / "data/corpus/raw"
@@ -28,22 +29,24 @@ def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
     if card is not None and card not in backend.CORPUS_CARDS:
         return {"id": token, "error": "This product has no matching document collection."}
 
-    if not any((raw / name).is_file() for name in ISSUER_FILES if name.endswith(".pdf")):
-        return {
-            "id": token,
-            "error": "Ask my cards needs the local issuer documents. Add the files in "
-                     "data/corpus/raw/ on your configured machine and restart Streamlit. "
-                     "You can still explore the sample spending.",
-        }
+    question = text.strip()
+    with eval_trace.record(question, card) as trace:
+        if not any((raw / name).is_file() for name in ISSUER_FILES if name.endswith(".pdf")):
+            return {
+                "id": token,
+                "error": "Ask my cards needs the local issuer documents. Add the files in "
+                         "data/corpus/raw/ on your configured machine and restart Streamlit. "
+                         "You can still explore the sample spending.",
+            }
 
-    try:
-        result = backend.ask(text.strip(), card)
-    except backend.SetupProblem as exc:
-        return {"id": token, "error": str(exc)}
-    except Exception:
-        # SDK exceptions may contain credentials, endpoints or document content.
-        return {"id": token, "error": "Couldn't reach the card assistant. Check your local "
-                                      "configuration, connection and provider limits before retrying."}
+        try:
+            result = backend.ask(question, card, **({"trace": trace} if trace else {}))
+        except backend.SetupProblem as exc:
+            return {"id": token, "error": str(exc)}
+        except Exception:
+            # SDK exceptions may contain credentials, endpoints or document content.
+            return {"id": token, "error": "Couldn't reach the card assistant. Check your local "
+                                          "configuration, connection and provider limits before retrying."}
 
     if result["refused"]:
         reason = REASONS.get(result["reason"], "The saved terms don’t support an answer.")

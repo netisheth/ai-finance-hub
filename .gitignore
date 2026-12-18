@@ -19,3 +19,6 @@ data/corpus/raw/*
 !data/corpus/raw/.gitkeep
 data/corpus/processed/
 evals/runs/
+
+# Opt-in local Ask My Cards questions, answers and retrieval traces
+/.local/ask-traces/
