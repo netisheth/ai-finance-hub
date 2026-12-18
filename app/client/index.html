@@ -16,11 +16,13 @@
     <script defer src="bridge.js"></script>
   </head>
   <body>
-    <header><div class="wrap topbar" id="topbar"></div></header>
-    <main class="wrap" id="main"><p class="empty" role="status">Loading the demo household…</p></main>
+    <div id="viewport" tabindex="0" role="region" aria-label="AI Finance Hub">
+      <header><div class="wrap topbar" id="topbar"></div></header>
+      <main class="wrap" id="main"><p class="empty" role="status">Loading the demo household…</p></main>
+      <footer class="wrap">
+        <span>Demo household · Synthetic transactions</span><span>Dec 2024 – Nov 2026</span>
+      </footer>
+    </div>
     <dialog id="modal"></dialog>
-    <footer class="wrap">
-      <span>Demo household · Synthetic transactions</span><span>Dec 2024 – Nov 2026</span>
-    </footer>
   </body>
 </html>

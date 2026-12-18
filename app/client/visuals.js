@@ -1,23 +1,19 @@
 'use strict';
 let splitBy = 'merchant';
-function filtered(period = filters.period) {
+function periodRows(period) {
   const annual = period === 'prior' || period === 'year';
-  const rows = tx.filter((t) =>
+  return tx.filter((t) =>
     annual ? (period === 'year' ? t.month >= 12 : t.month < 12) : t.month === Number(period),
   );
-  const tops =
-    filters.category === 'Other'
-      ? grouped(rows, 'cat')
-          .slice(0, 4)
-          .map((g) => g[0])
-      : [];
-  return rows.filter(
+}
+function filtered(period = filters.period) {
+  return periodRows(period).filter(
     (t) =>
       (filters.issue === null || issues[filters.issue].match(t)) &&
       (!filters.member || holders[t.card] === filters.member) &&
       (filters.card === '' || t.card === Number(filters.card)) &&
       (!filters.category ||
-        (filters.category === 'Other' ? !tops.includes(t.cat) : t.cat === filters.category)) &&
+        (filters.category === 'Other' ? !filters.excluded.includes(t.cat) : t.cat === filters.category)) &&
       (!filters.kind || (filters.kind === 'recurring' ? t.rec : !t.rec)) &&
       t.merchant.toLowerCase().includes(filters.q.toLowerCase().trim()) &&
       (!filters.merchant || filters.merchant === t.merchant),

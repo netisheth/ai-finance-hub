@@ -571,6 +571,13 @@ function resetFilters() {
   filters = { period: String(mo), member: '', card: '', category: '', q: '', issue: null, kind: '' };
   pg = 0;
 }
+function selectCategory(category) {
+  filters.category = category;
+  // Keep the same categories when comparing periods or opening a month bar.
+  filters.excluded = category === 'Other'
+    ? grouped(periodRows(filters.period), 'cat').slice(0, 4).map(([name]) => name)
+    : [];
+}
 resetFilters();
 function explore() {
   const periods = [
@@ -752,7 +759,7 @@ function showTx(id) {
           : 'One-time purchase'
         : t.type === 'refund'
           ? 'Refund'
-          : 'Fee',
+          : t.type === 'interest' ? 'Interest' : 'Fee',
     ],
   ];
   popup(
@@ -806,7 +813,7 @@ function go(idx, focus = '') {
   let hash = '#' + slugs[idx];
   if (location.hash !== hash) history.pushState(null, '', hash);
   draw();
-  window.scrollTo(0, 0);
+  $('#viewport').scrollTop = 0;
   if (focus && (innerWidth < 850 || focus === '#qa')) spot(focus);
 }
 function spot(selector) {
@@ -823,6 +830,7 @@ function rerun() {
 function xplore(o) {
   resetFilters();
   Object.assign(filters, o);
+  if (o.category) selectCategory(o.category);
   go(1);
 }
 function openCard(i, from = false, focus = false) {
@@ -945,7 +953,7 @@ document.addEventListener('click', (e) => {
       rerun();
       break;
     case 'filterCat':
-      filters.category = filters.category === arg ? '' : arg;
+      selectCategory(filters.category === arg ? '' : arg);
       rerun();
       break;
     case 'tx':
@@ -974,6 +982,7 @@ document.addEventListener('change', (e) => {
   let v = e.target.value;
   if (k === 'scope') return chooseCard(+v);
   if (k === 'month') mo = +v;
+  else if (k === 'category') selectCategory(v);
   else {
     filters[k] = v;
     if (k === 'period') {
@@ -1001,4 +1010,5 @@ function fromHash() {
   current = Math.max(0, slugs.indexOf(location.hash.slice(1)));
   if (modal.open) modal.close();
   draw();
+  $('#viewport').scrollTop = 0;
 }

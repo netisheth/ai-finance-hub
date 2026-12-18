@@ -34,8 +34,9 @@ def capture(browser, phone=False):
             app.locator("#freeAsk").wait_for()
             app.get_by_text("Compare card benefits", exact=True).click()
         page.mouse.move(1, 1)
-        body.evaluate("e => window.scrollTo(0, 0)")
-        size = body.evaluate("e => [e.scrollWidth, Math.ceil(e.getBoundingClientRect().height)]")
+        viewport = app.locator("#viewport")
+        viewport.evaluate("e => e.scrollTop = 0")
+        size = viewport.evaluate("e => [e.scrollWidth, e.scrollHeight]")
         assert size[0] <= width, (title, size[0], width)
         if phone and index in (1, 2):
             continue

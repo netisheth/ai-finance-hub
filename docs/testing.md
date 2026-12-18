@@ -27,6 +27,17 @@ node tests/validate_opportunities.js
 
 ### Check the interface
 
+With the app running and the [screenshot tools](#screenshots) installed, run
+`python tests/smoke_navigation.py`. The browser test uses the real Streamlit frame
+at laptop and phone widths. It checks wheel and keyboard scrolling, transaction
+paging, all five View charges links, and the last row in Compare card benefits.
+It makes no model calls. Set `APP_URL` or `CHROME_PATH` as for screenshots below.
+
+The test also checks that **Other categories** keeps the same category set across
+the prior period, the 12 bars, and month selections. The four largest categories
+are excluded based on the period when the filter was applied. Clear and reapply
+the filter to use a different period as the reference.
+
 Start the app with `streamlit run app/app.py`. Try these steps on a laptop and at phone width.
 
 1. Open **Overview** for November 2026. Confirm **$6,765.39** in spending. In **Explore**,

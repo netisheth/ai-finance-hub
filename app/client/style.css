@@ -26,6 +26,19 @@
 * {
   box-sizing: border-box;
 }
+/* Streamlit sets scrolling="no" on the component iframe. Scroll inside it,
+   including when details expand, while leaving the printed recap unbounded. */
+@media screen {
+  html,
+  body {
+    overflow: hidden;
+  }
+  #viewport {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
 body {
   margin: 0;
   background: var(--base);
