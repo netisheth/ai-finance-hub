@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT / p) for p in ("scripts", "app", "notebooks/learn")]
 import ask_backend
 import evaluate_cards as ev
 import lab
+from issuer_files import ISSUER_FILES
 
 
 class Evaluations(unittest.TestCase):
@@ -56,6 +57,56 @@ class Evaluations(unittest.TestCase):
         matched, other = ev.read_run(ev.run([q, {"question": q, "card": "amex"}]))
         self.assertTrue(matched["reference_answer"])
         self.assertFalse(other["reference_answer"])
+
+    def test_extended_suite_is_separate_and_uses_known_evidence(self):
+        cases = ev.load_cases(ROOT / "evals/extended_checks.yaml")
+        original = ev.golden_cases()
+        self.assertEqual((len(cases), sum(q["must_refuse"] for q in cases)), (24, 6))
+        keys = {ev._key(q["question"], q["card"]) for q in cases}
+        self.assertEqual(len(keys), 24)
+        self.assertTrue(keys.isdisjoint(ev._key(q["question"], q["card"]) for q in original))
+        self.assertEqual({d for q in cases for d in q["expected_docs"]},
+                         {Path(name).stem for name in ISSUER_FILES})
+        known = {phrase for q in original for phrase in q["evidence"]}
+        for q in cases:
+            with self.subTest(q=q["id"]):
+                self.assertTrue(q["reference_answer"])
+                self.assertEqual(bool(q["expected_docs"]), not q["must_refuse"])
+                self.assertEqual(bool(q["evidence"]), not q["must_refuse"])
+                self.assertTrue(known.issuperset(q["evidence"]))
+                scoped = q["card"] or lab.detect_card(q["question"])
+                if scoped:
+                    self.assertTrue(all(lab.CARD[doc.split("_")[0]] == scoped for doc in q["expected_docs"]))
+
+    def test_fully_graded_metrics_match_step7(self):
+        # Vary passage rank, missing quotes, judge scores and claims. No provider calls.
+        gold = ev.golden_cases()
+        previous, rows = {}, []
+        for i, q in enumerate(gold):
+            texts = ["unrelated"] * 5
+            if q["evidence"] and i % 4:
+                texts[i % 5] = q["evidence"][0]
+            record = dict(refused=q["must_refuse"], retrieved=[{"text": t} for t in texts])
+            if not record["refused"]:
+                record.update(claims=[{"supported": True}, {"supported": bool(i % 3)}],
+                              faithful=bool(i % 3), correctness=i % 5 + 1)
+            previous[q["id"]] = record
+            row = dict(**q, **record, outcome="refused" if record["refused"] else "answered",
+                       answer="Example [1].", cited=[1], reranked=[{"doc": "test"}] * 5)
+            row.update(ev.score(row, texts))
+            rows.append(row)
+        with patch.dict(lab.S, gold=gold):
+            baseline = lab.score(previous, dict(name="test", prompt="v2", card_filter=True,
+                                                min_score=.45, k=5, per_card=False))
+        result = ev.summary(rows)
+        for old, new in [("hit@k", "evidence_hit_rate"), ("evidence@k", "evidence_coverage"),
+                         ("mrr", "mrr"), ("faithful", "faithful_rate"),
+                         ("claim_support", "claim_support_rate"), ("correctness", "mean_correctness"),
+                         ("comparison_correctness", "comparison_correctness")]:
+            self.assertEqual(baseline[old], round(result[new], 2), new)
+        self.assertEqual((result["mrr_scored"], result["evidence_total"]), (17, 44))
+        self.assertEqual(result["correct_refusals"], 3)
+        self.assertIsNone(ev.summary([])["mrr"])
 
     def test_live_backend_and_judge(self):
         self.judge.invoke.side_effect = [

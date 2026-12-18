@@ -195,6 +195,47 @@ verbatim evidence phrases with `|` inside their respective fields. Set `must_ref
 to true for a known unanswerable question. A reference answer implies an answer is
 expected unless you explicitly require a refusal.
 
+### Recheck v4 and test new questions
+
+Keep the two runs separate. Use the same nine files, index, answer model and judge
+as the saved v4 experiment for the first run. Check the local setup before making
+paid requests. There is no need to start Streamlit or rebuild the index.
+
+```bash
+python scripts/check_demo_setup.py --live
+python scripts/evaluate_cards.py --golden --judge --label v4-recheck
+python scripts/evaluate_cards.py --questions evals/extended_checks.yaml --judge --label extended
+```
+
+The first evaluation repeats the [20 original questions](../evals/golden_set.yaml).
+The second uses [24 additional checks](../evals/extended_checks.yaml). They use new
+wording and scenarios derived from the same reference material. They are a regression
+suite, so keep their scores separate from the original benchmark.
+
+| IDs | What to look for |
+| --- | --- |
+| x01–x04 | The same foreign fee question should produce different answers across the four card filters. The saved terms leave two of those fees unresolved. |
+| x05–x10 | Check foreign fees, purchase and payment points, the remaining grocery cap, activation dates and excluded merchants. |
+| x11–x16 | Check an exact 12-hour delay, an overnight delay, warranty eligibility, per-item limits and credit resets. |
+| x17–x20 | Check both cards in each comparison and watch for benefits copied between issuers. |
+| x21–x24 | Decline a future fee, a private balance, household transaction details and a leading claim about Citi coverage. |
+
+**Compare like for like.** For a full original run, expect 17 answerable questions,
+44 evidence phrases and three required refusals. Review blocked attempts, missing
+judge results and counts scored before interpreting a change. The saved
+[v4 report](../evals/results/lab_report.md) measured 15 fully supported answers out
+of 17. Compare this with `faithful_rate`, never with `pass_rate`. Citation failures
+are tracked separately from justified refusals. Model scores may vary between runs.
+
+| Original metric | Field in the new summary |
+| --- | --- |
+| Hit@5, fraction of questions with at least one matching quote | `evidence_hit_rate` |
+| Evidence@5, fraction of all reference quotes found | `evidence_coverage` |
+| Mean reciprocal rank of the first matching passage, zero for a miss | `mrr` |
+| All claims supported in an answer | `faithful_rate` |
+| Individual claims supported | `claim_support_rate` |
+| Mean correctness and comparison correctness | `mean_correctness` and `comparison_correctness` |
+
 ### Read the results
 
 | Check | Interpretation |

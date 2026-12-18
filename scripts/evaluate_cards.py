@@ -147,9 +147,10 @@ def _cell(value):
 
 def _export(folder, rows):
     _json(folder / "summary.json", summary(rows))
-    columns = ("id", "verdict", "question", "selected_card", "effective_card", "outcome", "reason",
+    columns = ("id", "group", "verdict", "question", "selected_card", "effective_card", "outcome", "reason",
                "answer", "reference_answer", "must_refuse", "citations", "citations_valid", "scope_valid",
-               "doc_hit", "evidence_hit", "faithful", "correctness", "judge_error", "seconds",
+               "doc_hit", "evidence_hit", "evidence_found", "evidence_total", "reciprocal_rank",
+               "faithful", "correctness", "judge_error", "seconds",
                "judge_seconds", "llm_in_tokens", "llm_out_tokens", "notes", "trace_file")
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -312,6 +313,15 @@ def main():
         print(f"Correct refusals {stats['correct_refusals']}/{stats['expected_refusals']} expected. "
               f"Wrong refusals {stats['wrong_refusals']}. Invalid citations {stats['invalid_citations']}. "
               f"Card scope failures {stats['scope_failures']}.")
+        if stats["mrr_scored"]:
+            print(f"Hit@5 {stats['evidence_hit_rate']:.1%} on {stats['evidence_scored']} questions. "
+                  f"Evidence@5 {stats['evidence_found']}/{stats['evidence_total']} quotes. "
+                  f"MRR {stats['mrr']:.2f}.")
+        if stats["faithful_scored"]:
+            print(f"Fully supported {stats['faithful_rate']:.1%} on {stats['faithful_scored']} answers. "
+                  f"Claim support {stats['claim_support_rate']:.1%} on {stats['claims_scored']} claims.")
+        if stats["correctness_scored"]:
+            print(f"Correctness {stats['mean_correctness']:.2f}/5 on {stats['correctness_scored']} answers.")
         print(f"Run folder: {folder}")
         if args.compare:
             print(json.dumps(compare(rows, read_run(args.compare)), indent=2, ensure_ascii=False))

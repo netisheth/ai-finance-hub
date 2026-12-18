@@ -89,6 +89,7 @@ def score(row, passages=None):
         hit, recall = bool(found), len(found) / len(docs)
 
     evidence_hit, evidence_recall = row.get("evidence_hit"), row.get("evidence_recall")
+    reciprocal_rank = row.get("reciprocal_rank")
     count, total = row.get("evidence_found"), row.get("evidence_total")
     if passages is not None:
         quotes = [q for q in map(_normalize, row.get("evidence") or []) if q]
@@ -97,10 +98,15 @@ def score(row, passages=None):
         count = sum(any(q in text for text in texts) for q in quotes)
         evidence_hit = bool(count) if total else None
         evidence_recall = _rate(count, total)
+        if total:
+            reciprocal_rank = next(
+                (1 / rank for rank, text in enumerate(texts, 1) if any(q in text for q in quotes)), 0.0
+            )
     valid = _citations(row)
     scoped = _scope_valid(row)
     return dict(doc_hit=hit, doc_recall=recall, evidence_hit=evidence_hit,
                 evidence_recall=evidence_recall, evidence_found=count, evidence_total=total,
+                reciprocal_rank=reciprocal_rank,
                 citations_valid=valid, scope_valid=scoped, verdict=_verdict(row, valid, scoped))
 
 
@@ -117,6 +123,12 @@ def summary(rows):
     expected = [r for r in rows if r.get("must_refuse") is True]
     answered = [r for r in rows if r["outcome"] == "answered"]
     quality = [c for r in answered if (c := _correctness(r)) is not None]
+    ranks = [r["reciprocal_rank"] for r in rows if r.get("reciprocal_rank") is not None]
+    comparisons = [r for r in rows if r.get("group") == "comparison"]
+    # Step 7 gives a declined comparison zero. Missing model grades stay unmeasured.
+    comp_scores = [0 if r["outcome"] in {"refused", "invalid_citations"} else _correctness(r)
+                   for r in comparisons]
+    measured_comp = [v for v in comp_scores if v is not None]
     faithful = [r["faithful"] for r in answered if type(r.get("faithful")) is bool]
     claims = [c["supported"] for r in answered for c in r.get("claims") or []
               if type(c.get("supported")) is bool]
@@ -131,6 +143,9 @@ def summary(rows):
         correct_refusals=sum(r["outcome"] == "refused" and r["verdict"] == "Pass" for r in expected),
         wrong_refusals=sum(r["outcome"] == "refused" and r.get("must_refuse") is False for r in rows),
         correctness_scored=len(quality), mean_correctness=mean(quality) if quality else None,
+        comparison_total=len(comparisons), comparison_scored=len(measured_comp),
+        comparison_correctness=mean(measured_comp) if measured_comp else None,
+        mrr_scored=len(ranks), mrr=mean(ranks) if ranks else None,
         faithful_scored=len(faithful), faithful_rate=_rate(sum(faithful), len(faithful)),
         claims_scored=len(claims), claim_support_rate=_rate(sum(claims), len(claims)),
         timed=len(seconds), median_seconds=median(seconds) if seconds else None,

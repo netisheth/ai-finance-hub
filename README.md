@@ -76,7 +76,9 @@ For local testing, [trace a question](docs/ask-my-cards.md#trace-a-question-loca
 Run `python scripts/evaluate_cards.py --traces` to review recorded questions offline. Open
 [Step 8](notebooks/learn/step8_evaluate.ipynb) for the scorecard, per-question evidence
 and run comparisons. The [evaluation guide](docs/ask-my-cards.md#evaluate-your-questions)
-also covers live questions, test files and the optional model judge.
+also covers live questions, test files and the optional model judge. Run the
+[24 additional checks](evals/extended_checks.yaml) separately from the
+[original benchmark](docs/ask-my-cards.md#recheck-v4-and-test-new-questions).
 
 ## Verify the build
 
