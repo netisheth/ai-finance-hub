@@ -33,7 +33,12 @@ at laptop and phone widths. It checks wheel and keyboard scrolling, transaction
 paging, all five View charges links, and the last row in Compare card benefits.
 It makes no model calls. Set `APP_URL` or `CHROME_PATH` as for screenshots below.
 
-The test also checks that **Other categories** keeps the same category set across
+Run `python tests/smoke_explore.py` to check the category trend, the three
+breakdowns, the transaction list, empty results and the route from a review
+to its charges. In November 2026, Shopping should show $1,155.60 across 21
+transactions. Select Amazon.com to see $704.07 across 16 transactions.
+
+Navigation testing also checks that **Other categories** keeps the same category set across
 the prior period, the 12 bars, and month selections. The four largest categories
 are excluded based on the period when the filter was applied. Clear and reapply
 the filter to use a different period as the reference.

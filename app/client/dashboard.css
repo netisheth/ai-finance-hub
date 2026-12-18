@@ -927,3 +927,177 @@
   font-size: 0.875rem;
   line-height: 1.5;
 }
+/* Explore adapts the existing comparison panels to one selected category. */
+.filters select[data-change="category"]:has(option:checked:not([value=""])) {
+  background: #e9f7f4;
+  border-color: #87bfb5;
+  color: #046557;
+  font-weight: 700;
+}
+.categoryDetail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  scroll-margin: 12px;
+}
+.categoryDetail section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.categoryDetail .spread,
+.categoryDetail .titlebar,
+.categoryDetail .row,
+.chargeEvidence .spread {
+  flex-wrap: wrap;
+}
+.categoryDetail .titlebar h2 {
+  font-size: 1.08rem;
+}
+.categoryDetail .monthValue {
+  line-height: 1.18;
+  margin: 2px 0 5px;
+}
+.categoryDetail .changeBadge {
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #ecf7f3;
+  color: #087467;
+  white-space: nowrap;
+}
+.categoryDetail .increase {
+  background: #fff5e4;
+  color: #914f0e;
+}
+.categoryDetail .historyPlot {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.categoryDetail .monthBars {
+  height: 123px;
+}
+.categoryDetail .segment button {
+  padding: 7px 11px;
+}
+.categoryDetail .rankList {
+  margin: 0;
+  gap: 4px;
+}
+.categoryDetail .rankRow {
+  grid-template-columns: minmax(127px, 30%) 1fr auto;
+  width: 100%;
+  padding: 4px 0;
+  min-height: 53px;
+}
+.categoryDetail .rankLabel {
+  font-weight: 700;
+}
+.categoryDetail .rankRow .right small,
+.chargeEvidence > .spread small {
+  display: block;
+  margin-top: 3px;
+}
+.categoryDetail .rankRow:not(:last-child) {
+  border-bottom: 1px solid #eff2f3;
+}
+.categoryDetail .initial {
+  background: #d9efe9;
+  color: #185d55;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.categoryDetail [data-act="filterMember:Sara"] .initial {
+  background: #fae6cc;
+  color: #915321;
+}
+.categoryDetail summary {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--green);
+  padding: 8px 0;
+  cursor: pointer;
+}
+.categoryDetail details[open] .expandMore,
+.categoryDetail details:not([open]) .expandLess {
+  display: none;
+}
+.categoryDetail .note {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.87rem;
+  border-top: 1px solid #e4ecea;
+  padding-top: 12px;
+  color: #526970;
+}
+.categoryDetail .note b {
+  color: var(--green);
+}
+.categoryDetail .note svg {
+  margin-top: 2px;
+}
+.chargeEvidence {
+  margin-top: 26px;
+}
+.chargeEvidence h1,
+.chargeEvidence > .spread .right b {
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 1080px) {
+  .categoryDetail .rankRow {
+    grid-template-columns: 40% 1fr auto;
+    gap: 8px;
+  }
+  .categoryDetail .segment button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 880px) {
+  .categoryDetail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 570px) {
+  .categoryDetail section {
+    gap: 13px;
+    padding: 17px;
+  }
+  .categoryDetail .titlebar {
+    gap: 7px;
+  }
+  .categoryDetail .titlebar h2 {
+    font-size: 0.97rem;
+  }
+  .categoryDetail .monthBars {
+    height: 97px;
+  }
+  .categoryDetail .historyPlot {
+    padding-top: 0;
+  }
+  .categoryDetail .small,
+  .categoryDetail .note,
+  .categoryDetail .rankRow small {
+    font-size: 0.8rem;
+  }
+  .categoryDetail .rankRow {
+    gap: 7px;
+    min-height: 49px;
+  }
+  .chargeEvidence h1 {
+    font-size: 1.5rem;
+  }
+  .chargeEvidence > .spread .right {
+    text-align: left;
+  }
+}
+@media (max-width: 350px) {
+  .categoryDetail .column:nth-last-child(2):not(.highlight) .colName {
+    visibility: hidden;
+  }
+}

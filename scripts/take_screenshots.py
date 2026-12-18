@@ -33,12 +33,15 @@ def capture(browser, phone=False):
         if title == "My wallet":
             app.locator("#freeAsk").wait_for()
             app.get_by_text("Compare card benefits", exact=True).click()
+        if title == "Explore":
+            app.locator('[data-change="category"]').select_option("Shopping")
+            app.locator(".categoryDetail").wait_for()
         page.mouse.move(1, 1)
         viewport = app.locator("#viewport")
         viewport.evaluate("e => e.scrollTop = 0")
         size = viewport.evaluate("e => [e.scrollWidth, e.scrollHeight]")
         assert size[0] <= width, (title, size[0], width)
-        if phone and index in (1, 2):
+        if phone and title == "Opportunities":
             continue
         # Streamlit wraps the app in an iframe. Grow the viewport to include the footer.
         page.set_viewport_size({"width": width, "height": size[1]})

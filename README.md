@@ -13,9 +13,11 @@ Mike and Sara spent **$6,765.39** in November. Their statement history shows two
 | Screen | Try it | Phone |
 | --- | --- | --- |
 | [Overview](docs/images/four-cards/overview.png) | Compare November with October. Select a category to see its charges. | [View](docs/images/four-cards/phone-overview.png) |
-| [Explore](docs/images/four-cards/explore.png) | Search for Netflix, then open a transaction to check the card and cardholder. | |
+| [Explore](docs/images/four-cards/explore.png) | Select Shopping. Compare 12 months, then group by merchant, card or cardholder. Select a row to see its transactions. | [View](docs/images/four-cards/phone-explore.png) |
 | [Opportunities](docs/images/four-cards/opportunities.png) | Inspect the 24 purchases behind the estimate for kids’ expenses. | |
 | [My wallet](docs/images/four-cards/wallet.png) | Check annual rewards after fees. Type a question about a benefit and follow its citations. | [View](docs/images/four-cards/phone-wallet.png) |
+
+In November, **Shopping** fell $321.69 from October. Target accounted for $214.64 of that drop. Explore calculates the largest change in the same direction as the total, including groups that disappeared since the previous period. **View charges** opens the exact transactions behind a finding. Use **Back to review** to return or open the full category to investigate further.
 
 The [synthetic household](data/sample/four_cards/) has 2,003 transactions over 24 months. Spending, recurring charges and rewards use explicit rules. For example, the same $24,094 of kids’ purchases at 1% and 2% produces an **estimated $240.94 difference**. That assumes eligible purchases, points worth 1¢ and full payment of the Citi balance. The comparison covers December 2025 through November 2026. Changing the dashboard month keeps that annual period fixed.
 

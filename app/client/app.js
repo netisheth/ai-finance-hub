@@ -64,6 +64,7 @@ function startDashboard(demo) {
       cat,
       sub,
       card,
+      member: holders[card],
       rec,
       type,
       id,
@@ -568,18 +569,44 @@ function drawTrend(cv, pick = -1) {
   };
 }
 function resetFilters() {
-  filters = { period: String(mo), member: '', card: '', category: '', q: '', issue: null, kind: '' };
+  filters = {
+    period: String(mo), member: '', card: '', category: '', merchant: '', q: '', issue: null, kind: '',
+  };
+  splitBy = 'merchant';
   pg = 0;
 }
 function selectCategory(category) {
   filters.category = category;
+  if ((!category || category === 'Other') && splitBy === 'member') splitBy = 'merchant';
   // Keep the same categories when comparing periods or opening a month bar.
   filters.excluded = category === 'Other'
     ? grouped(periodRows(filters.period), 'cat').slice(0, 4).map(([name]) => name)
     : [];
 }
 resetFilters();
+// A View charges link starts on the exact rows used by the finding. Exploring
+// the wider category is an explicit action and keeps the finding's time range.
+function chargeEvidence(index) {
+  const finding = issues[index],
+    rows = evidence(index),
+    category = rows[0].cat;
+  const monthly = filters.period !== 'year';
+  const note = monthly
+    ? '<p class="small">The charges show what was billed. They can’t tell us whether the household needs both plans.</p>'
+    : '';
+  return (
+    '<div class="stack chargeEvidence"><div class="spread">' +
+    act('issue:' + index, icon('ChevronLeft', 17) + 'Back to review') +
+    act('exploreCategory:' + category, 'Explore all ' + safe(category.toLowerCase()) + icon('ChevronRight', 17)) +
+    '</div><div class="spread"><div><h1>' + safe(finding.title) +
+    '</h1><small>' + safe(finding.date) + ' · Charges behind this opportunity</small></div>' +
+    '<div class="right"><b class="money">' + money(sum(rows)) + '</b><small>' +
+    (monthly ? 'Combined cost this month' : 'Total charged over 12 months') +
+    '</small></div></div><div id="results">' + results() + '</div>' + note + '</div>'
+  );
+}
 function explore() {
+  if (filters.issue !== null) return chargeEvidence(filters.issue);
   const periods = [
     ['year', 'Dec 2025 – Nov 2026'],
     ...Array.from({ length: 12 }, (_, i) => [23 - i, mLabel(23 - i)]),
@@ -619,24 +646,13 @@ function explore() {
       'kind',
     ) +
     act('reset', 'Reset') +
-    '</div>' +
-    (filters.issue === null
-      ? ''
-      : '<div class="spread scope"><span class="row">' +
-        icon('Lightbulb', 18) +
-        ' ' +
-        issues[filters.issue].title +
-        '</span>' +
-        act('issue:' + filters.issue, 'Back to review') +
-        act('removeissue', icon('X', 17), 'blankIcon', 'Remove opportunity filter') +
-        '</div>') +
-    '<div id="results" class="stack">' +
+    '</div><div id="results" class="stack">' +
     results() +
     '</div></div>'
   );
 }
 function results() {
-  let rows = filtered(),
+  const rows = filters.issue === null ? filtered() : evidence(filters.issue),
     from = pg * 8;
   const table = rows
     .slice(from, from + 8)
@@ -672,7 +688,7 @@ function results() {
     )
     .join('');
   return (
-    exploreCharts(rows) +
+    (filters.issue === null ? exploreCharts(rows) : '') +
     '<section class="panel ledger"><div class="titlebar"><h2>Transactions <span class="count">' +
     rows.length.toLocaleString() +
     '</span></h2><span class="small">' +
@@ -857,7 +873,7 @@ document.addEventListener('click', (e) => {
     n = +arg;
   switch (k) {
     case 'nav':
-      if (n === 1 && current !== 1) resetFilters();
+      if (n === 1 && (current !== 1 || filters.issue !== null)) resetFilters();
       if (n === 3) fromReview = false;
       go(n);
       break;
@@ -908,6 +924,7 @@ document.addEventListener('click', (e) => {
     case 'split':
       splitBy = arg;
       $('#results').innerHTML = results();
+      $('[data-act="split:' + arg + '"]').focus({ preventScroll: true });
       break;
     case 'merchant': {
       const key = decodeURIComponent(arg);
@@ -933,9 +950,8 @@ document.addEventListener('click', (e) => {
     case 'evidence':
       xplore({ issue: n, period: [1, 3].includes(n) ? '23' : 'year' });
       break;
-    case 'removeissue':
-      filters.issue = null;
-      rerun();
+    case 'exploreCategory':
+      xplore({ category: arg, period: filters.period });
       break;
     case 'review':
       reviewed.has(n) ? reviewed.delete(n) : reviewed.add(n);
@@ -952,9 +968,14 @@ document.addEventListener('click', (e) => {
       filters.card = filters.card === arg ? '' : arg;
       rerun();
       break;
+    case 'filterMember':
+      filters.member = filters.member === arg ? '' : arg;
+      rerun();
+      break;
     case 'filterCat':
       selectCategory(filters.category === arg ? '' : arg);
       rerun();
+      spot('.categoryDetail');
       break;
     case 'tx':
       showTx(n);
