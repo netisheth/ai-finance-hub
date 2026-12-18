@@ -58,8 +58,19 @@ def check(browser, width, height):
     totals("$270.91", 10)
     expect(detail.locator(".note")).to_contain_text("Amazon Prime")
     expect(detail.locator(".note")).to_contain_text("$139")
+
+    # A longer merchant list should never push the chart away from its total.
+    def chart_gap():
+        return detail.evaluate("""panel => {
+          const box = selector => panel.querySelector(selector).getBoundingClientRect();
+          return box('.historyPlot').top - box('.changeText').bottom;
+        }""")
+
+    gap = chart_gap()
+    assert 0 <= gap <= 24, gap
     detail.locator("summary").click()
     expect(detail.locator(".rankRow").last).to_be_visible()
+    assert abs(chart_gap() - gap) < 1
     app.locator("#search").fill("no such merchant")
     expect(app.locator(".ledger .count")).to_have_text("0")
     expect(app.locator("button.txRow")).to_have_count(0)

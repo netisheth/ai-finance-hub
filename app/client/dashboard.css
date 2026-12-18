@@ -971,11 +971,23 @@
   color: #914f0e;
 }
 .categoryDetail .historyPlot {
-  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
   padding-top: 6px;
 }
 .categoryDetail .monthBars {
-  height: 123px;
+  flex: 1 0 123px;
+  height: auto;
+}
+/* Grow the plot, not its top margin. Very long merchant lists can then
+   scroll past the chart without making one bar taller than the screen. */
+@media (min-width: 881px) {
+  .categoryDetail > section:first-child {
+    position: sticky;
+    top: 12px;
+    max-height: clamp(27rem, 90dvh, 45rem);
+  }
 }
 .categoryDetail .segment button {
   padding: 7px 11px;
@@ -1075,7 +1087,7 @@
     font-size: 0.97rem;
   }
   .categoryDetail .monthBars {
-    height: 97px;
+    flex-basis: 97px;
   }
   .categoryDetail .historyPlot {
     padding-top: 0;

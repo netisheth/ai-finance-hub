@@ -37,6 +37,12 @@ Run `python tests/smoke_explore.py` to check the category trend, the three
 breakdowns, the transaction list, empty results and the route from a review
 to its charges. In November 2026, Shopping should show $1,155.60 across 21
 transactions. Select Amazon.com to see $704.07 across 16 transactions.
+Switch to Subscriptions and expand **Show 5 more**. The gap between the monthly
+comparison and the chart should stay the same when you expand or collapse the list.
+
+Run `python tests/smoke_wallet.py` for the Ask My Cards interface. The browser
+supplies simulated replies to test citation links, card selection, duplicate replies,
+refusals, retries and clearing the conversation. This does not test live retrieval.
 
 Navigation testing also checks that **Other categories** keeps the same category set across
 the prior period, the 12 bars, and month selections. The four largest categories
@@ -58,15 +64,21 @@ Start the app with `streamlit run app/app.py`. Try these steps on a laptop and a
 After [setting up Ask My Cards](ask-my-cards.md#run-it-locally), run
 `python scripts/check_demo_setup.py --live` to require the local chat prerequisites.
 This check makes no network calls. Verify the live index and provider access separately
-by asking both questions with **All 4 cards** selected.
+by asking the following questions in **My wallet**. Each question stands on its own.
 
-| Question | Expected behavior in the saved v4 run |
-| --- | --- |
-| Which card has no foreign transaction fee? | Open **View sources** and match the Amex Gold claim to the cited document and page. |
-| What trip delay coverage does the Citi Double Cash have? | The app declines with “Not in the documents.” The best rerank score was 0.41, below the 0.45 cutoff. |
+| Select | Ask | What the saved documents support |
+| --- | --- | --- |
+| All 4 cards | Which card has no foreign transaction fee? | Amex Gold has none. Citi Double Cash charges 3% on foreign-currency purchases. The saved terms leave Chase and Discover unresolved. |
+| Citi Double Cash | What is the foreign transaction fee? | 3% after conversion to U.S. dollars. Only Citi sources should appear. |
+| All 4 cards | I forgot to activate Discover's 5% categories until mid-quarter. Do my earlier purchases earn 5%? | No. Earlier purchases earn 1%. The bonus starts on activation in this case. |
+| All 4 cards | What trip delay coverage does the Citi Double Cash have? | “Not in the documents.” The app should never attribute Chase or Amex coverage to Citi. |
 
-A missing key or provider error means the live check is incomplete. Only count a refusal
-when the service successfully evaluates the available evidence.
+For the [20 reference questions](../evals/golden_set.yaml), select **All 4 cards**.
+Open **View sources** and check each claim against the cited card, page and passage.
+Record the question ID, scope, actual answer or refusal reason, retrieved sources and
+scores, citations used, elapsed time and any missing or unsupported claims. Keep test
+notes local. Count a provider or setup error as blocked and a withheld draft with bad
+citations as a citation failure. Neither is a successful evidence-based refusal.
 
 ## Screenshots
 
