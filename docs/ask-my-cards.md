@@ -15,7 +15,12 @@ when it matters.
 | What trip delay coverage does the Citi Double Cash have? | The saved v4 run returned **“Not in the documents.”** A different card’s travel guide cannot establish Citi coverage. |
 
 A single selected card restricts both search methods to its documents. With **All 4 cards**,
-the app detects a uniquely named product or searches across the corpus. The sample household
+the app detects a uniquely named product or searches across the corpus. **Search scope**
+shows which cards were eligible for that question. **Cited** lists only the cards referenced
+by the answer. **View sources** counts distinct cited passages and keeps the original
+numbers, so a sequence like [1], [2], [4] is expected when [3] was unused.
+
+The sample household
 changes the cards shown in the interface. It never adds transaction rows to the question.
 
 ## How it works
@@ -30,7 +35,8 @@ changes the cards shown in the interface. It never adds transaction rows to the 
 3. **Answer or decline.** A best score below 0.45 stops generation. Otherwise, prompt v2
    supplies the numbered evidence, a reminder to decline when the evidence is insufficient
    and the question. The app withholds a model refusal or a draft with missing or invalid
-   citation numbers. Users can inspect the cited passages and the search results.
+   citation numbers. The wallet shows the cited passages above the answer. For the full
+   retrieval history and scores, [enable tracing](#trace-a-question-locally).
 
 The [Streamlit adapter](../app/ask_ui.py) calls the existing [backend](../app/ask_backend.py).
 The app and Step 7 experiments use the same [Python functions](../notebooks/learn/lab.py).

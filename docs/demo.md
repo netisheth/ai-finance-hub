@@ -30,11 +30,11 @@ First question  /  Which card has no foreign transaction fee?
 
 ## 0:55 – 1:35  Show the evidence
 
-Point to a citation. Open **View sources**. Show the matching passage, its page and the retrieval table.
+Point to **Search scope** and **Cited** above the answer. Click a citation to open **View sources** at the matching page and excerpt.
 
 > According to the saved terms, Amex Gold has no foreign transaction fee. Citi lists a three percent fee.
 
-> I can check the document, the page and the exact wording behind each claim. See how the table distinguishes passages the search found from the ones the answer actually cited?
+> All four cards were in scope. The answer cites two of them. I can check the document, page and exact wording behind each claim.
 
 > The saved Chase and Discover documents leave this fee unanswered. That gap matters when I’m deciding which card to pack.
 
@@ -50,7 +50,7 @@ Collapse the sources. Keep **All 4 cards** selected. Paste the next question int
 
 > The saved documents don’t establish coverage. I’d check with the issuer.
 
-Pause on “Not in the documents.” A setup or network error is different. If a call fails, fix it and start a fresh take.
+Point to the Citi-only search scope and pause on the message that coverage could not be verified. A setup or network error is different. If a call fails, fix it and start a fresh take.
 
 ## 2:15 – 2:55  Explain the build
 

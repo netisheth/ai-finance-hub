@@ -78,14 +78,14 @@ by asking the following questions in **My wallet**. Each question stands on its 
 | All 4 cards | Which card has no foreign transaction fee? | Amex Gold has none. Citi Double Cash charges 3% on foreign-currency purchases. The saved terms leave Chase and Discover unresolved. |
 | Citi Double Cash | What is the foreign transaction fee? | 3% after conversion to U.S. dollars. Only Citi sources should appear. |
 | All 4 cards | I forgot to activate Discover's 5% categories until mid-quarter. Do my earlier purchases earn 5%? | No. Earlier purchases earn 1%. The bonus starts on activation in this case. |
-| All 4 cards | What trip delay coverage does the Citi Double Cash have? | “Not in the documents.” The app should never attribute Chase or Amex coverage to Citi. |
+| All 4 cards | What trip delay coverage does the Citi Double Cash have? | Search scope should show Citi Double Cash. The wallet should say it could not verify coverage in the saved Citi documents. It should never attribute Chase or Amex coverage to Citi. |
 
 To capture these checks automatically, [enable local tracing](ask-my-cards.md#trace-a-question-locally)
 before asking. Keep human verdicts alongside the corresponding trace file names.
 For the [20 reference questions](../evals/golden_set.yaml), select **All 4 cards**.
 Open **View sources** and check each claim against the cited card, page and passage.
-Record the question ID, scope, actual answer or refusal reason, retrieved sources and
-scores, citations used, elapsed time and any missing or unsupported claims. Keep test
+Use the local trace to review retrieved passages, scores, citations, timing and the
+original refusal reason. Note the question ID and any missing or unsupported claims. Keep test
 notes local. Count a provider or setup error as blocked and a withheld draft with bad
 citations as a citation failure. Neither is a successful evidence-based refusal.
 

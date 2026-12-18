@@ -77,9 +77,10 @@ chunk IDs agree. A change to the demo ledger alone requires no reindexing.
 4. **Decide whether to generate.** If the best score is below 0.45, the backend declines before
    calling the answer model. Otherwise, prompt v2 gives the model the question and numbered
    evidence through OpenRouter. It permits a partial answer that identifies missing evidence.
-5. **Validate citations.** A model refusal, missing source numbers or a number outside the
-   retrieved range results in **“Not in the documents.”** The interface withholds rejected drafts.
-   For an accepted answer, it can display the cited documents, pages and excerpts.
+5. **Validate citations.** The interface withholds rejected drafts and distinguishes insufficient
+   evidence from missing or invalid citations. Each reply shows the effective search scope.
+   Accepted answers list the cards cited and link to the corresponding documents, pages and excerpts.
+   The evaluation trace retains the original outcome and reason.
 
 The citation check tests whether the numbers refer to retrieved passages. Whether the passage
 actually supports a claim is a separate question, measured in the [saved evaluation](../evals/results/lab_report.md).

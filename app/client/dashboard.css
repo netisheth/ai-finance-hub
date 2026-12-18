@@ -440,11 +440,50 @@
   font-size: 0.968rem;
 }
 .reply .source {
-  margin-top: 12px;
-  padding: 12px 14px;
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
 }
-.ref {
-  margin-top: 12px;
+.reply .source summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.responseScope,
+.sourceToggle {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.citedCards {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: #526970;
+}
+.citedCards b {
+  color: var(--ink);
+}
+.sourceToggle {
+  border: 1px solid #cbe1de;
+  border-radius: 10px;
+  background: #fbfefd;
+  padding: 7px 11px;
+  min-height: 38px;
+}
+.source summary:hover .sourceToggle,
+.source[open] .sourceToggle {
+  background: var(--light);
+}
+.source .ref {
+  margin: 12px 6px 6px;
+  padding: 8px;
+  scroll-margin: 6px;
+  border-radius: 6px;
+  background: #f5f8f8;
 }
 .ref blockquote {
   margin: 7px 0 0;
@@ -732,12 +771,13 @@
   .reply p {
     font-size: 0.93rem;
   }
-  .reply .source {
-    padding: 11px;
+  .reply .source,
+  .responseScope,
+  .sourceToggle {
     font-size: 0.838rem;
   }
-  .reply .source summary {
-    gap: 7px;
+  .sourceToggle {
+    min-height: 44px;
   }
   .rewardRow .row {
     gap: 8px;
@@ -840,6 +880,7 @@
   font-size: 0.88rem;
 }
 .responseCopy {
+  text-wrap: pretty;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -860,6 +901,10 @@
   margin-top: 9px;
   border-radius: 13px;
 }
+.declined {
+  border-left: 3px solid #a4c8c1;
+  border-radius: 0 10px 10px 0;
+}
 .chatError {
   background: #fff6e7;
   color: #614221;
@@ -867,59 +912,9 @@
 .chatError .link {
   margin-top: 8px;
 }
-.source table {
-  margin-top: 10px;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.835rem;
-}
-.source td,
-.source th {
-  border-bottom: 1px solid #d6e2e0;
-  text-align: left;
-  padding: 8px 7px;
-  vertical-align: top;
-}
-.source td small {
-  display: block;
-  font-size: 0.795rem;
-}
-.source h3 {
-  margin-top: 22px;
-  font-size: 1rem;
-}
 .source .ref:focus {
   outline: 2px solid #82cfc1;
   outline-offset: 3px;
-  border-radius: 4px;
-}
-.source .ref {
-  scroll-margin: 6px;
-}
-.reply .source .meta {
-  font-size: 0.82rem;
-}
-@media (max-width: 570px) {
-  .source td,
-  .source th {
-    font-size: 0.76rem;
-    padding: 7px 3px;
-  }
-  .source td small {
-    font-size: 0.72rem;
-  }
-  .source td:first-child,
-  .source th:first-child {
-    width: 17px;
-  }
-  .source td:nth-child(3),
-  .source th:nth-child(3) {
-    width: 48px;
-  }
-  .source td:last-child,
-  .source th:last-child {
-    width: 35px;
-  }
 }
 
 .benefitNote {

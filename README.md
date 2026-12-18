@@ -25,12 +25,12 @@ The [synthetic household](data/sample/four_cards/) has 2,003 transactions over 2
 
 My wallet accepts free-text questions about Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover it. With **All 4 cards** selected, a question that names one product can narrow the search automatically. A selected card explicitly scopes the search.
 
-- **“Which card has no foreign transaction fee?”** Open **View sources** to compare the cited excerpts with the full list of retrieved passages.
+- **“Which card has no foreign transaction fee?”** Compare **Search scope** with the cards listed under **Cited**. Open **View sources** to read the supporting excerpts.
 - **“What trip delay coverage does the Citi Double Cash have?”** In the saved run, the best Citi passage scored 0.41 against a 0.45 cutoff. The assistant declined to answer. Missing evidence does not establish that a benefit is absent.
 
 [![Ask My Cards in the wallet, alongside annual reward estimates and fees](docs/images/four-cards/wallet.png)](docs/images/four-cards/wallet.png)
 
-The [Streamlit component](app/client/) sends a question and optional product selection to the [Python adapter](app/ask_ui.py). The [v4 pipeline](app/ask_backend.py) searches nine issuer documents using BM25 and Pinecone, merges the results and reranks up to 20 candidates with Voyage. It takes five passages into the evidence check. The answer must use valid citation numbers. Users can inspect the document, page, quoted text and search scores.
+The [Streamlit component](app/client/) sends a question and optional product selection to the [Python adapter](app/ask_ui.py). The [v4 pipeline](app/ask_backend.py) searches nine issuer documents using BM25 and Pinecone, merges the results and reranks up to 20 candidates with Voyage. It takes five passages into the evidence check. The answer must use valid citation numbers. The wallet shows the document, page and excerpt for each citation. Optional local traces retain retrieval scores.
 
 The model receives no automatically attached transactions or chat history. Treat each question as independent. Questions and evidence use external services, so keep personal details out of the input. This demo uses synthetic data and has no bank connections.
 

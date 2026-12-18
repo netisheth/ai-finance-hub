@@ -108,8 +108,10 @@ class AskMyCards(unittest.TestCase):
             self.retrieve.return_value = passages
             result = self.handle(question=question)
             self.retrieve.assert_called_with(question, 5, 20, "Citi Double Cash", per_card=False)
-            self.assertEqual(result, {"id": "test-turn", "refusal": backend.REFUSAL,
-                                      "reason": ask_ui.REASONS["weak evidence"]})
+            self.assertEqual(result["card"], "Citi Double Cash")
+            self.assertEqual(result["refusal"], "I couldn’t verify this in the saved Citi Double Cash documents.")
+            self.assertIn("contact the issuer", result["reason"])
+            self.assertNotIn("threshold", json.dumps(result))
         self.model.invoke.assert_not_called()
         self.retrieve.return_value = [(0.45, passage)]
         self.assertEqual(self.handle(question=question)["answer"], "Example [1].")
@@ -120,9 +122,29 @@ class AskMyCards(unittest.TestCase):
                       backend.REFUSAL + " Additional untrusted content."]:
             with self.subTest(draft=draft):
                 self.model.invoke.return_value.content = draft
-                reason = "AI refused" if draft.startswith(backend.REFUSAL) else "bad citations"
-                self.assertEqual(self.handle(), {"id": "test-turn", "refusal": backend.REFUSAL,
-                                                 "reason": ask_ui.REASONS[reason]})
+                result = self.handle()
+                self.assertEqual(set(result), {"id", "card", "refusal", "reason"})
+                self.assertIsNone(result["card"])
+                self.assertNotIn(draft, json.dumps(result))
+                if draft.startswith(backend.REFUSAL):
+                    self.assertIn("saved card documents", result["refusal"])
+                else:
+                    self.assertIn("citations", result["refusal"])
+
+    def test_display_scope_follows_effective_filter_on_answers_and_refusals(self):
+        question = "What does Amex Gold cover?"
+        citi = next(i for i, card in enumerate(self.cards) if card["corpus"] == "Citi Double Cash")
+        for scope, text, expected in [
+            (-1, "Compare Amex Gold and Citi Double Cash.", None),
+            (-1, question, "Amex Gold"),
+            (citi, question, "Citi Double Cash"),
+        ]:
+            for draft in ["Answer [1].", backend.REFUSAL, "No citations."]:
+                with self.subTest(scope=scope, question=text, draft=draft):
+                    self.model.invoke.return_value.content = draft
+                    result = self.handle(scope=scope, question=text)
+                    self.assertEqual(result["card"], expected)
+                    self.assertEqual(result["card"], self.retrieve.call_args.args[3])
 
 
 if __name__ == "__main__":

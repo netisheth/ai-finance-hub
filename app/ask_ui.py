@@ -10,12 +10,6 @@ from issuer_files import ISSUER_FILES
 
 RAW = Path(__file__).resolve().parents[1] / "data/corpus/raw"
 
-REASONS = {
-    "weak evidence": "The best passage scored below the evidence threshold for this question.",
-    "AI refused": "The retrieved passages did not establish an answer. Check with the issuer.",
-    "bad citations": "The draft did not cite valid passages, so it was withheld.",
-}
-
 
 def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
     """Map one component event to a single call, exposing only display-safe fields."""
@@ -49,9 +43,16 @@ def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
                                           "configuration, connection and provider limits before retrying."}
 
     if result["refused"]:
-        reason = REASONS.get(result["reason"], "The saved terms don’t support an answer.")
-        # Do not send the rejected model draft back to the client.
-        return {"id": token, "refusal": backend.REFUSAL, "reason": reason}
+        # The trace keeps the original outcome. Never pass a rejected draft to the browser.
+        scope = result["card"]
+        documents = f"saved {scope} documents" if scope else "saved card documents"
+        if result["reason"] == "bad citations":
+            message = "I couldn’t verify the citations for this answer."
+            guidance = "Try rephrasing your question or check the issuer’s current terms."
+        else:
+            message = f"I couldn’t verify this in the {documents}."
+            guidance = "Check the latest card terms or contact the issuer to confirm."
+        return {"id": token, "card": scope, "refusal": message, "reason": guidance}
 
     passages = []
     for source in result["sources"]:

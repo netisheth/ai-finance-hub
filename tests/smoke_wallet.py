@@ -39,39 +39,70 @@ def check(browser, width, height):
     first = request()
     assert first["scope"] == -1 and "foreign transaction fee" in first["question"]
     expect(app.locator(".loadingAnswer")).to_be_visible()
+    expect(app.locator(".responseScope")).to_have_count(0)
     expect(app.locator("#send")).to_be_disabled()
-    reply(first, answer="Example answer [2].", sources=[
-        dict(n=1, card="Card A", title="Terms", page=5, score=0.78, cited=False),
-        dict(n=2, card="Card B", title="Guide", page=21, score=0.74, cited=True, quote="Example quote."),
+    quote = 'Example <em>quote</em> & "terms".'
+    reply(first, card=None, answer="Example [1][3] and [4]. " + "Long answer. " * 60, sources=[
+        dict(n=1, card="Amex Gold", title="Terms", page=5, cited=True, quote="First."),
+        dict(n=2, card="Discover it", title="Terms", page=6, cited=False, score=0.78),
+        dict(n=3, card="Amex Gold", title="Guide", page=21, cited=True, quote=quote),
+        dict(n=4, card="Citi Double Cash", title="Agreement", page=9, cited=True, quote="Last."),
     ])
-    app.locator(".cite").click()
-    expect(app.locator(".ref")).to_be_focused()
-    expect(app.locator(".ref")).to_contain_text("[2] Card B · Guide, p. 21")
-    expect(app.locator(".ref blockquote")).to_have_text("Example quote.")
-    expect(app.locator(".source tbody tr td:last-child")).to_have_text(["No", "Yes"])
-    app.locator(".source summary").click()
-    expect(app.locator(".ref")).to_be_hidden()
+    expect(app.locator(".responseScope")).to_have_text("Search scope · All 4 cards")
+    expect(app.locator(".citedCards")).to_have_text("Cited Amex Gold and Citi Double Cash")
+    summary = app.locator(".source summary")
+    expect(summary.locator(".sourceToggle")).to_have_text("View sources (3)")
+    # Sources must be reachable without scrolling through a long answer on mobile.
+    assert summary.evaluate("""e => {
+        const box = e.getBoundingClientRect();
+        const log = e.closest('#history').getBoundingClientRect();
+        const answer = e.closest('.reply').querySelector('.responseCopy').getBoundingClientRect();
+        return box.top >= log.top && box.bottom <= Math.min(log.bottom, answer.top);
+    }""")
+    app.locator('[data-act="source:0-3"]').click()
+    ref = app.locator(".ref").nth(1)
+    expect(ref).to_be_focused()
+    expect(ref).to_contain_text("[3] Amex Gold · Guide, p. 21")
+    expect(ref.locator("blockquote")).to_have_text(quote)
+    expect(app.locator(".ref")).to_have_count(3)
+    expect(app.locator(".source table")).to_have_count(0)
+    expect(app.locator(".source")).not_to_contain_text("0.78")
+    summary.click()
+    expect(ref).to_be_hidden()
 
-    scope.select_option("2")
+    # Detection narrowed the search even though the selector still says all cards.
     prompt.fill("What trip delay coverage does the Citi Double Cash have?")
     prompt.press("Enter")
     second = request()
-    assert second["scope"] == 2 and second["id"] != first["id"]
+    assert second["scope"] == -1 and second["id"] != first["id"]
     reply(first, error="Stale reply")
-    reply(second, refusal="Not in the documents.", reason="Insufficient evidence.")
-    expect(app.locator(".declined")).to_contain_text("Not in the documents.")
+    refusal = "I couldn’t verify this in the saved Citi Double Cash documents."
+    reason = "Check the latest card terms or contact the issuer to confirm."
+    reply(second, card="Citi Double Cash", refusal=refusal, reason=reason)
+    expect(app.locator(".declined")).to_contain_text(refusal)
+    expect(app.locator(".declined")).to_contain_text(reason)
     expect(app.locator(".chatError")).to_have_count(0)
-    expect(app.locator(".exchange .reply > b")).to_have_text(["All 4 cards", "Citi Double Cash"])
+    expect(app.locator(".responseScope")).to_have_text([
+        "Search scope · All 4 cards", "Search scope · Citi Double Cash",
+    ])
+    expect(scope).to_have_value("-1")
 
+    scope.select_option("2")
     prompt.fill("Another question")
     app.locator("#send").click()
     third = request()
+    assert third["scope"] == 2
     reply(third, error="Provider unavailable.")
     expect(app.locator(".chatError")).to_contain_text("Provider unavailable.")
+    expect(app.locator(".responseScope")).to_have_count(2)
     app.get_by_text("Try again", exact=True).click()
     retry = request()
     assert retry == {**third, "id": retry["id"]} and retry["id"] != third["id"]
-    reply(retry, refusal="Not in the documents.", reason="Insufficient evidence.")
+    reply(retry, card="Citi Double Cash", answer="Example [1].", sources=[
+        dict(n=1, card="Citi Double Cash", title="Agreement", page=2, cited=True, quote="Example."),
+    ])
+    expect(app.locator(".citedCards").last).to_have_text("Cited Citi Double Cash")
+    expect(app.locator(".responseScope").last).to_have_text("Search scope · Citi Double Cash")
     app.get_by_text("Clear chat", exact=True).click()
     assert request()["clear"] is True
     expect(app.locator(".exchange")).to_have_count(0)
@@ -86,6 +117,6 @@ def check(browser, width, height):
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
-        for size in [(1366, 720), (390, 844)]:
+        for size in [(1366, 720), (390, 844), (320, 650)]:
             check(browser, *size)
         browser.close()
