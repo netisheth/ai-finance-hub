@@ -409,6 +409,10 @@
   padding: 0 5px 0 0;
   margin-top: 20px;
 }
+/* Let the first example expand with its sources, avoiding a nested scroll on phones. */
+#history:has(.exchange:only-child) {
+  max-height: none;
+}
 #history:empty {
   display: none;
 }

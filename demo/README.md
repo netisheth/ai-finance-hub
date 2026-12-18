@@ -25,6 +25,10 @@ For a fresh Python 3.12 environment, install the dashboard with `python -m pip i
 4. Try the Citi trip delay question. The saved documents cannot establish coverage. Clear chat and select one of the four cards to see its own examples.
 5. Check the same flow in a narrow browser window. The dashboard and examples work without an API account.
 
+There are three suggestions in each of five views. **All 4 cards** compares the wallet, and each individual card has its own questions.
+
+[![Saved example with two cited excerpts](wallet-1440.png)](wallet-390.png)
+
 The buttons show **saved examples** curated from the December 2026 evaluation and notebook outputs. Some sources identify an evaluation question where the saved evidence lacked a page number. Examples never trigger a live search or display invented retrieval scores. The card terms are a historical snapshot and can change.
 
 ## Optional live questions
@@ -68,4 +72,4 @@ python tests/validate_four_cards.py
 python tests/validate_ask_ui.py
 ```
 
-For a browser check, start the examples-only preview first. With Playwright and Chromium installed, run `python tests/smoke_public.py`. Set `DEMO_PORT=8502` if using the second checkout above. It checks both desktop and phone widths on the local machine.
+For a browser check, start the examples-only preview first. With Playwright and Chromium installed, run `python tests/smoke_public.py`. Set `DEMO_PORT=8502` if using the second checkout above. It exercises all 15 suggestions, citations, refusals and four benefit shortcuts at desktop and phone widths. Set `SMOKE_DIR=demo` to refresh the two wallet screenshots.

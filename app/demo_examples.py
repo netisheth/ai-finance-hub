@@ -67,6 +67,13 @@ _examples = [
              "requires an overnight stay"),
             (CHASE, "Saved evaluation · Q03", None, "The maximum benefit is $500 per Covered Traveler per Trip"),
         ),
+        "Can I qualify for trip delay coverage if I used points for part of the fare?": _answer(
+            CHASE, "Yes. For Chase Sapphire Preferred trip delay coverage, the fare can be paid "
+                   "in whole or in part with the card, redeemable rewards or both [1]. "
+                   "Other conditions still apply.",
+            (CHASE, "Saved evaluation · Q16", None, "charge all or a portion of the cost of the "
+             "Common Carrier fare to Your Covered Card and/or use redeemable Rewards"),
+        ),
     },
     {
         _supermarket_question: _supermarket,
