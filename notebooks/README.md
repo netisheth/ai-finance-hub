@@ -13,8 +13,12 @@ documents don't say. Each notebook in `learn/` builds one step of the pipeline. 
 | `learn/step5_answer.ipynb` | Answer with citations or refuse; the same flow as a LangGraph graph | + OpenRouter |
 | `learn/step6_test.ipynb` | Score the 20 golden questions: retrieval, refusals, faithfulness, correctness | All three |
 | `learn/step7_experiments.ipynb` | Compare versions v1 to v5 side by side, with latency and cost | All three |
+| [Step 8](learn/step8_evaluate.ipynb) | Test new questions, inspect wallet traces, grade answers and compare runs | Only for live runs |
 
-`learn/lab.py` is the same pipeline as one module. Step 7 and the app's "Ask my cards" page both import it.
+`learn/lab.py` contains the shared pipeline. For an already configured app,
+go straight to [Step 8](learn/step8_evaluate.ipynb). It opens offline. You can
+review results without repeating the earlier steps or rebuilding the index.
+See the [evaluation commands](../docs/ask-my-cards.md#evaluate-your-questions).
 
 ## Run them
 

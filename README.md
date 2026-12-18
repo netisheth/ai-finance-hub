@@ -73,6 +73,11 @@ Place the [nine expected files](app/issuer_files.py) in `data/corpus/raw/`. The 
 
 For local testing, [trace a question](docs/ask-my-cards.md#trace-a-question-locally) to see which documents appeared in each search, which passages reached the model and which it cited. Recording is off by default.
 
+Run `python scripts/evaluate_cards.py --traces` to review recorded questions offline. Open
+[Step 8](notebooks/learn/step8_evaluate.ipynb) for the scorecard, per-question evidence
+and run comparisons. The [evaluation guide](docs/ask-my-cards.md#evaluate-your-questions)
+also covers live questions, test files and the optional model judge.
+
 ## Verify the build
 
 ```bash
@@ -80,9 +85,10 @@ python scripts/generate_four_cards.py --check
 python tests/validate_four_cards.py
 python tests/validate_ask_ui.py
 python tests/validate_trace.py
+python tests/validate_evaluations.py
 node tests/validate_opportunities.js
 ```
 
 The wallet tests use simulated provider calls. Node.js is only needed for the JavaScript checks. See the [test guide](docs/testing.md) for the browser walkthrough, live checks and screenshot commands.
 
-The [original dashboard](app/classic.py) and households H1–H3 remain available with `python -m streamlit run app/classic.py`. The [decision log](docs/decisions/README.md) explains the four-card consolidation. The [seven notebooks](notebooks/README.md) document how the RAG pipeline was built and evaluated.
+The [original dashboard](app/classic.py) and households H1–H3 remain available with `python -m streamlit run app/classic.py`. The [decision log](docs/decisions/README.md) explains the four-card consolidation. The [notebooks](notebooks/README.md) document how the RAG pipeline was built and evaluated.

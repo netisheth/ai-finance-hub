@@ -54,11 +54,17 @@ class Trace:
         else:
             self.data.update(outcome="answered", reason="", answer=row["answer"], cited=row["cited"])
 
+    def snapshot(self):
+        """The app and evaluation runner share exactly the same recorded fields."""
+        return {
+            **self.data,
+            "seconds": round(time.monotonic() - self.start, 4),
+            "sent_to_model": self.timings["generation_requested"],
+            "timings": {k: v for k, v in self.timings.items() if type(v) in (int, float)},
+        }
+
     def save(self):
-        self.data.update(seconds=round(time.monotonic() - self.start, 4),
-                         sent_to_model=self.timings.pop("generation_requested", False),
-                         timings={k: v for k, v in self.timings.items() if isinstance(v, (int, float))})
-        payload = json.dumps(self.data, ensure_ascii=False, indent=2, allow_nan=False)
+        payload = json.dumps(self.snapshot(), ensure_ascii=False, indent=2, allow_nan=False)
         TRACE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
         # Private, unique files. A concurrent reader only sees finished JSON.
         prefix = self.now.strftime("%Y%m%dT%H%M%S.%fZ-")

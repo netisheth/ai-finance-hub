@@ -13,6 +13,7 @@ python scripts/generate_four_cards.py --check
 python tests/validate_four_cards.py
 python tests/validate_ask_ui.py
 python tests/validate_trace.py
+python tests/validate_evaluations.py
 node tests/validate_opportunities.js
 ```
 
@@ -25,6 +26,9 @@ node tests/validate_opportunities.js
   of transaction data, citation handling, refusals and errors.
 - The trace tests compare the same request with and without recording, verify rankings
   and citation numbers, and check failures using simulated providers and temporary files.
+- The evaluation tests check offline imports, grading, custom questions, evidence matching,
+  missing grades, manual overrides and comparisons. Install PyYAML from the notebook
+  requirements to load the answer key.
 - The JavaScript checks match each of the five opportunities to its charges and test how
   the results change when the input transactions change.
 

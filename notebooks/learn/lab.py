@@ -293,8 +293,11 @@ def judge_row(q, row, judge):
     cited = [row["retrieved"][n - 1] for n in row["cited"]]
     sources = "\n\n".join(f"[{n}] ({c['doc']}, {c['card']} card, page {c['page']})\n{c['text']}" for n, c in zip(row["cited"], cited))
     claims = ask_json(judge, FAITHFULNESS_V2.replace("{sources}", sources).replace("{answer}", row["answer"])).get("claims", [])
-    corr = ask_json(judge, CORRECTNESS.replace("{question}", q["question"]).replace("{reference}", q["reference_answer"])
-                    .replace("{answer}", row["answer"]))
+    # Free-form tests can check support without an answer key.
+    corr = {}
+    if q.get("reference_answer"):
+        corr = ask_json(judge, CORRECTNESS.replace("{question}", q["question"]).replace("{reference}", q["reference_answer"])
+                        .replace("{answer}", row["answer"]))
     return {"claims": claims, "faithful": bool(claims) and all(c.get("supported") for c in claims),
             "correctness": corr.get("score"), "missing": corr.get("missing", []), "judge_version": 2}
 

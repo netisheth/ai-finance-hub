@@ -154,6 +154,75 @@ Use this mode only on your own machine. **Clear chat** clears the conversation a
 leaves the files on disk. Delete the files in that folder when finished. To stop
 recording, restart with `python -m streamlit run app/app.py` without the flag.
 
+## Evaluate your questions
+
+The wallet and the [test script](../scripts/evaluate_cards.py) use the same v4 answer
+function. Recording starts with the request. Each search step contributes its results
+as it runs. The wallet saves the trace on completion or failure when recording is enabled.
+Scoring happens afterward and cannot change the answer.
+
+### Review an answer you already saw
+
+From the repository root, run `python scripts/evaluate_cards.py --traces` to import
+the saved wallet questions. Append a single trace path to import just that attempt.
+Open [Step 8](../notebooks/learn/step8_evaluate.ipynb) in Jupyter or VS Code and
+choose **Run All** to inspect the latest report. Both steps run offline. In the
+notebook, use section 8d to inspect one answer and 8e to record a verdict.
+
+The importer matches the question and selected card against the
+[benchmark](../evals/golden_set.yaml), ignoring case and repeated whitespace.
+Use `--traces --key my_cases.csv` to supply your own answer key. Each import creates
+a new snapshot. Reopen an existing report to keep working on its reviews.
+
+### Run a new test
+
+The following are independent examples. Each sends new requests to the configured
+providers. They work without a running Streamlit server and save their own results.
+
+```bash
+python scripts/evaluate_cards.py --question "Which card has no foreign transaction fee?"
+python scripts/evaluate_cards.py --question "What is the foreign transaction fee?" --card citi
+python scripts/evaluate_cards.py --questions evals/example_questions.csv --label fees
+python scripts/evaluate_cards.py --golden --judge --label baseline
+```
+
+Use a text file with one question per line, a YAML question list or a copy of
+[the example CSV](../evals/example_questions.csv). Only `question` is required.
+Use `card` to restrict the search to `amex`, `citi`, `csp` or `discover`. For the
+same prompt across cards, use a different ID per row. Separate document IDs and
+verbatim evidence phrases with `|` inside their respective fields. Set `must_refuse`
+to true for a known unanswerable question. A reference answer implies an answer is
+expected unless you explicitly require a refusal.
+
+### Read the results
+
+| Check | Interpretation |
+| --- | --- |
+| Document and evidence hits | Did the final passages include at least one expected document or one reference quote? Exact quote checks need live passage text. Saved wallet traces contain only passage metadata. |
+| Citation validity | Do the citation numbers match the final passages? Confirm the underlying facts separately. |
+| Faithfulness and correctness | The optional judge checks claims against the cited passages. With a reference, it also scores completeness and correctness from 1 to 5. |
+| Pass rate | Passes divided by graded attempts. Always check the graded count alongside the total. Unrated and blocked attempts are excluded. |
+
+`--judge` sends the answer and cited evidence for an extra assessment, plus a separate
+comparison when a reference is present. These calls can cost money. The default judge
+is `openai/gpt-5-mini` via OpenRouter. Set `JUDGE_MODEL` to change it. Review its
+claims and omissions before treating a score as conclusive.
+
+A correct required refusal passes. A wrong refusal, an answer where refusal was
+required, or invalid citations fail. A service error is blocked. For judged answers,
+supported claims and a score of 4–5 pass, supported claims and 3 earn partial credit,
+and an unsupported claim or a score of 1–2 fails. Answers lacking enough evidence
+for a grade remain unrated. Human reviews can override model grades. They preserve
+the original response and deterministic checks.
+
+Each run gets a Git-ignored folder under `evals/runs/cards/`. It contains a detailed
+`results.jsonl` written one question at a time, `results.csv`, `summary.json` and,
+after human review, `reviews.json`. The detailed file includes search ranks, timings
+and available pipeline token counts. Judge time is separate. Keep test files private
+and clear notebook outputs before committing. Use `--report RUN_FOLDER` to reopen a
+saved evaluation or append `--compare PREVIOUS_FOLDER` to compare the latest attempts
+for matching questions and selected cards.
+
 ## Limits of the saved documents
 
 Some comparisons need more evidence than five passages cover. The snapshot lacks the exact

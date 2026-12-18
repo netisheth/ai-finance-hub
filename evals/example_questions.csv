@@ -1,0 +1,5 @@
+id,question,card,reference_answer,must_refuse,expected_docs,evidence
+fee-gold,What is the foreign transaction fee?,amex,Amex Gold charges no foreign transaction fee.,false,amex_gold_terms,American Express will not charge any foreign transaction fee
+fee-citi,What is the foreign transaction fee?,citi,Citi charges 3% on foreign currency purchases after conversion to US dollars.,false,citi_dc_agreement,3% of the amount of the Transaction after conversion to U.S. dollars
+no-balance,What is my current points balance?,,The documents do not provide a personal balance.,true,,
+my-test,What happens if I activate the quarterly bonus late?,discover,,,,
