@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from card_metrics import compare, score, summary
+from card_metrics import CARDS, compare, score, summary
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
@@ -21,8 +21,6 @@ from eval_trace import TRACE_DIR, Trace
 
 RUNS = ROOT / "evals/runs/cards"
 GOLD = ROOT / "evals/golden_set.yaml"
-CARDS = {"csp": "Chase Sapphire Preferred", "amex": "Amex Gold",
-         "citi": "Citi Double Cash", "discover": "Discover it"}
 JUDGE = "openai/gpt-5-mini"
 
 
@@ -150,7 +148,7 @@ def _cell(value):
 def _export(folder, rows):
     _json(folder / "summary.json", summary(rows))
     columns = ("id", "verdict", "question", "selected_card", "effective_card", "outcome", "reason",
-               "answer", "reference_answer", "must_refuse", "citations", "citations_valid",
+               "answer", "reference_answer", "must_refuse", "citations", "citations_valid", "scope_valid",
                "doc_hit", "evidence_hit", "faithful", "correctness", "judge_error", "seconds",
                "judge_seconds", "llm_in_tokens", "llm_out_tokens", "notes", "trace_file")
     buf = io.StringIO()
@@ -206,7 +204,13 @@ def import_traces(path=TRACE_DIR, *, cases=None, label=""):
     if not files:
         raise ValueError("No traces found. Ask a new question with AI_FINANCE_EVAL=1 first.")
     cases = golden_cases() if cases is None else _cases(cases)
-    refs = {_key(c["question"], c["card"]): c for c in cases}
+    refs = {}
+    for case in cases:
+        pair = _key(case["question"], case["card"])
+        if pair in refs:
+            raise ValueError(f"Ambiguous answer key. {refs[pair]['id']} and {case['id']} "
+                             "use the same question and selected card. Keep one row per pair.")
+        refs[pair] = case
     rows, used = [], set()
     for i, f in enumerate(files, 1):
         t = json.loads(f.read_text(encoding="utf-8"))
@@ -245,7 +249,8 @@ def read_run(folder):
             row = json.loads(line)
             if row["id"] in manual:
                 row.update(manual[row["id"]])
-                row.update(score(row))
+            # Apply current deterministic checks to older runs without changing the raw trace.
+            row.update(score(row))
             rows.append(row)
     return rows
 
@@ -305,7 +310,8 @@ def main():
         print(f"Passed {stats['passed']} of {stats['graded']} graded. "
               f"{stats['unrated']} unrated, {stats['blocked']} blocked, {stats['total']} total.")
         print(f"Correct refusals {stats['correct_refusals']}/{stats['expected_refusals']} expected. "
-              f"Wrong refusals {stats['wrong_refusals']}. Invalid citations {stats['invalid_citations']}.")
+              f"Wrong refusals {stats['wrong_refusals']}. Invalid citations {stats['invalid_citations']}. "
+              f"Card scope failures {stats['scope_failures']}.")
         print(f"Run folder: {folder}")
         if args.compare:
             print(json.dumps(compare(rows, read_run(args.compare)), indent=2, ensure_ascii=False))

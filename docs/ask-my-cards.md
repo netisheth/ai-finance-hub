@@ -171,7 +171,8 @@ notebook, use section 8d to inspect one answer and 8e to record a verdict.
 
 The importer matches the question and selected card against the
 [benchmark](../evals/golden_set.yaml), ignoring case and repeated whitespace.
-Use `--traces --key my_cases.csv` to supply your own answer key. Each import creates
+Use `--traces --key my_cases.csv` to supply your own answer key. Include only one
+reference per question and selected card. Repeated attempts are fine. Each import creates
 a new snapshot. Reopen an existing report to keep working on its reviews.
 
 ### Run a new test
@@ -200,6 +201,7 @@ expected unless you explicitly require a refusal.
 | --- | --- |
 | Document and evidence hits | Did the final passages include at least one expected document or one reference quote? Exact quote checks need live passage text. Saved wallet traces contain only passage metadata. |
 | Citation validity | Do the citation numbers match the final passages? Confirm the underlying facts separately. |
+| Card scope | An explicit card choice overrides automatic detection. For a single-card search, a passage from another card at any search stage fails the check, even if the model judge approved the answer. |
 | Faithfulness and correctness | The optional judge checks claims against the cited passages. With a reference, it also scores completeness and correctness from 1 to 5. |
 | Pass rate | Passes divided by graded attempts. Always check the graded count alongside the total. Unrated and blocked attempts are excluded. |
 

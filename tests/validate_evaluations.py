@@ -85,6 +85,44 @@ class Evaluations(unittest.TestCase):
         self.assertTrue(row["judge_error"])
         self.assertEqual((row["verdict"], row["outcome"]), ("Unrated", "answered"))
 
+    def test_wrong_card_cannot_pass_on_judge_or_human_grade(self):
+        self.judge.invoke.side_effect = [
+            SimpleNamespace(content='{"claims":[{"claim":"a","supported":true}]}'),
+            SimpleNamespace(content='{"score":5,"missing":[]}')]
+        # This fixture returns Amex evidence for a Citi-only question.
+        folder = ev.run([{**self.example, "card": "citi"}], judge=True)
+        row, = ev.read_run(folder)
+        self.assertTrue(row["citations_valid"] and row["faithful"])
+        self.assertFalse(row["scope_valid"])
+        self.assertEqual(row["verdict"], "Fail")
+        ev.review(folder, row["id"], "Pass")
+        self.assertEqual(ev.read_run(folder)[0]["verdict"], "Fail")
+        self.assertEqual(ev.summary([row])["scope_failures"], 1)
+
+    def test_detected_scope_includes_early_results_and_excludes_inventory(self):
+        row = dict(outcome="refused", reason="weak evidence", must_refuse=True,
+                   selected_card=None, effective_card="Citi Double Cash",
+                   documents=[self.ch], reranked=[dict(doc="citi_dc_agreement")])
+        self.assertTrue(ev.score(row)["scope_valid"])
+        self.assertEqual(ev.score(row)["verdict"], "Pass")
+        row["keyword"] = [self.ch]
+        row.update(ev.score(row))
+        self.assertEqual(row["verdict"], "Fail")
+        self.assertEqual(ev.summary([row])["correct_refusals"], 0)
+        row.update(selected_card="Amex Gold", keyword=[], reranked=[])
+        self.assertFalse(ev.score(row)["scope_valid"])
+
+    def test_conflicting_keys_are_rejected_before_writing(self):
+        (self.tmp / "request.json").write_text(json.dumps(
+            dict(schema_version=1, selected_card=None, question="My balance?", outcome="refused")))
+        cases = [dict(id="a", question="My balance?", must_refuse=True),
+                 dict(id="b", question="  MY   BALANCE? ", must_refuse=False)]
+        for order in (cases, cases[::-1]):
+            with self.assertRaisesRegex(ValueError, "Ambiguous answer key"):
+                ev.import_traces(self.tmp, cases=order)
+        self.assertFalse(ev.list_runs())
+        self.search.assert_not_called()
+
     def test_import_is_offline_scoped_and_preserves_attempts(self):
         q = ev.golden_cases()[3]
         for i, card in enumerate([None, None, "Citi Double Cash"]):

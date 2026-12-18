@@ -6,6 +6,9 @@ import unicodedata
 from collections import Counter
 from statistics import mean, median
 
+CARDS = {"csp": "Chase Sapphire Preferred", "amex": "Amex Gold",
+         "citi": "Citi Double Cash", "discover": "Discover it"}
+
 
 def _document(name):
     # The frozen benchmark uses shorter names for Chase and one optional file.
@@ -40,11 +43,29 @@ def _correctness(row):
     return None
 
 
-def _verdict(row, valid):
+def _scope_valid(row):
+    """Check returned passages, excluding the inventory of all indexed documents."""
+    selected = row.get("selected_card")
+    effective = row.get("effective_card", selected)
+    if selected and effective != selected:
+        return False
+    if not effective:
+        return None
+    seen = False
+    for stage in ("keyword", "semantic", "merged", "reranked"):
+        for p in row.get(stage, []):
+            owner = CARDS.get((p.get("doc") or "").split("_", 1)[0])
+            if any(card != effective for card in (owner, p.get("card")) if card):
+                return False
+            seen = seen or bool(owner or p.get("card"))
+    return True if seen else None
+
+
+def _verdict(row, valid, scope_valid):
     outcome, expected = row["outcome"], row.get("must_refuse")
     if outcome == "error":
         return "Blocked"
-    if valid is False or (outcome == "answered" and expected is True):
+    if scope_valid is False or valid is False or (outcome == "answered" and expected is True):
         return "Fail"
     if outcome == "refused" and expected is not None:
         return "Pass" if expected else "Fail"
@@ -77,9 +98,10 @@ def score(row, passages=None):
         evidence_hit = bool(count) if total else None
         evidence_recall = _rate(count, total)
     valid = _citations(row)
+    scoped = _scope_valid(row)
     return dict(doc_hit=hit, doc_recall=recall, evidence_hit=evidence_hit,
                 evidence_recall=evidence_recall, evidence_found=count, evidence_total=total,
-                citations_valid=valid, verdict=_verdict(row, valid))
+                citations_valid=valid, scope_valid=scoped, verdict=_verdict(row, valid, scoped))
 
 
 def _rate(numerator, denominator):
@@ -105,7 +127,8 @@ def summary(rows):
         blocked=verdicts["Blocked"], unrated=verdicts["Unrated"], pass_rate=_rate(verdicts["Pass"], graded),
         grading_coverage=_rate(graded, len(rows)), judge_errors=sum(bool(r.get("judge_error")) for r in rows),
         expected_refusals=len(expected),
-        correct_refusals=sum(r["outcome"] == "refused" and r["citations_valid"] is not False for r in expected),
+        scope_failures=sum(r.get("scope_valid") is False for r in rows),
+        correct_refusals=sum(r["outcome"] == "refused" and r["verdict"] == "Pass" for r in expected),
         wrong_refusals=sum(r["outcome"] == "refused" and r.get("must_refuse") is False for r in rows),
         correctness_scored=len(quality), mean_correctness=mean(quality) if quality else None,
         faithful_scored=len(faithful), faithful_rate=_rate(sum(faithful), len(faithful)),
