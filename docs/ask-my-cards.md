@@ -29,6 +29,18 @@ to the question.
 These screenshots replay the December 18 v4 recheck results in the updated wallet.
 Open either image to enlarge it. The underlying search and answer settings stayed the same.
 
+## One question, four card selections
+
+Choose one card at a time. Ask exactly the same question each time.
+
+> What fee does this card charge on a purchase billed in foreign currency?
+
+[![Four searches. Amex and Citi answered, Chase reached the model and declined, and Discover stopped before generation.](images/ask-card-scope.png)](images/ask-card-scope.png)
+
+With a card selected, the filter applies before ranking. In [X01–X04](../evals/extended_checks.yaml), selecting Chase returned a passage above the threshold, but the model could not verify a rate. With Discover the best passage fell below the threshold. Both outcomes leave the fee unresolved. The scores are from the saved runs and stay out of the wallet.
+
+[Compare the recorded results](../evals/results/dec18-v4.csv) · [Try a payment calculation or grocery exclusion](examples.md)
+
 ## How it works
 
 1. **Prepare the evidence.** The [issuer manifest](../data/corpus/sources.yaml) records the
@@ -40,8 +52,8 @@ Open either image to enlarge it. The underlying search and answer settings staye
    `rerank-2.5` selects up to five passages from 20 candidates.
 3. **Answer or decline.** A best score below 0.45 stops generation. Otherwise, prompt v2
    supplies the numbered evidence, a reminder to decline when the evidence is insufficient
-   and the question. The app withholds a model refusal or a draft with missing or invalid
-   citation numbers. The wallet shows the cited passages above the answer. For the full
+   and the question. If the model declines, the wallet explains the gap. If the draft cites nothing or gives an
+   invalid number, the wallet withholds it. Otherwise **View sources** opens the cited passages. For the full
    retrieval history and scores, [enable tracing](#trace-a-question-locally).
 
 The [Streamlit adapter](../app/ask_ui.py) calls the existing [backend](../app/ask_backend.py).

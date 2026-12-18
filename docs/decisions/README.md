@@ -8,6 +8,7 @@ file says which.
 
 [Decision 0028](0028-ask-my-cards-rag.md) introduced cited card questions.
 [Decision 0029](0029-four-card-household.md) brings the same four products into the household dashboard.
+[Decision 0030](0030-citations-and-evaluation.md) separates user-facing citations from opt-in evaluation traces.
 See the [architecture](../architecture.md) for the two data paths.
 
 ## Original dashboard
@@ -78,4 +79,5 @@ Decisions 0001–0027 describe the classic dashboard in `app/classic.py`.
 | 0026 | [Filters in a left sidebar; one palette everywhere](0026-left-sidebar-and-one-palette.md) | Accepted | 2026-12-11 |
 | 0027 | [Recurring: month-by-month dot grid and a bill clock](0027-dot-grid-and-bill-clock.md) | Accepted | 2026-12-11 |
 | 0028 | [Ask My Cards: a cited Q&A assistant over card documents](0028-ask-my-cards-rag.md) | Accepted; amends 0011 | 2026-12-16 |
-| 0029 | [One four-card demo household](0029-four-card-household.md) | Implemented for review | 2026-12-18 |
+| 0029 | [One four-card demo household](0029-four-card-household.md) | Implemented on main | 2026-12-18 |
+| 0030 | [Scope, citations and local evaluation](0030-citations-and-evaluation.md) | Implemented on main | 2026-12-18 |

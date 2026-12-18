@@ -22,6 +22,8 @@ See the [evaluation commands](../docs/ask-my-cards.md#evaluate-your-questions).
 
 ## Run them
 
+**Keep a matching index in place.** Step 4 rebuilds the `learn` namespace in `ask-my-cards`. For a working app, skip the rebuild and use [Step 8](learn/step8_evaluate.ipynb) for new tests. The [44 saved results](../evals/README.md) are available without credentials.
+
 1. Put the issuer documents in `data/corpus/raw/` (see `data/corpus/sources.yaml`; the documents are not
    committed because they belong to the issuers).
 2. Copy `.env.example` to `.env` and fill in `VOYAGE_API_KEY`, `PINECONE_API_KEY` and `OPENROUTER_API_KEY`.
@@ -29,8 +31,7 @@ See the [evaluation commands](../docs/ask-my-cards.md#evaluate-your-questions).
 3. `pip install -r notebooks/requirements.txt`
 4. Run the notebooks in order. Steps 1 to 3 run without keys.
 
-The free Voyage tier allows 3 requests a minute, so Steps 4, 6 and 7 pause and save their progress; a
-re-run picks up where it stopped.
+The original runs encountered Voyage rate limits. Steps 4, 6 and 7 pause and save their progress so a run can resume.
 
 The final results (v1 to v5 side by side, per-question grid, latency and cost) are in
 [`evals/results/`](../evals/results/). The write-up is in [docs/ask-my-cards.md](../docs/ask-my-cards.md).

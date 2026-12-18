@@ -9,6 +9,8 @@ reject sound reasoning when a number or date comes from the person asking the qu
 
 [![The 20-question recheck and 24 additional scenarios, including a fee calculation the claim judge flagged](images/ask-evaluation.png)](images/ask-evaluation.png)
 
+[Inspect all 44 rows](../evals/results/dec18-v4.csv) · [Read the column guide](../evals/README.md) · [Compare one question across four cards](ask-my-cards.md#one-question-four-card-selections)
+
 ## Reading the results
 
 The [original set](../evals/golden_set.yaml) covers 17 answerable questions and three

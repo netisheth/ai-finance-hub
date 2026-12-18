@@ -1,6 +1,6 @@
 # 0029 · One four-card demo household
 
-**December 18, 2026 · Implemented for review**
+**December 18, 2026 · Implemented on main**
 
 ## Context
 
@@ -12,7 +12,7 @@ Use one synthetic household, H4, on Overview, Explore, Opportunities and My wall
 
 Use the same transaction rows for totals, filters and the charges behind each finding. Label the annual estimate separately from the selected month. The benefit highlights are short, fixed prompts for exploration. Only the **Ask** action requests a document-grounded answer.
 
-Keep [decision 0028](0028-ask-my-cards-rag.md) in force. Pass the question and optional card through the UI adapter. Leave the corpus, index, retrieval settings, prompts, refusals, citation checks and evaluation suite unchanged. The chat displays prior turns in browser memory. The model handles each turn independently.
+Keep [decision 0028](0028-ask-my-cards-rag.md) in force. Pass the question and optional card through the UI adapter. Keep the corpus, index, retrieval settings, prompts, refusals and citation checks fixed. Preserve the 20-question benchmark and score the 24 additional checks separately. The chat displays prior turns in browser memory. The model handles each turn independently.
 
 ## Consequences
 

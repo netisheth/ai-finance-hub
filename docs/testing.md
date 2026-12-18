@@ -130,8 +130,7 @@ python scripts/take_screenshots.py
 
 The script uses `http://localhost:8501` by default and makes no model calls.
 Set `APP_URL` to change the server address or `CHROME_PATH` to use an installed browser.
-The two [wallet answer captures](ask-my-cards.md#try-two-questions) separately replay
-saved results from Q04 and Q20. The standard screenshot script captures the dashboard.
+It captures the four screens and selected mobile layouts. For the additional [gallery](images/four-cards/README.md) images, follow [the Netflix walkthrough](user-journey.md). Capture **View 2 charges**, then **Explore all subscriptions → Show 5 more** at 1440 pixels wide. The wallet answer screenshots replay the saved Q04 and Q20 outcomes. They need a separate recording or replay. The standard script does not issue live questions.
 
 For the [classic screenshots](images/screenshots/), run `streamlit run app/classic.py`
 instead and point `python scripts/classic_screenshots.py` at that server. Set `ONLY=07`

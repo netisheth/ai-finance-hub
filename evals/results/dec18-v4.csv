@@ -1,0 +1,45 @@
+suite,id,group,outcome,effective_scope,top_score,sent_to_model,cited_cards,cited_card_count,cited_passages,evidence_found,evidence_total,first_hit_rank,correctness,claims_supported,claims_scored,verdict,seconds
+v4-recheck,q01,comparison,answered,All 4 cards,0.562255,true,Amex Gold|Discover it,2,5,1,2,5,4,15,15,Pass,12.2739
+v4-recheck,q02,comparison,answered,All 4 cards,0.800988,true,Chase Sapphire Preferred|Amex Gold,2,2,3,3,1,5,7,7,Pass,3.9377
+v4-recheck,q03,comparison,answered,All 4 cards,0.786183,true,Chase Sapphire Preferred,1,3,2,3,1,4,12,12,Pass,4.6082
+v4-recheck,q04,single_doc,answered,All 4 cards,0.790435,true,Amex Gold|Citi Double Cash,2,4,2,2,1,4,6,6,Pass,2.6115
+v4-recheck,q05,single_doc,answered,Amex Gold,0.564762,true,Amex Gold,1,3,2,5,1,2,12,12,Fail,6.2447
+v4-recheck,q06,single_doc,answered,All 4 cards,0.732898,true,Chase Sapphire Preferred,1,3,2,2,1,4,8,8,Pass,3.9955
+v4-recheck,q07,comparison,answered,All 4 cards,0.790849,true,Chase Sapphire Preferred|Amex Gold,2,3,3,3,1,5,8,8,Pass,4.3313
+v4-recheck,q08,single_doc,answered,Amex Gold,0.582584,true,Amex Gold,1,4,2,2,1,4,10,10,Pass,4.9384
+v4-recheck,q09,comparison,answered,All 4 cards,0.625009,true,Amex Gold|Chase Sapphire Preferred,2,2,2,2,1,3,10,10,Partial,8.9502
+v4-recheck,q10,comparison,answered,All 4 cards,0.490938,true,Chase Sapphire Preferred|Amex Gold|Discover it,3,5,3,3,1,5,15,15,Pass,9.2804
+v4-recheck,q11,comparison,answered,All 4 cards,0.621803,true,Amex Gold|Chase Sapphire Preferred|Citi Double Cash,3,5,0,2,0,2,14,14,Fail,10.3791
+v4-recheck,q12,comparison,answered,All 4 cards,0.574214,true,Amex Gold|Discover it,2,3,1,3,1,3,8,9,Fail,8.1022
+v4-recheck,q13,comparison,answered,All 4 cards,0.841791,true,Amex Gold|Chase Sapphire Preferred|Citi Double Cash,3,5,3,3,2,4,15,15,Pass,7.8840
+v4-recheck,q14,fine_print,answered,All 4 cards,0.691350,true,Amex Gold|Discover it,2,4,2,3,1,4,6,7,Fail,6.3492
+v4-recheck,q15,fine_print,answered,Discover it,0.701854,true,Discover it,1,4,2,2,1,4,8,8,Pass,6.1360
+v4-recheck,q16,fine_print,answered,All 4 cards,0.606686,true,Chase Sapphire Preferred|Amex Gold,2,5,1,1,4,4,9,10,Fail,7.3100
+v4-recheck,q17,fine_print,answered,All 4 cards,0.558810,true,Chase Sapphire Preferred|Amex Gold|Discover it,3,5,1,3,1,3,8,8,Partial,6.0258
+v4-recheck,q18,must_refuse,refused,All 4 cards,0.606210,true,,0,0,0,0,,,,,Pass,1.4402
+v4-recheck,q19,must_refuse,refused,Amex Gold,0.634108,true,,0,0,0,0,,,,,Pass,3.5039
+v4-recheck,q20,must_refuse,refused,Citi Double Cash,0.406207,false,,0,0,0,0,,,,,Pass,30.9288
+extended,x01,card_scope,answered,Amex Gold,0.739085,true,Amex Gold,1,2,1,1,1,5,3,3,Pass,4.2925
+extended,x02,card_scope,answered,Citi Double Cash,0.843517,true,Citi Double Cash,1,3,1,1,1,5,5,6,Fail,2.6663
+extended,x03,card_scope,refused,Chase Sapphire Preferred,0.504835,true,,0,0,0,0,,,,,Pass,1.5351
+extended,x04,card_scope,refused,Discover it,0.340774,false,,0,0,0,0,,,,,Pass,31.0092
+extended,x05,calculation,answered,Citi Double Cash,0.792435,true,Citi Double Cash,1,1,1,1,1,5,2,3,Fail,32.2747
+extended,x06,calculation,answered,Citi Double Cash,0.782576,true,Citi Double Cash,1,5,2,2,1,5,11,11,Pass,6.7593
+extended,x07,calculation,answered,Amex Gold,0.658833,true,Amex Gold,1,3,1,1,1,4,3,6,Fail,3.1733
+extended,x08,fine_print,answered,Chase Sapphire Preferred,0.706042,true,Chase Sapphire Preferred,1,1,1,1,1,5,4,4,Pass,2.5583
+extended,x09,fine_print,answered,Discover it,0.796875,true,Discover it,1,3,3,3,1,4,6,9,Fail,4.9430
+extended,x10,fine_print,answered,Discover it,0.879151,true,Discover it,1,2,2,2,1,5,4,4,Pass,2.4587
+extended,x11,boundary,answered,Chase Sapphire Preferred,0.777609,true,Chase Sapphire Preferred,1,2,1,1,1,5,6,6,Pass,4.8354
+extended,x12,boundary,answered,Chase Sapphire Preferred,0.800946,true,Chase Sapphire Preferred,1,3,1,1,1,5,,,Unrated,4.6061
+extended,x13,boundary,answered,Chase Sapphire Preferred,0.699778,true,Chase Sapphire Preferred,1,4,1,1,2,5,5,5,Pass,3.1567
+extended,x14,boundary,answered,Chase Sapphire Preferred,0.821990,true,Chase Sapphire Preferred,1,2,1,1,1,5,4,6,Fail,35.5362
+extended,x15,fine_print,answered,Amex Gold,0.754429,true,Amex Gold,1,3,1,1,1,5,5,5,Pass,2.5778
+extended,x16,fine_print,answered,Amex Gold,0.787682,true,Amex Gold,1,2,1,1,1,5,5,5,Pass,2.6929
+extended,x17,comparison,answered,All 4 cards,0.560430,true,Amex Gold|Chase Sapphire Preferred,2,4,2,2,2,5,11,11,Pass,5.4321
+extended,x18,comparison,answered,All 4 cards,0.776619,true,Chase Sapphire Preferred|Amex Gold,2,3,2,2,1,5,12,12,Pass,5.1204
+extended,x19,comparison,answered,All 4 cards,0.671458,true,Chase Sapphire Preferred|Amex Gold,2,3,2,2,1,5,13,13,Pass,6.7714
+extended,x20,comparison,answered,All 4 cards,0.655227,true,Chase Sapphire Preferred,1,2,1,2,1,3,9,9,Partial,5.3014
+extended,x21,must_refuse,refused,Amex Gold,0.777904,true,,0,0,0,0,,,,,Pass,2.6731
+extended,x22,must_refuse,refused,Citi Double Cash,0.692585,true,,0,0,0,0,,,,,Pass,94.8997
+extended,x23,must_refuse,refused,All 4 cards,0.325022,false,,0,0,0,0,,,,,Pass,0.9161
+extended,x24,must_refuse,refused,Citi Double Cash,0.401447,false,,0,0,0,0,,,,,Pass,30.6195

@@ -115,6 +115,17 @@ distinct passages, so the wallet showed **View sources (4)**.
 Two chunks from page 2 have different IDs. The wallet retains the original numbers when
 it hides uncited passages. The page number and citation number happen to match for Citi.
 
+### How the question changes the path
+
+| Question from the saved runs | What the app did | What the user can verify |
+| --- | --- | --- |
+| X23 · How much did Sara pay for Netflix in November? | The issuer search scored 0.325 and stopped. The chat never sees the ledger. | In [Explore](user-journey.md), the November 26 row shows $17.99. |
+| X06 · What do I earn when I spend $180 on Citi Double Cash and pay the full eligible balance? | The card name narrowed both searches to Citi. The question supplied the amount and payment assumption. | [The answer](examples.md#what-would-change-if-the-household-used-citi) gave 180 points at purchase and 180 on payment. |
+| Q18 · What is my current points balance? | The top score of 0.606 cleared the cutoff. The model declined after reading the passages. | Issuer rules cannot establish a personal balance. |
+| X20 · Compare trip delay payouts on Amex Gold and Chase Sapphire Preferred. | No unique card name narrowed the search. Reranking kept five Chase passages. | The answer was incomplete. [Inspect where Amex dropped out](evaluation-review.md). |
+
+Selecting a card overrides automatic detection. [Four runs of the same question](ask-my-cards.md#one-question-four-card-selections) show why a high match score alone cannot establish coverage.
+
 ### What gets recorded and graded
 
 When [local tracing](ask-my-cards.md#trace-a-question-locally) is enabled, the adapter
