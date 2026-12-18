@@ -1,6 +1,7 @@
 'use strict';
 
-let fromReview = false,
+let publicDemo = null,
+  fromReview = false,
   draft = '',
   conversation = [],
   waiting = null;
@@ -32,6 +33,7 @@ const scopedQuestions = [
   ],
 ];
 function suggestions() {
+  if (publicDemo) return publicDemo.suggestions[selected + 1];
   return selected < 0 ? commonQuestions : scopedQuestions[selected];
 }
 function chooseCard(i) {
@@ -48,9 +50,11 @@ function token() {
 function startQuestion(text) {
   if (!text.trim() || waiting) return;
   const id = token();
+  const example = publicDemo && suggestions().includes(text.trim());
   waiting = id;
   draft = '';
-  conversation.push({ id, text: text.trim(), scope: selected });
+  conversation.push({ id, text: text.trim(), scope: selected, example });
+  if (publicDemo && conversation.length > 12) conversation.shift();
   dispatchQuestion({ id, question: text.trim(), scope: selected });
 }
 function clearChat() {
@@ -65,6 +69,7 @@ function receiveReply(reply) {
   if (!waiting || reply.id !== waiting) return;
   const item = conversation.find((t) => t.id === reply.id);
   if (item) item.reply = reply;
+  if (publicDemo) publicDemo.remaining = reply.remaining;
   waiting = null;
   if (current === 3) repaintChat();
 }
@@ -74,7 +79,7 @@ function repaintChat() {
   const editing = document.activeElement === $('#freeAsk');
   panel.innerHTML = chatBody();
   restoreChat();
-  if (editing && innerWidth > 820) $('#freeAsk').focus({ preventScroll: true });
+  if (editing && innerWidth > 820) $('#freeAsk')?.focus({ preventScroll: true });
 }
 function sendMessage(text) {
   if (!text.trim() || waiting) return;
@@ -82,8 +87,8 @@ function sendMessage(text) {
   repaintChat();
   spot('#qa');
 }
-function citationView(reply, idx) {
-  const cited = reply.sources.filter((s) => s.cited);
+function retrievalTable(reply) {
+  if (reply.mode === 'example') return '';
   const rows = reply.sources
     .map(
       (s) =>
@@ -102,6 +107,17 @@ function citationView(reply, idx) {
         '</td></tr>',
     )
     .join('');
+  return (
+    '<h3>Retrieved passages</h3><p class="meta">Search scope · ' +
+    safe(reply.card || 'All four cards') +
+    '</p><table><thead><tr><th>#</th><th>Document</th><th>Score</th><th>Cited</th></tr></thead><tbody>' +
+    rows +
+    '</tbody></table>'
+  );
+}
+function citationView(reply, idx) {
+  const cited = reply.sources.filter((s) => s.cited);
+  if (!cited.length) return '';
   const quotes = cited
     .map(
       (s) =>
@@ -115,8 +131,7 @@ function citationView(reply, idx) {
         safe(s.card) +
         ' · ' +
         safe(s.title) +
-        ', p. ' +
-        safe(s.page) +
+        (s.page == null ? '' : ', p. ' + safe(s.page)) +
         '</b><blockquote>' +
         safe(s.quote) +
         '</blockquote></div>',
@@ -133,11 +148,8 @@ function citationView(reply, idx) {
     icon('ChevronDown', 16) +
     '</summary>' +
     quotes +
-    '<h3>Retrieved passages</h3><p class="meta">Search scope · ' +
-    safe(reply.card || 'All four cards') +
-    '</p><table><thead><tr><th>#</th><th>Document</th><th>Score</th><th>Cited</th></tr></thead><tbody>' +
-    rows +
-    '</tbody></table></details>'
+    retrievalTable(reply) +
+    '</details>'
   );
 }
 function replyBody(reply, idx) {
@@ -145,8 +157,11 @@ function replyBody(reply, idx) {
     return (
       '<div role="status" class="row loadingAnswer">' +
       icon('Clock3', 16) +
-      'Searching the issuer documents…</div>'
+      (conversation[idx].example ? 'Opening saved example…' : 'Searching the issuer documents…') +
+      '</div>'
     );
+  if (reply.mode === 'notice')
+    return '<p class="declined">' + safe(reply.notice) + '</p>';
   if (reply.error)
     return (
       '<div role="alert" class="chatError"><b>Chat unavailable</b><p>' +
@@ -182,6 +197,7 @@ function historyHTML() {
         icon('Sparkles', 15) +
         ' ' +
         (scope < 0 ? 'All 4 cards' : cardNames[scope]) +
+        (reply?.mode === 'example' ? ' · Saved example · Dec 2026' : reply?.mode === 'live' ? ' · Live' : '') +
         '</b>' +
         replyBody(reply, idx) +
         '</div></article>',
@@ -202,6 +218,53 @@ function restoreChat() {
   if (log?.lastElementChild)
     log.scrollTop += log.lastElementChild.getBoundingClientRect().top - log.getBoundingClientRect().top;
 }
+function questionComposer() {
+  if (publicDemo && (!publicDemo.live || !publicDemo.remaining)) return '';
+  const limits = publicDemo ? 'maxlength="300" aria-describedby="privacyNote"' : 'maxlength="1800"';
+  return (
+    '<form id="composer"><textarea id="freeAsk" rows="2" ' + limits +
+    ' placeholder="Ask about rewards, fees or coverage…" aria-label="Ask a question about your cards">' +
+    safe(draft) +
+    '</textarea><button class="cta" id="send" type="submit" ' +
+    (!waiting && draft.trim() ? '' : 'disabled') +
+    '>Send</button></form>' +
+    (publicDemo
+      ? '<p class="meta demoFlag" id="privacyNote">Live questions go to external AI services. Leave out personal and account details.</p>'
+      : '')
+  );
+}
+function questionOptions() {
+  if (waiting)
+    return conversation.at(-1).example
+      ? ''
+      : '<p class="meta waitNote">Waiting for the card assistant. Provider limits may delay a reply.</p>';
+  const qs =
+    '<div class="suggestions">' +
+    suggestions()
+      .map((q, i) => act('question:' + i, safe(q), 'suggestion'))
+      .join('') +
+    '</div>';
+  const clear = act('clearChat', icon('RotateCcw', 15) + 'Clear chat');
+  if (publicDemo)
+    return (
+      '<div class="starterTitle meta chatActions cluster"><b>Saved examples</b>' +
+      (conversation.length ? clear : '') +
+      '</div>' +
+      qs
+    );
+  return conversation.length
+    ? '<div class="chatActions cluster"><details class="moreQs"><summary>Suggested questions</summary>' +
+        qs + '</details>' + clear + '</div>'
+    : '<div class="starterTitle meta">Try a question</div>' + qs;
+}
+function questionStatus() {
+  if (!publicDemo) return 'Answers from issuer terms, with page citations';
+  const { live, remaining } = publicDemo;
+  if (!live) return 'Choose a saved example from the December 2026 card terms.';
+  if (!remaining) return 'No live questions left this session. Saved examples are still available.';
+  return remaining + (remaining === 1 ? ' live question' : ' live questions') +
+    ' left this session · Unlimited saved examples';
+}
 function chatBody() {
   const scope = sel(
     'Ask about',
@@ -215,35 +278,17 @@ function chatBody() {
     selected,
     'scope',
   );
-  const qs =
-    '<div class="suggestions">' +
-    suggestions()
-      .map((q, i) => act('question:' + i, safe(q), 'suggestion'))
-      .join('') +
-    '</div>';
   return (
     '<div class="titlebar"><div><h2 class="row">' +
     icon('Sparkles', 22) +
-    'Ask my cards</h2><div class="meta demoFlag">Answers from issuer terms, with page citations</div></div>' +
+    'Ask my cards</h2><div class="meta demoFlag">' + questionStatus() + '</div></div>' +
     scope +
     '</div>' +
     '<div id="history" role="log" aria-label="Chat history" aria-live="polite" tabindex="0">' +
     historyHTML() +
     '</div>' +
-    '<form id="composer"><textarea id="freeAsk" rows="2" maxlength="1800" placeholder="Ask about rewards, fees or coverage…" aria-label="Ask a question about your cards">' +
-    safe(draft) +
-    '</textarea><button class="cta" id="send" type="submit" ' +
-    (!waiting && draft.trim() ? '' : 'disabled') +
-    '>Send</button></form>' +
-    (waiting
-      ? '<p class="meta waitNote">Waiting for the card assistant. Provider limits may delay a reply.</p>'
-      : conversation.length
-        ? '<div class="chatActions cluster"><details class="moreQs"><summary>Suggested questions</summary>' +
-          qs +
-          '</details>' +
-          act('clearChat', icon('RotateCcw', 15) + 'Clear chat') +
-          '</div>'
-        : '<div class="starterTitle meta">Try a question</div>' + qs) +
+    questionComposer() +
+    questionOptions() +
     (fromReview
       ? act('issue:0', 'Back to comparison', 'link returnLink')
       : selected >= 0

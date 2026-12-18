@@ -51,6 +51,7 @@ const mm = (i) => months[(i + 11) % 12],
   label = (i) => short(i) + ' ' + year(i);
 let cardNames, abbr, holders, last, tx, categories, issues, estimatesByCard;
 function startDashboard(demo) {
+  publicDemo = demo.publicDemo || null;
   cardNames = demo.cards.map((card) => card.name);
   abbr = demo.cards.map((card) => card.abbr);
   holders = demo.cards.map((card) => card.holder);
@@ -828,7 +829,7 @@ function xplore(o) {
 function openCard(i, from = false, focus = false) {
   selected = i;
   fromReview = from;
-  if (from) startQuestion(scopedQuestions[2][0]);
+  if (from) startQuestion(suggestions()[0]);
   go(3, focus ? '#qa' : '');
 }
 function info(which) {
@@ -886,7 +887,7 @@ document.addEventListener('click', (e) => {
       if (!waiting) {
         selected = n;
         fromReview = false;
-        startQuestion(scopedQuestions[n][0]);
+        startQuestion(suggestions()[0]);
         draw();
         spot('#qa');
       }

@@ -1,5 +1,7 @@
 # AI Finance Hub
 
+> **Portfolio preview** · Run `python -m streamlit run demo/streamlit_app.py` from the project root with the dashboard dependencies installed. Explore the four-card household and try saved answers in **My wallet** without credentials. [Local walkthrough and optional live settings](demo/README.md)
+
 **See where the household spent money, review charges worth a second look and check the fine print on the same four cards.**
 
 Mike and Sara spent **$6,765.39** in November. Their statement history shows two Netflix charges on different cards. Are both plans still needed? A second question comes up before a trip abroad. Which card charges a foreign transaction fee, and where does the issuer say so?
@@ -48,7 +50,7 @@ The [20-question test set](evals/golden_set.yaml) contains 17 answerable questio
 
 In [v5](evals/results/lab_summary.csv), searching each card separately with up to eight passages raised reference quote coverage from 73% to 77%. The share of fully supported answers fell to 59%. The app keeps v4. This small test set and an automated judge leave room for errors, so the interface shows the evidence. [Timing measurements](docs/ask-my-cards.md#timing-and-cost) came from a separate five-request run with different settings.
 
-## Run locally
+## Run the original course app locally
 
 Use Python 3.12 from the project root. For a fresh environment on macOS or Linux, run the following commands. The dashboard, filters and estimates work without API keys.
 
@@ -61,7 +63,7 @@ python -m streamlit run app/app.py
 
 Open [localhost:8501](http://localhost:8501). On Windows, activate with `.venv\Scripts\Activate.ps1`. The browser assets ship with the app. There is no frontend build step.
 
-### Enable live questions
+### Enable live questions for the local course app
 
 **Already configured for Week 2?** Keep the same environment, local files and Pinecone index. Run `python scripts/check_demo_setup.py --live` before launching. It checks local prerequisites offline. Try both questions above to confirm live access.
 

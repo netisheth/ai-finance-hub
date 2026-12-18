@@ -45,6 +45,11 @@ def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
         return {"id": token, "error": "Couldn't reach the card assistant. Check your local "
                                       "configuration, connection and provider limits before retrying."}
 
+    return display_reply(token, result)
+
+
+def display_reply(token: str, result: dict) -> dict:
+    """Expose only display-safe evidence, including in the optional public demo."""
     if result["refused"]:
         reason = REASONS.get(result["reason"], "The saved terms don’t support an answer.")
         # Do not send the rejected model draft back to the client.

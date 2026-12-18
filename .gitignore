@@ -3,7 +3,7 @@
 __pycache__/
 *.pyc
 
-# Streamlit local secrets (none are used, but never commit them)
+# Streamlit local secrets (never commit them)
 .streamlit/secrets.toml
 
 # macOS

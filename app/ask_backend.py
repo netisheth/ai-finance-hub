@@ -94,12 +94,12 @@ def _pipeline():
     return lab, llm
 
 
-def ask(question: str, card: str | None = None) -> dict:
+def ask(question: str, card: str | None = None, *, pipeline=None) -> dict:
     """One question through the pipeline. card=None lets the question pick (it names a card or not).
 
     Returns {answer, refused, reason, card, sources}; sources is every passage the model saw, numbered
     as in the answer, with its rerank score and whether the answer cites it."""
-    lab, llm = _pipeline()
+    lab, llm = _pipeline() if pipeline is None else pipeline
     card = card or lab.detect_card(question)
     results = lab.retrieve(question, K_ONE_CARD if card else K_ALL_CARDS, CANDIDATES, card, per_card=PER_CARD and card is None)
     row = lab.answer(question, results, llm, PROMPT, MIN_SCORE)
