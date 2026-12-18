@@ -4,7 +4,7 @@ import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -135,6 +135,37 @@ class Evaluations(unittest.TestCase):
         row, = ev.read_run(ev.run([self.example], judge=True))
         self.assertTrue(row["judge_error"])
         self.assertEqual((row["verdict"], row["outcome"]), ("Unrated", "answered"))
+
+    def test_report_separates_incomplete_judging_from_blocked_requests(self):
+        self.judge.invoke.side_effect = [
+            SimpleNamespace(content='{"claims":[]}'),
+            SimpleNamespace(content='{"score":5,"missing":[]}'),
+        ]
+        folder = ev.run([{**self.example, "id": "x12"}], judge=True)
+        saved = (folder / "results.jsonl").read_bytes()
+        with patch.object(sys, "argv", ["evaluate_cards.py", "--report", str(folder)]), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(ev.main(), 1)
+        self.assertIn("1 unrated, 0 blocked", out.getvalue())
+        self.assertIn("Correctness 5.00/5", out.getvalue())
+        self.assertIn("x12", err.getvalue())
+        self.assertIn("judge", err.getvalue().lower())
+        self.assertNotIn("blocked", err.getvalue().lower())
+        self.assertEqual((folder / "results.jsonl").read_bytes(), saved)
+        self.assertEqual(self.search.call_count, 1)
+        self.assertEqual(self.judge.invoke.call_count, 2)
+
+    def test_report_names_blocked_question_without_blame_on_judge(self):
+        self.search.side_effect = ConnectionError("private provider diagnostics")
+        folder = ev.run([{"id": "q01", "question": "What is covered?"}], judge=True)
+        with patch.object(sys, "argv", ["evaluate_cards.py", "--report", str(folder)]), \
+                redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(ev.main(), 1)
+        self.assertIn("q01", err.getvalue())
+        self.assertIn("blocked", err.getvalue().lower())
+        self.assertNotIn("judge", err.getvalue().lower())
+        self.assertNotIn("private", err.getvalue())
+        self.judge.invoke.assert_not_called()
 
     def test_wrong_card_cannot_pass_on_judge_or_human_grade(self):
         self.judge.invoke.side_effect = [

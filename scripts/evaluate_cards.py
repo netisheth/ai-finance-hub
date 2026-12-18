@@ -325,8 +325,15 @@ def main():
         print(f"Run folder: {folder}")
         if args.compare:
             print(json.dumps(compare(rows, read_run(args.compare)), indent=2, ensure_ascii=False))
-        if any(r["outcome"] == "error" or r.get("judge_error") for r in rows):
-            print("Some checks were blocked. See results.csv and check your local setup.", file=sys.stderr)
+        # Missing judge output can leave a valid answer with only a partial set of scores.
+        blocked = [r["id"] for r in rows if r["outcome"] == "error"]
+        judge_issues = [r["id"] for r in rows if r.get("judge_error")]
+        if blocked:
+            print(f"Requests blocked for {', '.join(blocked)}. See reason in results.csv.", file=sys.stderr)
+        if judge_issues:
+            print(f"Judge results missing or incomplete for {', '.join(judge_issues)}. "
+                  "Answers saved. See judge_error in results.csv.", file=sys.stderr)
+        if blocked or judge_issues:
             return 1
     except (ValueError, OSError, ImportError, KeyError) as exc:
         p.error(str(exc))
