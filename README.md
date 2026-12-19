@@ -1,85 +1,72 @@
 # AI Finance Hub
 
-> **Portfolio preview** · Run `python -m streamlit run demo/streamlit_app.py` from the project root with the dashboard dependencies installed. Explore the four-card household and try saved answers in **My wallet** without credentials. [Local walkthrough and optional live settings](demo/README.md)
+Mike and Sara spent **$6,765.39** across four cards in November. Their subscription spending more than doubled. Two Netflix charges stand out. Did either one cause the increase?
 
-**See where the household spent money, review charges worth a second look and check the fine print on the same four cards.**
+**AI Finance Hub** lets a household investigate spending and check the terms of the same cards. Explore shows the transactions behind each total. Ask My Cards looks up fees and benefits in issuer documents and cites the relevant pages.
 
-Mike and Sara spent **$6,765.39** in November. Their statement history shows two Netflix charges on different cards. Are both plans still needed? A second question comes up before a trip abroad. Which card charges a foreign transaction fee, and where does the issuer say so?
+[Try the app](#run-locally) · [Follow the household](docs/user-journey.md) · [See worked examples](docs/examples.md) · [Demo script](docs/demo.md) · [Review the evaluations](docs/evaluation-review.md)
 
-[![November overview for Mike and Sara with a monthly spending trend, four cards, review items and category totals](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
+[![November overview for Mike and Sara with spending, four cards, items to review and categories](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
 
-[Walkthrough](docs/demo.md) · [Architecture](docs/architecture.md) · [RAG experiments](docs/ask-my-cards.md) · [Test results](evals/results/lab_report.md) · [Screenshots](docs/images/four-cards/)
+## Start with the charges
 
-## Walk through the household
+| In the app | What to try |
+| --- | --- |
+| [Overview](docs/images/four-cards/overview.png) | Open **Two Netflix charges** under **Worth reviewing**. |
+| [Opportunities](docs/images/four-cards/opportunities.png) | Choose **View 2 charges**. The $215.88 annual estimate assumes the smaller $17.99 plan could stop. Both subscriptions may be intentional. |
+| [Explore](docs/images/four-cards/subscriptions.png) | Select **Explore all subscriptions**. November rose from $131.91 to $270.91. Netflix stayed at $42.98. A $139 Amazon Prime charge explains the increase. |
+| [My wallet](docs/images/four-cards/wallet.png) | Compare the four cards and ask about a fee. Select a citation to check the card, document, page and excerpt. |
 
-| Screen | Try it | Phone |
-| --- | --- | --- |
-| [Overview](docs/images/four-cards/overview.png) | Compare November with October. Select a category to see its charges. | [View](docs/images/four-cards/phone-overview.png) |
-| [Explore](docs/images/four-cards/explore.png) | Search for Netflix, then open a transaction to check the card and cardholder. | |
-| [Opportunities](docs/images/four-cards/opportunities.png) | Inspect the 24 purchases behind the estimate for kids’ expenses. | |
-| [My wallet](docs/images/four-cards/wallet.png) | Check annual rewards after fees. Type a question about a benefit and follow its citations. | [View](docs/images/four-cards/phone-wallet.png) |
+The [sample household](data/sample/four_cards/) contains 2,003 synthetic transactions over 24 months. Spending and estimated rewards use fixed rules. Annual estimates cover December 2025 through November 2026 even when the selected month changes. The app has no bank connection.
 
-The [synthetic household](data/sample/four_cards/) has 2,003 transactions over 24 months. Spending, recurring charges and rewards use explicit rules. For example, the same $24,094 of kids’ purchases at 1% and 2% produces an **estimated $240.94 difference**. That assumes eligible purchases, points worth 1¢ and full payment of the Citi balance. The comparison covers December 2025 through November 2026. Changing the dashboard month keeps that annual period fixed.
+[Page guide](docs/pages.md) · [Mobile screenshots](docs/images/four-cards/README.md) · [More starting points](docs/overview.md)
 
 ## Ask My Cards
 
-My wallet accepts free-text questions about Chase Sapphire Preferred, Amex Gold, Citi Double Cash and Discover it. With **All 4 cards** selected, a question that names one product can narrow the search automatically. A selected card explicitly scopes the search.
+Start on **All 4 cards**. The question **“Which card has no foreign transaction fee?”** left all four products eligible. In the saved run, the answer cited Amex Gold and Citi Double Cash. The retrieved passages left Chase and Discover unresolved. Selecting `[5]` opened the Citi agreement on page 5.
 
-- **“Which card has no foreign transaction fee?”** Open **View sources** to compare the cited excerpts with the full list of retrieved passages.
-- **“What trip delay coverage does the Citi Double Cash have?”** In the saved run, the best Citi passage scored 0.41 against a 0.45 cutoff. The assistant declined to answer. Missing evidence does not establish that a benefit is absent.
+[![Saved fee answer replayed in the four-card wallet with two cards cited and four source passages](docs/images/four-cards/wallet-fee.png)](docs/ask-my-cards.md#try-two-questions)
 
-[![Ask My Cards in the wallet, alongside annual reward estimates and fees](docs/images/four-cards/wallet.png)](docs/images/four-cards/wallet.png)
+Now ask **“What trip delay coverage does the Citi Double Cash have?”** Naming Citi narrows both searches. The best match in the saved run scored 0.406, below the 0.45 cutoff. The app stopped before generation and suggested checking with the issuer.
 
-The [Streamlit component](app/client/) sends a question and optional product selection to the [Python adapter](app/ask_ui.py). The [v4 pipeline](app/ask_backend.py) searches nine issuer documents using BM25 and Pinecone, merges the results and reranks up to 20 candidates with Voyage. It takes five passages into the evidence check. The answer must use valid citation numbers. Users can inspect the document, page, quoted text and search scores.
+Each question stands alone. A selected card takes priority over automatic detection. The assistant receives no transaction rows or earlier chat turns. Keep personal information out of the question box because live questions use external services.
 
-The model receives no automatically attached transactions or chat history. Treat each question as independent. Questions and evidence use external services, so keep personal details out of the input. This demo uses synthetic data and has no bank connections.
+[How a question becomes a citation](docs/architecture.md#what-happens-when-someone-asks-a-question) · [One question across four cards](docs/ask-my-cards.md#one-question-four-card-selections) · [Inspect a local trace](docs/ask-my-cards.md#trace-a-question-locally)
 
-[![Application architecture separating household calculations from issuer-document search](docs/images/finance-hub-architecture.png)](docs/architecture.md)
+## What the tests found
 
-## What the evaluation found
+The live app uses **v4**. In the [original experiments](evals/results/lab_report.md), v5 found more reference phrases but reduced the share of fully supported answers from 88% to 59%.
 
-The [20-question test set](evals/golden_set.yaml) contains 17 answerable questions and three that require a refusal. These are the **saved v4 results** for the original issuer snapshot. The redesigned interface uses that same retrieval and answer code.
+| December 18, 2026 | Passed / graded | Reference phrases in top five | Claims supported | Fully supported answers | Correct refusals |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original 20, rerun | 13/20 | 32/44 | 98.3% | 14/17 | 3/3 |
+| 24 additional scenarios | 17/23 | 25/26 | 91.5% | 12/17 | 6/6 |
 
-| Check | Result |
-| --- | ---: |
-| At least one reference quote in the top five | 16/17 |
-| Individual claims supported, according to a separate model judge | 97% |
-| Answers with every claim supported | 15/17 (88%) |
-| Unsupported questions declined | 3/3 |
-| Answerable questions declined | 0/17 |
+One additional answer lacked a usable claim grade. A correct refusal counts as a pass. An answer needs every claim supported and a correctness score of at least 4/5. In one comparison, reranking left the model with five passages from only one of the two requested cards.
 
-In [v5](evals/results/lab_summary.csv), searching each card separately with up to eight passages raised reference quote coverage from 73% to 77%. The share of fully supported answers fell to 59%. The app keeps v4. This small test set and an automated judge leave room for errors, so the interface shows the evidence. [Timing measurements](docs/ask-my-cards.md#timing-and-cost) came from a separate five-request run with different settings.
+[All 44 results](evals/results/dec18-v4.csv) · [How to read the scores](evals/) · [Failures and next experiments](docs/evaluation-review.md)
 
-## Run the original course app locally
+## Run locally
 
-Use Python 3.12 from the project root. For a fresh environment on macOS or Linux, run the following commands. The dashboard, filters and estimates work without API keys.
+Use Python 3.12. On macOS or Linux, start from a new checkout with the commands below. A fresh dashboard works without API keys. If you already have the repository, start in its root and reuse your existing environment.
 
 ```bash
+git clone https://github.com/netisheth/ai-finance-hub.git
+cd ai-finance-hub
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r app/requirements.txt
 python -m streamlit run app/app.py
 ```
 
-Open [localhost:8501](http://localhost:8501). On Windows, activate with `.venv\Scripts\Activate.ps1`. The browser assets ship with the app. There is no frontend build step.
+Open [localhost:8501](http://localhost:8501). On Windows, activate the environment with `.venv\Scripts\Activate.ps1`.
 
-### Enable live questions for the local course app
+### Enable live questions
 
-**Already configured for Week 2?** Keep the same environment, local files and Pinecone index. Run `python scripts/check_demo_setup.py --live` before launching. It checks local prerequisites offline. Try both questions above to confirm live access.
+If already configured, keep the current files, keys and index. Run `python scripts/check_demo_setup.py --live` to check local prerequisites. Try one live question to verify service access.
 
-For a new installation, install `notebooks/requirements.txt` in the same environment. Supply `VOYAGE_API_KEY`, `PINECONE_API_KEY` and `OPENROUTER_API_KEY` via a local `.env` or environment variables. Use [.env.example](.env.example) as a template. Keep keys and issuer documents out of Git.
+For a fresh setup, install the [notebook dependencies](notebooks/requirements.txt), supply the three keys in a local `.env` using [.env.example](.env.example), and place the [nine issuer files](app/issuer_files.py) in `data/corpus/raw/`. The [manifest](data/corpus/sources.yaml) lists the sources. Some came from a cardholder account, so a public checkout cannot reproduce the exact corpus on its own.
 
-Place the [nine expected files](app/issuer_files.py) in `data/corpus/raw/`. The [manifest](data/corpus/sources.yaml) lists issuer sources and additional optional documents. For a fresh index, follow [notebook steps 1–4](notebooks/README.md) with the same snapshot. Step 4 replaces the `learn` namespace in `ask-my-cards`. Skip it if the existing index matches. Missing setup produces a configuration message when asking a question.
+Follow [notebook steps 1–4](notebooks/README.md) only when preparing a new index. **Step 4 replaces the contents of the `learn` namespace in `ask-my-cards`.** Skip it if the existing index matches. [Step 8](notebooks/learn/step8_evaluate.ipynb) reviews saved runs offline.
 
-## Verify the build
-
-```bash
-python scripts/generate_four_cards.py --check
-python tests/validate_four_cards.py
-python tests/validate_ask_ui.py
-node tests/validate_opportunities.js
-```
-
-The wallet tests use simulated provider calls. Node.js is only needed for the JavaScript checks. See the [test guide](docs/testing.md) for the browser walkthrough, live checks and screenshot commands.
-
-The [original dashboard](app/classic.py) and households H1–H3 remain available with `python -m streamlit run app/classic.py`. The [decision log](docs/decisions/README.md) explains the four-card consolidation. The [seven notebooks](notebooks/README.md) document how the RAG pipeline was built and evaluated.
+[Testing and screenshots](docs/testing.md) · [Architecture](docs/architecture.md) · [Design decisions](docs/decisions/README.md) · [Limits and next steps](docs/roadmap.md)

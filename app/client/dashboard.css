@@ -444,11 +444,50 @@
   font-size: 0.968rem;
 }
 .reply .source {
-  margin-top: 12px;
-  padding: 12px 14px;
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
 }
-.ref {
-  margin-top: 12px;
+.reply .source summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.responseScope,
+.sourceToggle {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.citedCards {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: #526970;
+}
+.citedCards b {
+  color: var(--ink);
+}
+.sourceToggle {
+  border: 1px solid #cbe1de;
+  border-radius: 10px;
+  background: #fbfefd;
+  padding: 7px 11px;
+  min-height: 38px;
+}
+.source summary:hover .sourceToggle,
+.source[open] .sourceToggle {
+  background: var(--light);
+}
+.source .ref {
+  margin: 12px 6px 6px;
+  padding: 8px;
+  scroll-margin: 6px;
+  border-radius: 6px;
+  background: #f5f8f8;
 }
 .ref blockquote {
   margin: 7px 0 0;
@@ -736,12 +775,13 @@
   .reply p {
     font-size: 0.93rem;
   }
-  .reply .source {
-    padding: 11px;
+  .reply .source,
+  .responseScope,
+  .sourceToggle {
     font-size: 0.838rem;
   }
-  .reply .source summary {
-    gap: 7px;
+  .sourceToggle {
+    min-height: 44px;
   }
   .rewardRow .row {
     gap: 8px;
@@ -844,6 +884,7 @@
   font-size: 0.88rem;
 }
 .responseCopy {
+  text-wrap: pretty;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -864,6 +905,10 @@
   margin-top: 9px;
   border-radius: 13px;
 }
+.declined {
+  border-left: 3px solid #a4c8c1;
+  border-radius: 0 10px 10px 0;
+}
 .chatError {
   background: #fff6e7;
   color: #614221;
@@ -871,63 +916,199 @@
 .chatError .link {
   margin-top: 8px;
 }
-.source table {
-  margin-top: 10px;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.835rem;
-}
-.source td,
-.source th {
-  border-bottom: 1px solid #d6e2e0;
-  text-align: left;
-  padding: 8px 7px;
-  vertical-align: top;
-}
-.source td small {
-  display: block;
-  font-size: 0.795rem;
-}
-.source h3 {
-  margin-top: 22px;
-  font-size: 1rem;
-}
 .source .ref:focus {
   outline: 2px solid #82cfc1;
   outline-offset: 3px;
-  border-radius: 4px;
-}
-.source .ref {
-  scroll-margin: 6px;
-}
-.reply .source .meta {
-  font-size: 0.82rem;
-}
-@media (max-width: 570px) {
-  .source td,
-  .source th {
-    font-size: 0.76rem;
-    padding: 7px 3px;
-  }
-  .source td small {
-    font-size: 0.72rem;
-  }
-  .source td:first-child,
-  .source th:first-child {
-    width: 17px;
-  }
-  .source td:nth-child(3),
-  .source th:nth-child(3) {
-    width: 48px;
-  }
-  .source td:last-child,
-  .source th:last-child {
-    width: 35px;
-  }
 }
 
 .benefitNote {
   margin: 6px 0 12px;
   font-size: 0.875rem;
   line-height: 1.5;
+}
+/* Explore adapts the existing comparison panels to one selected category. */
+.filters select[data-change="category"]:has(option:checked:not([value=""])) {
+  background: #e9f7f4;
+  border-color: #87bfb5;
+  color: #046557;
+  font-weight: 700;
+}
+.categoryDetail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  scroll-margin: 12px;
+}
+.categoryDetail section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.categoryDetail .spread,
+.categoryDetail .titlebar,
+.categoryDetail .row,
+.chargeEvidence .spread {
+  flex-wrap: wrap;
+}
+.categoryDetail .titlebar h2 {
+  font-size: 1.08rem;
+}
+.categoryDetail .monthValue {
+  line-height: 1.18;
+  margin: 2px 0 5px;
+}
+.categoryDetail .changeBadge {
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #ecf7f3;
+  color: #087467;
+  white-space: nowrap;
+}
+.categoryDetail .increase {
+  background: #fff5e4;
+  color: #914f0e;
+}
+.categoryDetail .historyPlot {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  padding-top: 6px;
+}
+.categoryDetail .monthBars {
+  flex: 1 0 123px;
+  height: auto;
+}
+/* Grow the plot, not its top margin. Very long merchant lists can then
+   scroll past the chart without making one bar taller than the screen. */
+@media (min-width: 881px) {
+  .categoryDetail > section:first-child {
+    position: sticky;
+    top: 12px;
+    max-height: clamp(27rem, 90dvh, 45rem);
+  }
+}
+.categoryDetail .segment button {
+  padding: 7px 11px;
+}
+.categoryDetail .rankList {
+  margin: 0;
+  gap: 4px;
+}
+.categoryDetail .rankRow {
+  grid-template-columns: minmax(127px, 30%) 1fr auto;
+  width: 100%;
+  padding: 4px 0;
+  min-height: 53px;
+}
+.categoryDetail .rankLabel {
+  font-weight: 700;
+}
+.categoryDetail .rankRow .right small,
+.chargeEvidence > .spread small {
+  display: block;
+  margin-top: 3px;
+}
+.categoryDetail .rankRow:not(:last-child) {
+  border-bottom: 1px solid #eff2f3;
+}
+.categoryDetail .initial {
+  background: #d9efe9;
+  color: #185d55;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.categoryDetail [data-act="filterMember:Sara"] .initial {
+  background: #fae6cc;
+  color: #915321;
+}
+.categoryDetail summary {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--green);
+  padding: 8px 0;
+  cursor: pointer;
+}
+.categoryDetail details[open] .expandMore,
+.categoryDetail details:not([open]) .expandLess {
+  display: none;
+}
+.categoryDetail .note {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.87rem;
+  border-top: 1px solid #e4ecea;
+  padding-top: 12px;
+  color: #526970;
+}
+.categoryDetail .note b {
+  color: var(--green);
+}
+.categoryDetail .note svg {
+  margin-top: 2px;
+}
+.chargeEvidence {
+  margin-top: 26px;
+}
+.chargeEvidence h1,
+.chargeEvidence > .spread .right b {
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 1080px) {
+  .categoryDetail .rankRow {
+    grid-template-columns: 40% 1fr auto;
+    gap: 8px;
+  }
+  .categoryDetail .segment button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 880px) {
+  .categoryDetail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 570px) {
+  .categoryDetail section {
+    gap: 13px;
+    padding: 17px;
+  }
+  .categoryDetail .titlebar {
+    gap: 7px;
+  }
+  .categoryDetail .titlebar h2 {
+    font-size: 0.97rem;
+  }
+  .categoryDetail .monthBars {
+    flex-basis: 97px;
+  }
+  .categoryDetail .historyPlot {
+    padding-top: 0;
+  }
+  .categoryDetail .small,
+  .categoryDetail .note,
+  .categoryDetail .rankRow small {
+    font-size: 0.8rem;
+  }
+  .categoryDetail .rankRow {
+    gap: 7px;
+    min-height: 49px;
+  }
+  .chargeEvidence h1 {
+    font-size: 1.5rem;
+  }
+  .chargeEvidence > .spread .right {
+    text-align: left;
+  }
+}
+@media (max-width: 350px) {
+  .categoryDetail .column:nth-last-child(2):not(.highlight) .colName {
+    visibility: hidden;
+  }
 }

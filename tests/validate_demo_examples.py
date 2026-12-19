@@ -23,7 +23,8 @@ class SavedExamples(unittest.TestCase):
                     reply = lookup(question, scope)
                     self.assertIsNotNone(reply)
                     if "refusal" in reply:
-                        self.assertEqual(set(reply), {"refusal", "reason"})
+                        self.assertEqual(set(reply), {"refusal", "reason", "card"})
+                        self.assertEqual(reply["card"], cards[scope] if scope >= 0 else "Citi Double Cash")
                         self.assertEqual(reply["refusal"], "Not in the documents.")
                         self.assertTrue(reply["reason"])
                         continue

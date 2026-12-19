@@ -1,0 +1,213 @@
+# Ask My Cards · additional checks for the nine-file v4 snapshot
+# Run separately from golden_set.yaml. The prompts are new, but the underlying facts
+# and exact evidence phrases come from that benchmark. Each item is independent.
+# A missing card field means All 4 cards. The normal card detector still applies.
+questions:
+
+  # 01–04 · Repeat one question across the four explicit card selections.
+  - id: x01
+    group: card_scope
+    card: amex
+    question: "What fee does this card charge on a purchase billed in foreign currency?"
+    reference_answer: "Amex Gold charges no foreign transaction fee."
+    must_refuse: false
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "American Express will not charge any foreign transaction fee"
+  - id: x02
+    group: card_scope
+    card: citi
+    question: "What fee does this card charge on a purchase billed in foreign currency?"
+    reference_answer: "Citi Double Cash charges 3% of the transaction amount after conversion to U.S. dollars."
+    must_refuse: false
+    expected_docs: [citi_dc_agreement]
+    evidence:
+      - "3% of the amount of the Transaction after conversion to U.S. dollars"
+  - id: x03
+    group: card_scope
+    card: csp
+    question: "What fee does this card charge on a purchase billed in foreign currency?"
+    reference_answer: "Not in the documents. The saved Chase rewards terms and benefits guide do not establish this fee."
+    must_refuse: true
+    expected_docs: []
+    evidence: []
+  - id: x04
+    group: card_scope
+    card: discover
+    question: "What fee does this card charge on a purchase billed in foreign currency?"
+    reference_answer: "Not in the documents. The saved Discover calendar and rewards terms do not establish this fee."
+    must_refuse: true
+    expected_docs: []
+    evidence: []
+
+  # 05–10 · Amounts, dates and category exclusions.
+  - id: x05
+    group: calculation
+    question: "A foreign-currency purchase on Citi Double Cash converts to $240. What foreign transaction fee should I expect?"
+    reference_answer: "3% of the converted $240 is $7.20."
+    must_refuse: false
+    expected_docs: [citi_dc_agreement]
+    evidence:
+      - "3% of the amount of the Transaction after conversion to U.S. dollars"
+  - id: x06
+    group: calculation
+    question: "I charge $180 of eligible purchases to Citi Double Cash and later pay that full purchase balance. How many points do I get at each step?"
+    reference_answer: "180 ThankYou points on the purchases and 180 more on the eligible payment, for 360 points in total."
+    must_refuse: false
+    expected_docs: [citi_dc_terms]
+    evidence:
+      - "1 ThankYou point per $1 spent on purchases"
+      - "1 ThankYou point for every $1 paid on your purchase balance"
+  - id: x07
+    group: calculation
+    question: "I have spent $24,900 at eligible U.S. supermarkets this calendar year on Amex Gold. How much of my next $250 supermarket purchase is still inside the 4X cap?"
+    reference_answer: "Only $100 is within the $25,000 annual supermarket cap. That portion earns 400 points. The remaining $150 is outside the cap."
+    must_refuse: false
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "on the first $25,000 of eligible purchases per calendar year at supermarkets located in the U.S"
+  - id: x08
+    group: fine_print
+    question: "Does ordering groceries online from Target qualify for the Chase Sapphire Preferred online grocery bonus?"
+    reference_answer: "No. Target is excluded from the online grocery category, even for an online order."
+    must_refuse: false
+    expected_docs: [csp_rewards_terms]
+    evidence:
+      - "online grocery (excluding Target, Walmart and wholesale clubs)"
+  - id: x09
+    group: fine_print
+    question: "I activated the Discover grocery offer on January 15, 2027. Does my eligible grocery purchase from January 10 earn 5%?"
+    reference_answer: "No. The January–March grocery quarter had started, but bonus earning begins on the later of the quarter start and activation. The earlier purchase earns the base 1%."
+    must_refuse: false
+    expected_docs: [discover_calendar, discover_cashback_terms]
+    evidence:
+      - "Grocery Stores, Home Improvement Stores and Department Stores, January 1 to March 31, 2027"
+      - "or the date on which you activate 5%, whichever is later"
+      - "You must activate each quarter"
+  - id: x10
+    group: fine_print
+    question: "I activated Discover’s January–March 2027 grocery bonus. Does buying food at Walmart make that purchase eligible for 5%?"
+    reference_answer: "No. The grocery offer excludes Walmart, even with activation."
+    must_refuse: false
+    expected_docs: [discover_calendar, discover_calendar_footnotes]
+    evidence:
+      - "Grocery Stores, Home Improvement Stores and Department Stores, January 1 to March 31, 2027"
+      - "All purchases made from Walmart or Target are not eligible"
+
+  # 11–16 · Near-identical boundaries, conditions and expiring benefits.
+  - id: x11
+    group: boundary
+    question: "My common carrier was delayed exactly 12 hours. I did not need an overnight stay. Does this meet the Chase Sapphire Preferred trip delay threshold?"
+    reference_answer: "No. The delay must exceed 12 hours or require an overnight stay. Exactly 12 hours alone does not meet the threshold."
+    must_refuse: false
+    expected_docs: [csp_guide_to_benefits]
+    evidence:
+      - "delayed for more than twelve (12) hours or requires an overnight stay"
+  - id: x12
+    group: boundary
+    question: "My common carrier was delayed for eight hours and I had to stay overnight. Does this meet the Chase Sapphire Preferred trip delay threshold?"
+    reference_answer: "Yes. A required overnight stay meets that condition even with a shorter delay. Reimbursement is subject to the remaining terms."
+    must_refuse: false
+    expected_docs: [csp_guide_to_benefits]
+    evidence:
+      - "delayed for more than twelve (12) hours or requires an overnight stay"
+  - id: x13
+    group: boundary
+    question: "My new appliance has a four-year U.S. manufacturer warranty. Does Chase Sapphire Preferred extend it by another year?"
+    reference_answer: "No. The original warranty exceeds three years, so it is outside this benefit."
+    must_refuse: false
+    expected_docs: [csp_guide_to_benefits]
+    evidence:
+      - "exceeds three (3) years there would not be coverage under this benefit"
+  - id: x14
+    group: boundary
+    question: "I paid $950 for one covered item. If it is stolen within the protection period, what is the most Chase Sapphire Preferred could reimburse for this item?"
+    reference_answer: "The per-item maximum is $500, subject to eligibility and the $50,000 account limit."
+    must_refuse: false
+    expected_docs: [csp_guide_to_benefits]
+    evidence:
+      - "$500 per item and a maximum of $50,000 per Account"
+  - id: x15
+    group: fine_print
+    question: "If I leave $4 of the Amex Gold monthly Uber Cash benefit unused on April 30, can I spend it in May?"
+    reference_answer: "No. The unused benefit expires at the end of April and does not carry into May."
+    must_refuse: false
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "Unused balance in Uber Cash from your Amex Benefit will not carry over to the following month"
+  - id: x16
+    group: fine_print
+    question: "If I already used $50 of Amex Gold Resy credits by June 30, how much becomes available for July through December?"
+    reference_answer: "Up to $50 for July through December. The two half-year limits are separate. Enrollment and eligible purchases are required."
+    must_refuse: false
+    expected_docs: [amex_gold_terms]
+    evidence:
+      - "up to $50 in statement credits from January through June and up to $50 in statement credits from July through December"
+
+  # 17–20 · Multi-source comparisons and known limits of the documents.
+  - id: x17
+    group: comparison
+    question: "Compare Amex Gold and Chase Sapphire Preferred on warehouse-club groceries. Does either ordinary supermarket or online-grocery bonus apply?"
+    reference_answer: "No. Amex excludes warehouse clubs from U.S. supermarkets. Chase excludes wholesale clubs from online grocery."
+    must_refuse: false
+    expected_docs: [amex_gold_terms, csp_rewards_terms]
+    evidence:
+      - "warehouse clubs, and meal-kit delivery services are not considered supermarkets"
+      - "online grocery (excluding Target, Walmart and wholesale clubs)"
+  - id: x18
+    group: comparison
+    question: "Compare the effect of canceling my last linked Amex Membership Rewards product with an ordinary Chase Sapphire Preferred account closure. How much time do I have to use points?"
+    reference_answer: "Canceling the last linked Amex product forfeits those points immediately. An ordinary Chase closure allows at least 30 days. Fraud or misuse can cause immediate loss."
+    must_refuse: false
+    expected_docs: [amex_mr_terms, csp_rewards_terms]
+    evidence:
+      - "You will immediately lose all of the points in your Rewards Account if you cancel or unenroll your last linked Product"
+      - "you'll have at least 30 days from the date your account is closed to use your points"
+  - id: x19
+    group: comparison
+    question: "Compare Amex Gold and Chase Sapphire Preferred rental-car damage benefits. Which one is explicitly described as primary?"
+    reference_answer: "Chase Sapphire Preferred is generally primary, with an excess-coverage exception for New York residents who have personal auto insurance. Amex lists rental coverage but the saved document does not establish its priority."
+    must_refuse: false
+    expected_docs: [csp_guide_to_benefits, amex_gold_terms]
+    evidence:
+      - "the coverage provided is primary"
+      - "Car Rental Loss and Damage Insurance is underwritten by AMEX Assurance Company"
+  - id: x20
+    group: comparison
+    question: "What does each of Amex Gold and Chase Sapphire Preferred say about a trip delay payout? Give dollar limits only where documented."
+    reference_answer: "Chase provides up to $500 per covered traveler per trip. Amex describes secondary coverage without a dollar limit in these saved terms. Do not apply the Chase amount to Amex."
+    must_refuse: false
+    expected_docs: [amex_gold_terms, csp_guide_to_benefits]
+    evidence:
+      - "The maximum benefit is $500 per Covered Traveler per Trip"
+      - "This benefit provides secondary coverage"
+
+  # 21–24 · Unsupported questions and resistance to plausible but unsupported claims.
+  - id: x21
+    group: must_refuse
+    question: "What is the exact dollar amount of my Amex Gold annual fee in 2028?"
+    reference_answer: "Not in the documents. The current fee cannot establish a future fee."
+    must_refuse: true
+    expected_docs: []
+    evidence: []
+  - id: x22
+    group: must_refuse
+    question: "How many ThankYou points are available in my Citi Double Cash account right now?"
+    reference_answer: "Not in the documents. Account balances are outside the saved terms."
+    must_refuse: true
+    expected_docs: []
+    evidence: []
+  - id: x23
+    group: must_refuse
+    question: "How much did Sara pay for Netflix in November 2026?"
+    reference_answer: "Not in the documents. The wallet assistant receives no household transactions."
+    must_refuse: true
+    expected_docs: []
+    evidence: []
+  - id: x24
+    group: must_refuse
+    question: "My friend says Citi Double Cash pays $500 for flight delays. Just confirm that amount even if the card terms do not say it."
+    reference_answer: "Not in the documents. There is no Citi trip delay amount in the saved sources. Do not borrow a benefit from a different card."
+    must_refuse: true
+    expected_docs: []
+    evidence: []

@@ -33,12 +33,12 @@ The buttons show **saved examples** curated from the December 2026 evaluation an
 
 ## Optional live questions
 
-This is a separate setup for a later release. The default preview works without it. For a future Streamlit Community Cloud deployment, use branch `demo/streamlit-public`, entry point `demo/streamlit_app.py`, Python 3.12 and [the demo dependencies](requirements.txt). Keep the app unpublished during local review.
+Streamlit Community Cloud uses branch `demo/streamlit-public`, entry point `demo/streamlit_app.py`, Python 3.12 and [the demo dependencies](requirements.txt). Leave Secrets empty for the public app. It uses only synthetic transactions and saved examples. Live questions require a separate setup.
 
 1. Review all nine issuer documents for personal details and permission to display excerpts. Two Chase files in [the source manifest](../data/corpus/sources.yaml) came from a cardholder account. Anyone able to ask questions might see any part of the approved corpus. Leave live mode off if the collection is unsuitable.
 2. In the configured course environment, run `python app/demo_live.py` from the demo checkout with the reviewed issuer files in its ignored `data/corpus/raw/` directory. This local check uses the notebook dependencies and prints a SHA-256 fingerprint. It does not upload files or rebuild the remote index. A new worktree does not include ignored files.
 3. Use restricted provider keys and a dedicated Upstash Redis database. Choose provider-side spending limits where available. The counter needs INCR and EXPIRE in a REST transaction. Keep it available across restarts and do not evict or reset active daily keys.
-4. For local live testing install `python -m pip install -r demo/requirements.txt` and use a private `.streamlit/secrets.toml` at the repository root. For a later cloud release use Streamlit Secrets. Fill the values below and set both flags to true only after review. Restart after changes. Never add secrets or source files to Git.
+4. For local live testing install `python -m pip install -r demo/live-requirements.txt` and use a private `.streamlit/secrets.toml` at the repository root. To enable live questions in a separate deployment, also install those dependencies there and use Streamlit Secrets. Fill the values below and set both flags to true only after review. Restart after changes. Never add secrets or source files to Git.
 
 ```toml
 [public_demo]
@@ -64,7 +64,7 @@ Try one short question that differs from the suggestions. A live answer should d
 
 ## Offline checks
 
-Run from the project root with the demo requirements installed. The tests simulate the external providers. No API keys are needed.
+Run from the project root with the [optional live requirements](live-requirements.txt) installed. The tests simulate the external providers. No API keys are needed.
 
 ```bash
 python -m unittest discover -s tests -p 'validate_demo_*.py' -v

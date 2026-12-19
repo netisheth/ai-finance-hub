@@ -87,37 +87,23 @@ function sendMessage(text) {
   repaintChat();
   spot('#qa');
 }
-function retrievalTable(reply) {
-  if (reply.mode === 'example') return '';
-  const rows = reply.sources
-    .map(
-      (s) =>
-        '<tr><td>' +
-        Number(s.n) +
-        '</td><td>' +
-        safe(s.card) +
-        '<small>' +
-        safe(s.title) +
-        ' · p. ' +
-        safe(s.page) +
-        '</small></td><td>' +
-        Number(s.score).toFixed(2) +
-        '</td><td>' +
-        (s.cited ? 'Yes' : 'No') +
-        '</td></tr>',
-    )
-    .join('');
+function searchScope(card) {
+  // Use the backend's effective filter for this turn, including automatic card detection.
   return (
-    '<h3>Retrieved passages</h3><p class="meta">Search scope · ' +
-    safe(reply.card || 'All four cards') +
-    '</p><table><thead><tr><th>#</th><th>Document</th><th>Score</th><th>Cited</th></tr></thead><tbody>' +
-    rows +
-    '</tbody></table>'
+    '<span class="responseScope">' +
+    icon('Sparkles', 15) +
+    '<span>Search scope · ' +
+    safe(card || 'All 4 cards') +
+    '</span></span>'
   );
 }
 function citationView(reply, idx) {
   const cited = reply.sources.filter((s) => s.cited);
-  if (!cited.length) return '';
+  const cards = [...new Set(cited.map((s) => s.card))];
+  const names = new Intl.ListFormat('en')
+    .formatToParts(cards)
+    .map(({ type, value }) => (type === 'element' ? '<b>' + safe(value) + '</b>' : safe(value)))
+    .join('');
   const quotes = cited
     .map(
       (s) =>
@@ -140,15 +126,18 @@ function citationView(reply, idx) {
   return (
     '<details class="source" id="source-' +
     idx +
-    '"><summary>' +
+    '"><summary><span>' +
+    searchScope(reply.card) +
+    '<span class="citedCards">Cited ' +
+    names +
+    '</span></span><span class="sourceToggle">' +
     icon('BookOpen', 16) +
-    '<span>View sources</span><small>' +
+    'View sources (' +
     cited.length +
-    ' cited</small>' +
+    ')' +
     icon('ChevronDown', 16) +
-    '</summary>' +
+    '</span></summary>' +
     quotes +
-    retrievalTable(reply) +
     '</details>'
   );
 }
@@ -172,6 +161,7 @@ function replyBody(reply, idx) {
     );
   if (reply.refusal)
     return (
+      searchScope(reply.card) +
       '<div class="declined"><b>' + safe(reply.refusal) + '</b><p>' + safe(reply.reason) + '</p></div>'
     );
   // Escape all model output and issuer text before inserting our citation buttons.
@@ -185,20 +175,17 @@ function replyBody(reply, idx) {
       ),
     )
     .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-  return '<p class="responseCopy">' + text + '</p>' + citationView(reply, idx);
+  return citationView(reply, idx) + '<p class="responseCopy">' + text + '</p>';
 }
 function historyHTML() {
   return conversation
     .map(
-      ({ text, scope, reply }, idx) =>
+      ({ text, reply }, idx) =>
         '<article class="exchange"><div class="userText">' +
         safe(text) +
-        '</div><div class="reply"><b class="meta row">' +
-        icon('Sparkles', 15) +
-        ' ' +
-        (scope < 0 ? 'All 4 cards' : cardNames[scope]) +
-        (reply?.mode === 'example' ? ' · Saved example · Dec 2026' : reply?.mode === 'live' ? ' · Live' : '') +
-        '</b>' +
+        '</div><div class="reply">' +
+        (reply?.mode === 'example' ? '<b class="meta">Saved example · Dec 2026</b>' :
+          reply?.mode === 'live' ? '<b class="meta">Live</b>' : '') +
         replyBody(reply, idx) +
         '</div></article>',
     )

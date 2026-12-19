@@ -1,23 +1,18 @@
 'use strict';
 let splitBy = 'merchant';
-function filtered(period = filters.period) {
+function periodRows(period) {
   const annual = period === 'prior' || period === 'year';
-  const rows = tx.filter((t) =>
+  return tx.filter((t) =>
     annual ? (period === 'year' ? t.month >= 12 : t.month < 12) : t.month === Number(period),
   );
-  const tops =
-    filters.category === 'Other'
-      ? grouped(rows, 'cat')
-          .slice(0, 4)
-          .map((g) => g[0])
-      : [];
-  return rows.filter(
+}
+function filtered(period = filters.period) {
+  return periodRows(period).filter(
     (t) =>
-      (filters.issue === null || issues[filters.issue].match(t)) &&
-      (!filters.member || holders[t.card] === filters.member) &&
+      (!filters.member || t.member === filters.member) &&
       (filters.card === '' || t.card === Number(filters.card)) &&
       (!filters.category ||
-        (filters.category === 'Other' ? !tops.includes(t.cat) : t.cat === filters.category)) &&
+        (filters.category === 'Other' ? !filters.excluded.includes(t.cat) : t.cat === filters.category)) &&
       (!filters.kind || (filters.kind === 'recurring' ? t.rec : !t.rec)) &&
       t.merchant.toLowerCase().includes(filters.q.toLowerCase().trim()) &&
       (!filters.merchant || filters.merchant === t.merchant),
@@ -46,15 +41,13 @@ function segment(choices, value, action, name) {
     '</div>'
   );
 }
-function periodPlot(rows, prior) {
+function historyPlot() {
   const annual = filters.period === 'year',
     idx = +filters.period;
   const vals = range12.map((m) => sum(filtered(m))),
     high = Math.max(1, ...vals),
     low = Math.min(0, ...vals),
     span = high - low;
-  const diff = sum(rows) - sum(prior),
-    prev = annual ? 'prior 12 months' : label(idx - 1);
   const bars = range12
     .map((m, j) => {
       const value = vals[j],
@@ -81,28 +74,134 @@ function periodPlot(rows, prior) {
       );
     })
     .join('');
-  const filter = filters.merchant
-    ? act('merchant:', safe(filters.merchant) + icon('X', 15), 'filterChip', 'Clear merchant filter')
-    : '';
   return (
-    '<section class="panel movement"><div class="periodSummary"><div><h2>' +
-    (annual ? 'Annual spending' : 'Monthly spending') +
-    '</h2><div class="small">' +
-    (annual ? 'Dec 2025 – Nov 2026' : mLabel(idx)) +
-    '</div></div><div><div class="monthValue money">' +
-    money(sum(rows)) +
-    '</div><div class="small changeText">' +
-    (diff === 0 ? 'Same as ' : money(Math.abs(diff)) + (diff < 0 ? ' less than ' : ' more than ')) +
-    prev +
-    '</div></div>' +
-    filter +
-    '</div><div class="historyPlot"><div class="spread"><span class="meta">Dec 2025 – Nov 2026</span>' +
+    '<div class="historyPlot"><div class="spread"><span class="meta">Dec 2025 – Nov 2026</span>' +
     act('monthBar:year', 'Full year', 'link' + (annual ? ' chosenPeriod' : '')) +
     '</div><div class="monthBars" >' +
     bars +
-    '</div></div></section>'
+    '</div></div>'
   );
 }
+
+function periodPlot(rows, prior) {
+  const annual = filters.period === 'year',
+    idx = +filters.period,
+    total = sum(rows),
+    previous = sum(prior),
+    diff = total - previous,
+    prev = annual ? 'the prior 12 months' : label(idx - 1);
+  const change = (diff === 0 ? 'Same as ' : money(Math.abs(diff)) + (diff < 0 ? ' less than ' : ' more than ')) + prev;
+  const chip = filters.merchant
+    ? act('merchant:', safe(filters.merchant) + icon('X', 15), 'filterChip', 'Clear merchant filter')
+    : '';
+  if (!filters.category || filters.category === 'Other') {
+    return (
+      '<section class="panel movement"><div class="periodSummary"><div><h2>' +
+      (annual ? 'Annual spending' : 'Monthly spending') +
+      '</h2><div class="small">' + (annual ? 'Dec 2025 – Nov 2026' : mLabel(idx)) +
+      '</div></div><div><div class="monthValue money">' + money(total) +
+      '</div><div class="small changeText">' + change + '</div></div>' + chip + '</div>' +
+      historyPlot() + '</section>'
+    );
+  }
+
+  // With a zero or negative baseline, only the absolute dollar change is meaningful.
+  const badge = previous > 0 && total >= 0 && diff
+    ? '<span class="changeBadge' + (diff > 0 ? ' increase' : '') + '">' +
+      (diff > 0 ? '↑ ' : '↓ ') + (100 * Math.abs(diff) / previous).toFixed(1) + '%</span>'
+    : '';
+  return (
+    '<div class="categoryDetail"><section class="panel"><div class="spread">' +
+    '<h2 class="row">' + dots(tone(filters.category)) + safe(filters.category) + '</h2>' +
+    '<span class="small">' + rows.length.toLocaleString() + (rows.length === 1 ? ' transaction' : ' transactions') +
+    '</span></div><div><div class="row"><div class="monthValue money">' + money(total) + '</div>' +
+    badge + '</div><div class="small changeText">' + change + '</div></div>' +
+    chip + historyPlot() + '</section>' + categoryBreakdown(rows, prior, diff, prev) + '</div>'
+  );
+}
+
+const cardColors = ['#24497a', '#d2a055', '#06798d', '#424d60'];
+
+// Include groups absent this period. A merchant disappearing can explain a drop.
+function changeNote(rows, prior, groups, field, diff, prev) {
+  if (!rows.length) return 'Try clearing a filter to see more transactions.';
+  if (!prior.length) return 'No matching transactions in ' + prev + '.';
+  if (!diff) return 'The total is unchanged from ' + prev + '.';
+
+  const before = new Map(grouped(prior, field)),
+    after = new Map(groups);
+  let driver, delta = 0, changedGroups = 0;
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    const amount = (after.get(key) || 0) - (before.get(key) || 0);
+    if (amount !== 0) changedGroups++;
+    if (diff > 0 ? amount > delta : amount < delta) {
+      driver = key;
+      delta = amount;
+    }
+  }
+  const name = safe(field === 'card' ? abbr[driver] : driver);
+  if (field === 'merchant' && changedGroups === 1 && diff > 0 && !before.has(driver)) {
+    const single = rows.filter((t) => t.merchant === driver).length === 1;
+    return (
+      'The <b>' + money(delta) + ' ' + name + '</b> ' + (single ? 'charge accounts' : 'charges account') +
+      ' for the entire increase compared with ' + prev + '.'
+    );
+  }
+  const subject = field === 'member' ? name + '’s cards' : name;
+  return (
+    '<b>' + money(Math.abs(delta)) + (delta > 0 ? ' more' : ' less') +
+    (field === 'merchant' ? ' at ' : ' on ') + subject + '</b> than in ' + prev + '.'
+  );
+}
+
+function categoryBreakdown(rows, prior, diff, prev) {
+  const field = splitBy,
+    groups = grouped(rows, field),
+    total = sum(rows),
+    cards = field === 'card',
+    members = field === 'member';
+  const choices = segment(
+    [['merchant', 'Merchant'], ['card', 'Card'], ['member', 'Cardholder']],
+    field, 'split', 'Group spending by',
+  );
+  // Refunds can put a group's net amount below zero. In that case compare
+  // magnitudes and keep signed dollars, omitting the misleading shares.
+  const shares = total > 0 && groups.every(([, v]) => v >= 0);
+  const scale = shares ? total : Math.max(1, ...groups.map(([, v]) => Math.abs(v)));
+  const bars = groups.map(([key, amount]) => {
+    const name = cards ? abbr[key] : key;
+    const action = cards ? 'filterCard:' + key : members ? 'filterMember:' + key : 'merchant:' + encodeURIComponent(key);
+    const mark = cards
+      ? mini(key)
+      : members
+        ? '<span class="initial" aria-hidden="true">' + safe(key[0]) + '</span>'
+        : '';
+    const color = amount < 0 ? '#b76a65' : cards ? cardColors[key] : '#118879';
+    const ratio = 100 * Math.abs(amount) / scale;
+    const active = filters[field] === key;
+    return act(
+      action,
+      '<span class="rankLabel">' + mark + safe(name) + (active ? icon('X', 15) : '') + '</span>' +
+      '<span class="rankTrack"><i style="width:' + ratio + '%;background:' + color + '"></i></span>' +
+      '<span class="right"><span class="money">' + money(amount) + '</span>' +
+      (shares ? '<small>' + ratio.toFixed(1) + '%</small>' : '') + '</span>',
+      'rankRow',
+      (active ? 'Clear filter for ' : 'Filter by ') + name + ' · ' + money(amount) +
+        (shares ? ' · ' + ratio.toFixed(1) + '%' : ''),
+    );
+  });
+  const more = bars.length > 4
+    ? '<details><summary><span class="expandMore">Show ' + (bars.length - 4) +
+      ' more</span><span class="expandLess">Show fewer</span></summary>' + bars.slice(4).join('') + '</details>'
+    : '';
+  return (
+    '<section class="panel"><div class="titlebar"><h2>Breakdown</h2>' + choices + '</div>' +
+    '<div class="rankList">' + bars.slice(0, 4).join('') + more + '</div>' +
+    '<div class="note">' + icon('Info', 16) + '<span>' + changeNote(rows, prior, groups, field, diff, prev) +
+    '</span></div></section>'
+  );
+}
+
 function rankChart(rows, prior, field) {
   const cats = field === 'cat',
     cards = field === 'card',
@@ -135,7 +234,7 @@ function rankChart(rows, prior, field) {
         : cards
           ? 'filterCard:' + k
           : 'merchant:' + encodeURIComponent(k);
-      const color = cats ? tone(k) : cards ? ['#24497a', '#d2a055', '#06798d', '#424d60'][k] : '#15887b';
+      const color = cats ? tone(k) : cards ? cardColors[k] : '#15887b';
       const width = (n) => (Math.abs(n) / ceiling) * 100;
       const active = k === (cats ? filters.category : cards ? filters.card : filters.merchant);
       return act(
@@ -170,6 +269,7 @@ function rankChart(rows, prior, field) {
 }
 function exploreCharts(rows) {
   const prior = filtered(filters.period === 'year' ? 'prior' : +filters.period - 1);
+  if (filters.category && filters.category !== 'Other') return periodPlot(rows, prior);
   return (
     periodPlot(rows, prior) +
     (rows.length

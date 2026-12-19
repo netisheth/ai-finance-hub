@@ -1,9 +1,3 @@
-# Streamlit Community Cloud entry point: demo/streamlit_app.py, Python 3.12.
-# For the examples-only local preview the existing app/requirements.txt is enough.
+# Streamlit Community Cloud, Python 3.12. Saved examples run offline.
 streamlit==1.68.0
 pandas>=2.2,<4
-requests>=2.32,<3
-numpy>=1.26,<3
-rank-bm25==0.2.2
-voyageai==0.6.1
-langchain-openai==1.8.11

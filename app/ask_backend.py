@@ -94,15 +94,28 @@ def _pipeline():
     return lab, llm
 
 
-def ask(question: str, card: str | None = None, *, pipeline=None) -> dict:
+def ask(question: str, card: str | None = None, *, trace=None, pipeline=None) -> dict:
     """One question through the pipeline. card=None lets the question pick (it names a card or not).
 
     Returns {answer, refused, reason, card, sources}; sources is every passage the model saw, numbered
     as in the answer, with its rerank score and whether the answer cites it."""
     lab, llm = _pipeline() if pipeline is None else pipeline
     card = card or lab.detect_card(question)
-    results = lab.retrieve(question, K_ONE_CARD if card else K_ALL_CARDS, CANDIDATES, card, per_card=PER_CARD and card is None)
-    row = lab.answer(question, results, llm, PROMPT, MIN_SCORE)
+    k = K_ONE_CARD if card else K_ALL_CARDS
+    per_card = PER_CARD and card is None
+    options = {}
+    if trace:
+        trace.configure(card, lab.S["chunks"], pipeline="v4", prompt=PROMPT,
+                        model=getattr(llm, "model_name", None), min_score=MIN_SCORE, k=k,
+                        candidates=CANDIDATES, per_card=per_card)
+        options = {"observe": trace.observe, "timings": trace.timings}
+    results = lab.retrieve(question, k, CANDIDATES, card, per_card=per_card, **options)
+    if trace:
+        trace.observe("reranked", results)
+    row = lab.answer(question, results, llm, PROMPT, MIN_SCORE,
+                     timings=trace.timings if trace else None)
+    if trace:
+        trace.finish(row)
     cited = set(row.get("cited") or [])
     sources = [{"n": n, "card": c["card"], "doc": c["doc"], "page": c["page"], "text": c["text"],
                 "score": float(score), "cited": n in cited}

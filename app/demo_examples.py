@@ -28,6 +28,7 @@ _amex_fee = (AMEX, "Card terms", 21, "American Express will not charge any forei
 _citi_fee = (CITI, "Card agreement", 5, "3% of the amount of the Transaction after conversion to U.S. dollars")
 _delay_question = "What trip delay coverage does the Citi Double Cash have?"
 _delay_refusal = {
+    "card": CITI,
     "refusal": "Not in the documents.",
     "reason": "The saved Citi documents don’t establish trip delay coverage. "
               "Another card’s travel guide can’t answer this question for Citi.",
@@ -113,6 +114,7 @@ _examples = [
              "whichever is later) through 12/31/26"),
         ),
         "What’s my current rewards balance?": {
+            "card": DISCOVER,
             "refusal": "Not in the documents.",
             "reason": "The saved terms explain how rewards work. They don’t include a personal balance.",
         },

@@ -5,15 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import ask_backend as backend
+import eval_trace
 from issuer_files import ISSUER_FILES
 
 RAW = Path(__file__).resolve().parents[1] / "data/corpus/raw"
-
-REASONS = {
-    "weak evidence": "The best passage scored below the evidence threshold for this question.",
-    "AI refused": "The retrieved passages did not establish an answer. Check with the issuer.",
-    "bad citations": "The draft did not cite valid passages, so it was withheld.",
-}
 
 
 def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
@@ -28,22 +23,24 @@ def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
     if card is not None and card not in backend.CORPUS_CARDS:
         return {"id": token, "error": "This product has no matching document collection."}
 
-    if not any((raw / name).is_file() for name in ISSUER_FILES if name.endswith(".pdf")):
-        return {
-            "id": token,
-            "error": "Ask my cards needs the local issuer documents. Add the files in "
-                     "data/corpus/raw/ on your configured machine and restart Streamlit. "
-                     "You can still explore the sample spending.",
-        }
+    question = text.strip()
+    with eval_trace.record(question, card) as trace:
+        if not any((raw / name).is_file() for name in ISSUER_FILES if name.endswith(".pdf")):
+            return {
+                "id": token,
+                "error": "Ask my cards needs the local issuer documents. Add the files in "
+                         "data/corpus/raw/ on your configured machine and restart Streamlit. "
+                         "You can still explore the sample spending.",
+            }
 
-    try:
-        result = backend.ask(text.strip(), card)
-    except backend.SetupProblem as exc:
-        return {"id": token, "error": str(exc)}
-    except Exception:
-        # SDK exceptions may contain credentials, endpoints or document content.
-        return {"id": token, "error": "Couldn't reach the card assistant. Check your local "
-                                      "configuration, connection and provider limits before retrying."}
+        try:
+            result = backend.ask(question, card, **({"trace": trace} if trace else {}))
+        except backend.SetupProblem as exc:
+            return {"id": token, "error": str(exc)}
+        except Exception:
+            # SDK exceptions may contain credentials, endpoints or document content.
+            return {"id": token, "error": "Couldn't reach the card assistant. Check your local "
+                                          "configuration, connection and provider limits before retrying."}
 
     return display_reply(token, result)
 
@@ -51,9 +48,16 @@ def handle(request: dict, cards: list[dict], raw: Path = RAW) -> dict:
 def display_reply(token: str, result: dict) -> dict:
     """Expose only display-safe evidence, including in the optional public demo."""
     if result["refused"]:
-        reason = REASONS.get(result["reason"], "The saved terms don’t support an answer.")
-        # Do not send the rejected model draft back to the client.
-        return {"id": token, "refusal": backend.REFUSAL, "reason": reason}
+        # The trace keeps the original outcome. Never pass a rejected draft to the browser.
+        scope = result["card"]
+        documents = f"saved {scope} documents" if scope else "saved card documents"
+        if result["reason"] == "bad citations":
+            message = "I couldn’t verify the citations for this answer."
+            guidance = "Try rephrasing your question or check the issuer’s current terms."
+        else:
+            message = f"I couldn’t verify this in the {documents}."
+            guidance = "Check the latest card terms or contact the issuer to confirm."
+        return {"id": token, "card": scope, "refusal": message, "reason": guidance}
 
     passages = []
     for source in result["sources"]:

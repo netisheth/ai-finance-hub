@@ -92,22 +92,22 @@
 <text x="1320" y="756" text-anchor="start" font-size="21" font-weight="700" fill="#894510" letter-spacing="0">Top score &lt; 0.45</text>
 <rect x="586" y="796" width="460" height="116" rx="18" fill="#FFFFFF" stroke="#D2DDF1" stroke-width="2"/>
 <text x="614" y="840" text-anchor="start" font-size="26" font-weight="700" fill="#162935" letter-spacing="0">Answer model, prompt v2</text>
-<text x="614" y="879" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Check the model’s citation IDs.</text>
+<text x="614" y="879" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Check the citation numbers.</text>
 <path d="M816 916V943" stroke="#3B549B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M808 938h16l-8 12Z" fill="#3B549B"/>
 <rect x="586" y="956" width="460" height="103" rx="18" fill="#DFEFE8" stroke="#B8D8CB" stroke-width="2"/>
 <g transform="translate(614 975) scale(1.1667)" fill="none" stroke="#086F63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><path d="M7.5 12l3.25 3.25L17 9"/></g>
 <text x="656" y="999" text-anchor="start" font-size="27" font-weight="700" fill="#086F63" letter-spacing="0">Cited answer</text>
-<text x="614" y="1035" text-anchor="start" font-size="22" font-weight="400" fill="#086F63" letter-spacing="0">Show the card, document and page.</text>
+<text x="614" y="1035" text-anchor="start" font-size="22" font-weight="400" fill="#086F63" letter-spacing="0">Card, file, page and excerpt.</text>
 <path d="M1046 853h45" stroke="#894510" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M1086 845v16l12-8Z" fill="#894510"/>
 <rect x="1103" y="796" width="427" height="263" rx="18" fill="#FFF4E1" stroke="#EACF9D" stroke-width="2"/>
 <g transform="translate(1129 817) scale(1.1667)" fill="none" stroke="#894510" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z M8 12h8"/></g>
-<text x="1171" y="841" text-anchor="start" font-size="27" font-weight="700" fill="#894510" letter-spacing="0">Decline to answer</text>
+<text x="1171" y="841" text-anchor="start" font-size="27" font-weight="700" fill="#894510" letter-spacing="0">Withhold the answer</text>
 <text x="1129" y="888" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">Low score, model refusal or</text>
 <text x="1129" y="920" text-anchor="start" font-size="23" font-weight="400" fill="#405763" letter-spacing="0">a failed citation check</text>
 <path d="M1130 950h368" stroke="#E3C695" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="1129" y="1009" text-anchor="start" font-size="26" font-weight="700" fill="#894510" letter-spacing="0">“Not in the documents.”</text>
+<text x="1129" y="1009" text-anchor="start" font-size="26" font-weight="700" fill="#894510" letter-spacing="0">Explain the reason in chat</text>
 </g>
 </g>
 <g id="data-boundary">

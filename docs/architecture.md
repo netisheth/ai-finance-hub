@@ -30,6 +30,8 @@ in the comparison, and the spending rows stay out of retrieval and generation.
 | Question handling | [ask_ui.py](../app/ask_ui.py) | Checks question length and card selection, maps the selected product to its corpus name and returns a cited answer, a refusal or an error. |
 | RAG configuration | [ask_backend.py](../app/ask_backend.py) | Loads the cached search resources and calls the v4 retrieval and answer functions. |
 | Shared RAG code | [lab.py](../notebooks/learn/lab.py) | Implements document preparation, search, prompt construction, generation and citation checks. The experiments use these same functions. |
+| Optional local tracing | [eval_trace.py](../app/eval_trace.py) | Observes rankings, timings, citations and outcomes during a request. Recording wallet questions is off by default. |
+| Evaluation | [evaluate_cards.py](../scripts/evaluate_cards.py) and [card_metrics.py](../scripts/card_metrics.py) | Run live questions, review recorded ones offline and calculate metrics. [Step 8](../notebooks/learn/step8_evaluate.ipynb) supports inspection, comparisons and human review. |
 
 ### Spending and rewards
 
@@ -66,25 +68,80 @@ chunk IDs agree. A change to the demo ledger alone requires no reindexing.
 
 ### What happens when someone asks a question
 
-1. **Scope the search.** A selected card takes priority. Otherwise, the backend looks for a single
+[![From the foreign fee question through hybrid retrieval, an evidence check and generation to citations in My wallet. The Citi delay example stops before generation.](images/ask-answer-path.png)](images/ask-answer-path.png)
+
+1. **Receive a question.** Streamlit receives the text, selection and a request ID.
+   Passive reruns do not resubmit that question. The adapter validates the input and maps the
+   selection to a card in the document collection.
+2. **Scope the search.** A selected card takes priority. Otherwise, the backend looks for a single
    named product using whole-word matches. With no unique match it searches across all four cards.
    Each question stands alone, even when earlier turns are visible.
-2. **Retrieve two ranked lists.** BM25 looks for matching terms in the local chunks.
+3. **Retrieve two ranked lists.** BM25 looks for matching terms in the local chunks.
    Voyage `voyage-4` embeds the question for vector search in Pinecone. Each path returns up
    to 20 matches and applies the same product filter when one is set.
-3. **Merge and rerank.** Reciprocal rank fusion combines ranks by chunk ID with a rank constant
-   of 60. The best 20 candidates go to Voyage `rerank-2.5`, which selects up to five passages.
-4. **Decide whether to generate.** If the best score is below 0.45, the backend declines before
-   calling the answer model. Otherwise, prompt v2 gives the model the question and numbered
-   evidence through OpenRouter. It permits a partial answer that identifies missing evidence.
-5. **Validate citations.** A model refusal, missing source numbers or a number outside the
-   retrieved range results in **“Not in the documents.”** The interface withholds rejected drafts.
-   For an accepted answer, it can display the cited documents, pages and excerpts.
+4. **Merge and rerank.** Reciprocal rank fusion gives each chunk `1 / (60 + rank)` for each
+   list it appears in. The backend sums these contributions by chunk ID. Voyage `rerank-2.5`
+   scores up to 20 candidates against the question and returns the top five or fewer.
+5. **Check the evidence.** If there are no passages or the best score falls below 0.45,
+   the backend declines before generation. For the Citi trip-delay question (Q20), the best
+   score in the recheck was 0.406. The wallet showed the Citi scope and suggested checking
+   with the issuer. A low score cannot establish whether a benefit exists.
+6. **Generate from numbered sources.** Prompt v2 gives Claude Sonnet 5.5 via OpenRouter
+   the system rules, passages in rank order with card, document and page attributes, a
+   reminder to decline if evidence is insufficient, and finally the question. It asks the
+   model to cite each fact, name the product and identify gaps in partial answers.
+7. **Check the draft.** The backend recognizes an explicit refusal, rejects an answer with
+   no citation numbers and withholds the whole draft if any number is out of range.
+   The wallet distinguishes missing evidence, invalid citations and service errors.
+8. **Show the evidence.** The [wallet](../app/client/wallet.js) displays the effective scope,
+   the distinct cards cited and the number of cited passages above the answer. Selecting
+   an inline citation opens **View sources** at the corresponding document, page and excerpt.
+   The excerpt can be shorter than the passage sent to the model.
 
-The citation check tests whether the numbers refer to retrieved passages. Whether the passage
-actually supports a claim is a separate question, measured in the [saved evaluation](../evals/results/lab_report.md).
-The judge runs during evaluation. [Step 5](../notebooks/learn/step5_answer.ipynb) demonstrates
-LangGraph, while Streamlit calls the Python functions directly.
+### Follow a citation back to the page
+
+In the December 18 recheck, Q04 asked which card had no foreign transaction fee. All four
+cards were eligible. The top five passages covered two of them. The model cited four
+distinct passages, so the wallet showed **View sources (4)**.
+
+| Passage ID in the prompt | Document | Page | Used in the answer |
+| --- | --- | ---: | --- |
+| `[1]` | Amex Gold card terms | 21 | Issuer fee and possible third-party fees |
+| `[2]` | Amex Gold card terms | 2 | Fee table |
+| `[3]` | Amex Gold card terms | 2 | No |
+| `[4]` | Amex Gold card terms | 22 | Possible third-party fees |
+| `[5]` | Citi Double Cash agreement | 5 | 3% of the amount after conversion to U.S. dollars |
+
+Two chunks from page 2 have different IDs. The wallet retains the original numbers when
+it hides uncited passages. The page number and citation number happen to match for Citi.
+
+### How the question changes the path
+
+| Question from the saved runs | What the app did | What the user can verify |
+| --- | --- | --- |
+| X23 · How much did Sara pay for Netflix in November? | The issuer search scored 0.325 and stopped. The chat never sees the ledger. | In [Explore](user-journey.md), the November 26 row shows $17.99. |
+| X06 · What do I earn when I spend $180 on Citi Double Cash and pay the full eligible balance? | The card name narrowed both searches to Citi. The question supplied the amount and payment assumption. | [The answer](examples.md#what-would-change-if-the-household-used-citi) gave 180 points at purchase and 180 on payment. |
+| Q18 · What is my current points balance? | The top score of 0.606 cleared the cutoff. The model declined after reading the passages. | Issuer rules cannot establish a personal balance. |
+| X20 · Compare trip delay payouts on Amex Gold and Chase Sapphire Preferred. | No unique card name narrowed the search. Reranking kept five Chase passages. | The answer was incomplete. [Inspect where Amex dropped out](evaluation-review.md). |
+
+Selecting a card overrides automatic detection. [Four runs of the same question](ask-my-cards.md#one-question-four-card-selections) show why a high match score alone cannot establish coverage.
+
+### What gets recorded and graded
+
+When [local tracing](ask-my-cards.md#trace-a-question-locally) is enabled, the adapter
+starts a trace before the backend call. It records each stage as it runs and saves one file
+on completion or failure. The live evaluation runner captures the same stages independently.
+Neither recorder repeats a search. The wallet never runs the model judge.
+
+| Check | Inputs | What it can establish |
+| --- | --- | --- |
+| Runtime citation validation | Draft citation numbers and number of final passages | Each reference points to an available passage. |
+| Optional claim review | Answer and cited passages with card, document and page labels | Whether a separate model finds support in the cited text. The judge currently lacks the original question in this step. |
+| Optional correctness review | Question, answer and reference answer | Whether the answer covers the expected facts, scored from 1 to 5. |
+
+The [evaluation review](evaluation-review.md) shows why those checks can disagree.
+[Step 5](../notebooks/learn/step5_answer.ipynb) demonstrates LangGraph. Streamlit calls
+the Python functions directly.
 
 ## What leaves the app
 
@@ -97,6 +154,7 @@ The server keeps provider keys in its environment. Voyage processes the query an
 candidates, Pinecone stores issuer vectors and metadata, and the answer model receives the
 selected passages and question. A missing file, provider error or setup problem is distinct
 from a refusal. The spending views remain usable without the issuer files or provider keys.
+The optional live judge also uses OpenRouter. Offline trace imports make no provider calls.
 
 ## Running and checking both interfaces
 
