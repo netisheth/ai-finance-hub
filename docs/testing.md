@@ -70,6 +70,12 @@ Start the app with `streamlit run app/app.py`. Try these steps on a laptop and a
 3. Open **My wallet** and confirm all four cards appear. Change the month. Spending should
    update while the annual rewards comparison stays on December 2025 through November 2026.
 
+## Public demo check
+
+1. In the [Streamlit demo](https://ask-my-cards.streamlit.app/), open **My wallet → Ask my cards**. Select a saved example and open a citation. The live count should stay the same.
+2. To test live access, type a question that differs from the suggestions, such as “Does Amex Gold charge a foreign transaction fee when I use it abroad?” A successful answer shows **Live**, a source and one fewer attempt. This check uses a shared attempt and can incur provider charges.
+3. Use the [offline tests](https://github.com/netisheth/ai-finance-hub/blob/demo/streamlit-public/demo/README.md#offline-checks) to check quota enforcement without exhausting the [public limits](ask-my-cards.md#public-demo-limits). After either limit, the dashboard and saved examples should still work.
+
 ## Live card questions
 
 After [setting up Ask My Cards](ask-my-cards.md#run-it-locally), run

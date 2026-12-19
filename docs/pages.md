@@ -39,4 +39,6 @@ Select an item in **Household findings**. Read the date range above its calculat
 - **Compare card benefits** expands a short list of highlights. **Ask** opens a suggested question for that product. In the public demo, switch cards in **Ask my cards** to see different saved examples.
 - With **All 4 cards** selected, naming one recognized product narrows the search automatically. **Search scope** shows which cards were eligible. **Cited** shows which cards supplied the cited passages. Select a citation number to read the excerpt in **View sources**.
 
-[Live questions](ask-my-cards.md#run-it-locally) use external services. Keep personal details out of prompts. Each question stands alone, even when earlier replies are visible.
+Type a new question of up to 300 characters for a **Live** answer. The [public demo limits](ask-my-cards.md#public-demo-limits) are 5 live attempts per session and 10 per day across all visitors. The shared count resets at midnight UTC. After either limit, the question box disappears and all 15 saved examples remain available. **Clear chat** keeps the same count.
+
+Live questions use external services. Keep personal details out of prompts. Each question stands alone, even when earlier replies are visible.

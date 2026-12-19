@@ -4,7 +4,9 @@ Mike and Sara are traveling abroad with four cards. Use one question to verify a
 
 ## Follow along online
 
-[Open the public Streamlit demo](https://ask-my-cards.streamlit.app/) and choose **Ask my cards → All 4 cards**. Select the foreign transaction fee example, open a citation, then try the Citi trip delay example. Both answers are saved. Use the local setup below to record a fresh search and inspect its trace.
+[Open the public Streamlit demo](https://ask-my-cards.streamlit.app/) and choose **My wallet → Ask my cards → All 4 cards**. Select the foreign transaction fee example, open a citation, then try the Citi trip delay example. Both are saved and work even when live questions run out.
+
+For a live answer, type a different question and look for **Live**. The [public limits](ask-my-cards.md#public-demo-limits) are 5 attempts per session and 10 across all visitors per day. The shared allowance resets at midnight UTC. Use the local setup below to record a fresh search and inspect its trace.
 
 ## Before recording
 

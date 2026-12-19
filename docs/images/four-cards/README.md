@@ -12,7 +12,7 @@ The [Streamlit demo](https://ask-my-cards.streamlit.app/) opens on November 2026
 
 ## What the assistant returned
 
-These captures replay the December 18 v4 recheck in the current wallet. The saved records contain the source identifiers and pages. Open a citation in the live app to inspect the issuer excerpt.
+These captures replay the December 18 v4 recheck in the current wallet. The saved records contain the source identifiers and pages. Open a citation in the app to inspect the issuer excerpt. The public demo also shows a session counter. All 15 saved examples work after either [live question limit](../../ask-my-cards.md#public-demo-limits).
 
 | [Q04 · Four cited passages](wallet-fee.png) | [Q20 · Insufficient Citi evidence](ask-decline.png) |
 | --- | --- |

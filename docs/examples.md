@@ -1,6 +1,6 @@
 # Worked examples
 
-[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) in **November 2026**. You can reproduce the spending calculations and select saved wallet questions there. The custom prompts below require [live search](ask-my-cards.md#run-it-locally).
+[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) in **November 2026**. Try the custom questions below in **My wallet → Ask my cards**. The [live limits](ask-my-cards.md#public-demo-limits) are 5 attempts per session and 10 per day across all visitors. If you reach either limit, you can still explore spending, open all 15 saved examples or [run live search locally](ask-my-cards.md#run-it-locally).
 
 Follow each calculation back to the [sample transactions](../data/sample/four_cards/transactions.csv) or check a benefit against the [saved issuer documents](ask-my-cards.md#limits-of-the-saved-documents). The expected answers come from the [extended checks](../evals/extended_checks.yaml). Live wording and citation numbers can vary.
 
@@ -26,7 +26,7 @@ Select **Opportunities → Rewards on kids’ expenses → View 24 charges**. Th
 
 The comparison assumes access to both cards, eligible purchases, full payment, no extra fees and a value of 1¢ per point. [See how the estimate is calculated](../app/client/findings.js).
 
-To test the payment assumption, open **My wallet → Ask my cards** with **All 4 cards** selected. In [live mode](ask-my-cards.md#run-it-locally), try X06.
+To test the payment assumption, open **My wallet → Ask my cards** with **All 4 cards** selected. Type the question from test X06.
 
 > I charge $180 of eligible purchases to Citi Double Cash and later pay that full purchase balance. How many points do I get at each step?
 

@@ -7,8 +7,12 @@ for the answer. The dashboard calculates household spending and estimated reward
 ## Try two questions
 
 In the [public Streamlit demo](https://ask-my-cards.streamlit.app/), open **My wallet → Ask my cards**.
-Keep **All 4 cards** selected and choose either saved question below. Select a card to see its own examples.
-To type a new question, [set up live search locally](#run-it-locally).
+For a live search, try “Does Amex Gold charge a foreign transaction fee when I use it abroad?”
+Look for **Live** and open a citation to check the issuer’s wording. Live questions go to external
+services. Leave out personal and account details.
+
+To try a **Saved example** without using a [live attempt](#public-demo-limits), keep **All 4 cards**
+selected and choose either question below. Select an individual card for different examples.
 
 | Ask | What to check |
 | --- | --- |
@@ -29,6 +33,21 @@ to the question.
 
 These screenshots replay the December 18 v4 recheck results in the updated wallet.
 Open either image to enlarge it. The underlying search and answer settings stayed the same.
+
+## Public demo limits
+
+| Limit | What happens |
+| --- | --- |
+| 5 live attempts per session | After the fifth attempt, the question box disappears for that session. Clearing chat or switching cards leaves the count unchanged. |
+| 10 live attempts per day across all visitors | Once the shared allowance runs out, no one can run a new live search until midnight UTC. The counter in the wallet shows your session allowance, so the shared limit can take effect sooner. |
+| 300 characters per question | Ask one question at a time. Include the card name or select it in the wallet. |
+
+A live attempt counts once the server reserves it, even if the documents cannot answer the question
+or a provider fails. A new session still shares the same daily allowance.
+
+The dashboard and all **15 saved examples** stay available after either limit. Choose **All 4 cards** for three examples
+or select any one of the four cards for three more. Opening a saved example or its citations uses no live attempts.
+[Run the app locally](#run-it-locally) to test with your own provider accounts.
 
 ## One question, four card selections
 

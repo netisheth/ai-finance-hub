@@ -1,6 +1,8 @@
 # AI Finance Hub
 
-**[Open the Streamlit demo](https://ask-my-cards.streamlit.app/)** · Explore synthetic transactions and try 15 saved Q&A examples in **My wallet**. No sign-in or API keys needed.
+**[Open the Streamlit demo](https://ask-my-cards.streamlit.app/)** and go to **My wallet → Ask my cards**. Type your own question about card terms or choose a saved example. No sign-in or API key is needed.
+
+[Live question limits](docs/ask-my-cards.md#public-demo-limits) are **5 attempts per session** and **10 per day across all visitors**. The shared limit resets at midnight UTC. The dashboard and all **15 saved examples** remain available after either limit.
 
 Mike and Sara spent **$6,765.39** across four cards in November. Their subscription spending more than doubled. Two Netflix charges stand out. Did either one cause the increase?
 
@@ -27,7 +29,7 @@ The [sample household](data/sample/four_cards/) contains 2,003 synthetic transac
 
 In **My wallet → Ask my cards**, keep **All 4 cards** selected and choose **“Which card has no foreign transaction fee?”** Open **View sources** to compare the Amex Gold terms on page 21 with the Citi Double Cash agreement on page 5. The saved terms leave Chase and Discover unresolved.
 
-The screenshot below shows the original evaluation run. The public demo uses shorter examples, so the citation numbers can differ.
+The screenshot below shows the original evaluation run. The demo’s saved examples are shorter, so citation numbers can differ. Look for **Live** on a new answer and **Saved example** on a replay.
 
 [![Saved fee answer replayed in the four-card wallet with two cards cited and four source passages](docs/images/four-cards/wallet-fee.png)](docs/ask-my-cards.md#try-two-questions)
 
@@ -66,6 +68,8 @@ python -m streamlit run app/app.py
 Open [localhost:8501](http://localhost:8501). On Windows, activate the environment with `.venv\Scripts\Activate.ps1`.
 
 ### Enable live questions
+
+These steps apply to a local installation. The [public demo](https://ask-my-cards.streamlit.app/) is ready to use.
 
 If already configured, keep the current files, keys and index. Run `python scripts/check_demo_setup.py --live` to check local prerequisites. Try one live question to verify service access.
 
