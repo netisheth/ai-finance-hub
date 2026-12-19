@@ -8,7 +8,7 @@ Mike and Sara spent **$6,765.39** across four cards in November. Their subscript
 
 **AI Finance Hub** lets a household investigate spending and check the terms of the same cards. Explore shows the transactions behind each total. Ask My Cards looks up fees and benefits in issuer documents and cites the relevant pages.
 
-[Run locally](#run-locally) · [Follow the household](docs/user-journey.md) · [See worked examples](docs/examples.md) · [Demo script](docs/demo.md) · [Review the evaluations](docs/evaluation-review.md)
+[Run locally](#run-locally) · [Follow the household](docs/user-journey.md) · [See worked examples](docs/examples.md) · [Review the evaluations](docs/evaluation-review.md)
 
 [![November overview for Mike and Sara with spending, four cards, items to review and categories](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
 

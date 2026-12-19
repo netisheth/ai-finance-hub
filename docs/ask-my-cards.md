@@ -166,8 +166,7 @@ The app uses the existing Pinecone index. Step 4 replaces the contents of the `l
 namespace when rebuilding it, so skip that step if the index already matches the local files.
 
 A configuration or connection error is different from an evidence-based refusal. The
-spending views work independently. See the [live checks](testing.md#live-card-questions)
-and [recording walkthrough](demo.md).
+spending views work independently. See the [live checks](testing.md#live-card-questions).
 
 ## Trace a question locally
 

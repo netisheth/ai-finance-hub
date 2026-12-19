@@ -21,7 +21,7 @@ cd ../ai-finance-hub-demo
 python -m streamlit run demo/streamlit_app.py --server.port 8502
 ```
 
-For a fresh Python 3.12 environment, install the dashboard with `python -m pip install -r app/requirements.txt` before starting the preview. The preview ignores the course app’s local provider keys. Keep using `app/app.py` for the course recording.
+For a fresh Python 3.12 environment, install the dashboard with `python -m pip install -r app/requirements.txt` before starting the preview. The preview ignores the course app’s local provider keys.
 
 ## Five-minute walkthrough
 
