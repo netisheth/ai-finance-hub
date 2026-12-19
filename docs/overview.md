@@ -2,7 +2,7 @@
 
 Mike and Sara have four cards between them. A grocery run lands on Mike’s Chase card, two Netflix plans land on different statements, and Sara wants to know what her Amex annual fee buys. Each question needs a different kind of evidence.
 
-[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) to follow the household’s spending and try saved card questions. Start in **November 2026**.
+[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) to explore **November 2026** spending. In **My wallet → Ask my cards**, ask a live question or pick one of 15 saved examples. The [public limits](ask-my-cards.md#public-demo-limits) are 5 live attempts per session and 10 per day across all visitors.
 
 ## Choose a starting point
 
@@ -21,4 +21,4 @@ The [sample household](../data/sample/four_cards/) has 2,003 synthetic transacti
 
 **Ask my cards** searches nine saved issuer documents. It can explain a benefit and show the passage behind it. It has no access to the household’s transactions, account balances or bank logins.
 
-[Run the dashboard locally](../README.md#run-locally) without keys. Live questions require [separate setup](ask-my-cards.md#run-it-locally). See the [page guide](pages.md) for controls or the [architecture](architecture.md) for how the app handles spending and document questions.
+[Run the dashboard locally](../README.md#run-locally) without keys. For live questions on your own machine, [configure the local search](ask-my-cards.md#run-it-locally). See the [page guide](pages.md) for controls or the [architecture](architecture.md) for how the app handles spending and document questions.

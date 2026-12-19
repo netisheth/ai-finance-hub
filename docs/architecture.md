@@ -66,6 +66,19 @@ The evaluated snapshot produced 425 chunks carrying card, document and page meta
 If the issuer files change, rebuild the vector index from the same snapshot so local and remote
 chunk IDs agree. A change to the demo ledger alone requires no reindexing.
 
+### Public Streamlit demo
+
+The [public app](https://ask-my-cards.streamlit.app/) runs `demo/streamlit_app.py` on the [demo branch](https://github.com/netisheth/ai-finance-hub/blob/demo/streamlit-public/demo/README.md#how-the-limits-work).
+It checks for a saved example that matches the question and card selection. A match returns one
+of 15 saved replies without calling Redis or an AI provider.
+
+The server accepts questions of up to 300 characters and allows 5 live attempts per session.
+Upstash Redis reserves one of 10 shared attempts using a counter dated in UTC.
+At midnight UTC, new requests use a new counter. Redis receives no question text. The server
+checks the OpenRouter key’s budget before retrieval. If either check fails, it skips the live
+search. A refusal or error after reservation still counts. The dashboard and saved examples
+remain available. Read about the [public demo limits](ask-my-cards.md#public-demo-limits).
+
 ### What happens when someone asks a question
 
 [![From the foreign fee question through hybrid retrieval, an evidence check and generation to citations in My wallet. The Citi delay example stops before generation.](images/ask-answer-path.png)](images/ask-answer-path.png)
@@ -150,7 +163,7 @@ the typed question, the card selection and a request ID. The model workflow does
 the transaction ledger, dashboard filters or chat history. Text entered into the question box
 does go to external services, so keep account identifiers and private financial details out of it.
 
-The server keeps provider keys in its environment. Voyage processes the query and reranking
+The local app reads provider keys from its environment. The public app uses Streamlit Secrets. Voyage processes the query and reranking
 candidates, Pinecone stores issuer vectors and metadata, and the answer model receives the
 selected passages and question. A missing file, provider error or setup problem is distinct
 from a refusal. The spending views remain usable without the issuer files or provider keys.

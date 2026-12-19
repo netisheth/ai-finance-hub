@@ -1,6 +1,8 @@
 # Ask My Cards on Streamlit
 
-**[Open the public demo](https://ask-my-cards.streamlit.app/)** to explore the sample household and try 15 saved questions. Select **My wallet → Ask my cards** and choose a question to see its sources or why the documents don’t answer it.
+**[Open the public demo](https://ask-my-cards.streamlit.app/)** and select **My wallet → Ask my cards**. Type a question about card terms for a **Live** answer or choose a **Saved example**. No visitor sign-in or API keys are needed. Leave out personal and account details.
+
+You can make **5 live attempts per session**. All visitors share **10 attempts per day**, resetting at midnight UTC. After either [limit](#how-the-limits-work), the dashboard and **15 saved examples** still work.
 
 ## Try the demo locally
 
@@ -54,7 +56,7 @@ git worktree add --detach ../ai-finance-hub-live FETCH_HEAD
 .venv/bin/python ../ai-finance-hub-live/demo/prepare_live.py --copy
 ```
 
-The helper checks the key budget, reserves one daily slot and tries a billable Amex question. If it gets a cited answer, it replaces the Mac clipboard with the private TOML block. Paste it in **Streamlit Community Cloud → My apps → Ask My Cards → Settings → Secrets**, preserving any unrelated settings, then save. Clear the clipboard afterwards. Never paste the block into a chat, repository or issue. The helper does not write a secrets file.
+Type `YES` in uppercase to confirm the document review. The helper checks the key budget, reserves one daily slot and tries a billable Amex question. If it gets a cited answer, it replaces the Mac clipboard with the private TOML block. Paste it in **Streamlit Community Cloud → My apps → Ask My Cards → Settings → Secrets**, preserving any unrelated settings, then save. Clear the clipboard afterwards. Never paste the block into a chat, repository or issue. The helper does not write a secrets file.
 
 Open **My wallet → Ask my cards** and type a new question such as “Does Chase require a full day of delay before coverage can apply?” Check the **Live** label and expand the citation, or check the explanation if evidence is insufficient. The suggestions always open saved examples. Set `enable_live = false` in Secrets and save to turn off live access.
 
@@ -77,8 +79,10 @@ daily_limit = 10
 
 ## How the limits work
 
-- The server allows five live attempts per Streamlit session. Clearing chat and switching cards keep the count. Opening a new session can reset it. The shared limit still applies.
-- At most 10 live attempts are available across all sessions per UTC day. Redis increments the dated counter atomically before retrieval. Errors and refusals after reservation consume an attempt. A missing or unavailable counter blocks live calls. The app checks the OpenRouter key before retrieval and stops if the limit is missing, above $5, renewed more often than monthly, exhausted or unverifiable. A key limit can be exceeded by requests already in flight. Voyage, Pinecone and Redis have separate quotas and pricing.
+- **Session.** The wallet shows up to 5 live attempts. Switching cards or clearing chat leaves the count unchanged. A new session has its own counter and still draws from the shared daily allowance.
+- **Daily.** Upstash Redis reserves up to 10 live attempts across all visitors. The counter uses the UTC date, so the shared allowance resets at midnight UTC. The setup test uses one slot. Once reserved, an attempt counts even if a provider fails or the documents cannot answer the question.
+- **When a limit is reached.** The wallet hides the question box after the fifth session attempt. If the shared allowance runs out first, the next live request shows the daily limit message. The dashboard, saved examples and citations stay available. Saved examples bypass the quota and make no provider calls.
+- **Provider costs.** Live search stops if Redis or the OpenRouter budget check is unavailable. Use a dedicated key. The app checks for remaining credit and a monthly or one-time limit of $5 or less. Requests already in flight may exceed that limit. Responses are capped at 600 output tokens. Voyage, Pinecone and Redis have separate quotas and pricing.
 - A visitor can ask up to 300 characters at a time. The app screens common identifiers, but cannot recognize every type of personal data. Live questions go to external AI services. Visitors should use hypothetical questions only. The app sends no transaction history, account data or prior conversation automatically. Redis receives a dated key and numeric commands only.
 - Only fixed examples are shared. Free-text questions and replies are never cached for other visitors. The browser shows up to 12 turns. The live adapter checks 425 records in Pinecone’s existing `ask-my-cards` index, namespace `learn`, against the approved fingerprint before building the in-memory BM25 index. It uses the original v4 retrieval, prompt and citation checks with bounded provider timeouts and generation length.
 
