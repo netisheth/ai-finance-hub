@@ -1,6 +1,6 @@
 # AI Finance Hub screenshots
 
-The app opens on November 2026. All household data is synthetic. Select a screenshot for the full image.
+The [Streamlit demo](https://ask-my-cards.streamlit.app/) opens on November 2026. All household data is synthetic. Select a screenshot for the full image.
 
 | Task | Desktop | Phone |
 | --- | --- | --- |

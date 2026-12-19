@@ -1,4 +1,8 @@
-# Try the portfolio demo locally
+# Ask My Cards on Streamlit
+
+**[Open the public demo](https://ask-my-cards.streamlit.app/)** to explore the sample household and try 15 saved questions. Select **My wallet → Ask my cards** and choose a question to see its sources or why the documents don’t answer it.
+
+## Try the demo locally
 
 Start in the project folder with your existing dashboard environment active. Use this command on the demo branch.
 
@@ -33,7 +37,7 @@ The buttons show **saved examples** curated from the December 2026 evaluation an
 
 ## Enable live questions on the same app
 
-[Ask My Cards](https://ask-my-cards.streamlit.app/) runs `demo/streamlit_app.py` on `demo/streamlit-public` with Python 3.12. Empty secrets give a working demo with 15 saved examples. Live questions use the same v4 pipeline as the local project.
+The public app runs `demo/streamlit_app.py` on `demo/streamlit-public` with Python 3.12. Empty secrets give a working demo with 15 saved examples. Live questions use the same v4 pipeline as the local project.
 
 1. In [OpenRouter Keys](https://openrouter.ai/settings/keys), create a separate standard key in the workspace that holds the credits. Name it `ask-my-cards-demo`, set a **$5 credit limit** and choose **Monthly**. For a one-time trial, choose **N/A** for the reset instead. Keep auto top-up off for a prepaid trial. Leave the key private.
 2. Create a dedicated [Upstash Redis](https://console.upstash.com/) database with eviction disabled. Copy the **REST URL** and the **read/write REST token**. The app uses INCR and EXPIRE in one REST transaction. Leave the counter intact across restarts.

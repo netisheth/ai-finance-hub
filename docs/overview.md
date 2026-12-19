@@ -2,6 +2,8 @@
 
 Mike and Sara have four cards between them. A grocery run lands on Mike’s Chase card, two Netflix plans land on different statements, and Sara wants to know what her Amex annual fee buys. Each question needs a different kind of evidence.
 
+[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) to follow the household’s spending and try saved card questions. Start in **November 2026**.
+
 ## Choose a starting point
 
 | Question | Where to start | What to check |

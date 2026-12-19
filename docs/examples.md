@@ -1,6 +1,8 @@
 # Worked examples
 
-Start in **November 2026**. Follow each calculation back to the [sample transactions](../data/sample/four_cards/transactions.csv) or check a benefit against the [saved issuer documents](ask-my-cards.md#limits-of-the-saved-documents). The expected answers come from the [extended checks](../evals/extended_checks.yaml). Live wording and citation numbers can vary.
+[Open the Streamlit demo](https://ask-my-cards.streamlit.app/) in **November 2026**. You can reproduce the spending calculations and select saved wallet questions there. The custom prompts below require [live search](ask-my-cards.md#run-it-locally).
+
+Follow each calculation back to the [sample transactions](../data/sample/four_cards/transactions.csv) or check a benefit against the [saved issuer documents](ask-my-cards.md#limits-of-the-saved-documents). The expected answers come from the [extended checks](../evals/extended_checks.yaml). Live wording and citation numbers can vary.
 
 ## Which merchant explains the drop in Shopping?
 

@@ -1,6 +1,6 @@
 # Page guide
 
-Use the four tabs to move between household spending, individual transactions, possible actions and card terms. For a guided first visit, [investigate November subscriptions](user-journey.md).
+Open the [Streamlit demo](https://ask-my-cards.streamlit.app/) and use the four tabs to move between household spending, individual transactions, possible actions and card terms. For a guided first visit, [investigate November subscriptions](user-journey.md).
 
 ## Overview
 
@@ -36,7 +36,7 @@ Select an item in **Household findings**. Read the date range above its calculat
 [Open the wallet screenshot](images/four-cards/wallet.png) · [Phone](images/four-cards/phone-wallet.png)
 
 - The four card totals follow the selected month. **Rewards vs. annual fees** always covers December 2025 through November 2026. Select a row for exact amounts and assumptions, then **See 12 months of charges** to inspect the transactions.
-- **Compare card benefits** expands a short list of highlights. **Ask** sends a suggested question for that product. To write your own, select the card at the top or use the selector in **Ask my cards**.
+- **Compare card benefits** expands a short list of highlights. **Ask** opens a suggested question for that product. In the public demo, switch cards in **Ask my cards** to see different saved examples.
 - With **All 4 cards** selected, naming one recognized product narrows the search automatically. **Search scope** shows which cards were eligible. **Cited** shows which cards supplied the cited passages. Select a citation number to read the excerpt in **View sources**.
 
 [Live questions](ask-my-cards.md#run-it-locally) use external services. Keep personal details out of prompts. Each question stands alone, even when earlier replies are visible.
