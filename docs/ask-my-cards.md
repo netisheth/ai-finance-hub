@@ -6,8 +6,9 @@ for the answer. The dashboard calculates household spending and estimated reward
 
 ## Try two questions
 
-Keep **All 4 cards** selected. Each question runs independently, so include the card name
-when it matters.
+In the [public Streamlit demo](https://ask-my-cards.streamlit.app/), open **My wallet → Ask my cards**.
+Keep **All 4 cards** selected and choose either saved question below. Select a card to see its own examples.
+To type a new question, [set up live search locally](#run-it-locally).
 
 | Ask | What to check |
 | --- | --- |

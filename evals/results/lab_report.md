@@ -2,6 +2,8 @@
 
 Answer model: `anthropic/claude-sonnet-5.5` · judge: `openai/gpt-5-mini` (judge v2)
 
+[Try the saved examples on Streamlit](https://ask-my-cards.streamlit.app/) · [Follow the fee and trip delay questions](../../docs/ask-my-cards.md#try-two-questions)
+
 ## Versions side by side
 
 | name             | prompt   | card_filter   |   min_score |   k | per_card   |   hit@k |   evidence@k |   mrr | must_refuse_ok   | wrong_refusals   |   faithful |   claim_support |   correctness |   comparison_correctness |

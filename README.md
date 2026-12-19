@@ -1,10 +1,12 @@
 # AI Finance Hub
 
+**[Open the Streamlit demo](https://ask-my-cards.streamlit.app/)** · Explore synthetic transactions and try 15 saved Q&A examples in **My wallet**. No sign-in or API keys needed.
+
 Mike and Sara spent **$6,765.39** across four cards in November. Their subscription spending more than doubled. Two Netflix charges stand out. Did either one cause the increase?
 
 **AI Finance Hub** lets a household investigate spending and check the terms of the same cards. Explore shows the transactions behind each total. Ask My Cards looks up fees and benefits in issuer documents and cites the relevant pages.
 
-[Try the app](#run-locally) · [Follow the household](docs/user-journey.md) · [See worked examples](docs/examples.md) · [Demo script](docs/demo.md) · [Review the evaluations](docs/evaluation-review.md)
+[Run locally](#run-locally) · [Follow the household](docs/user-journey.md) · [See worked examples](docs/examples.md) · [Demo script](docs/demo.md) · [Review the evaluations](docs/evaluation-review.md)
 
 [![November overview for Mike and Sara with spending, four cards, items to review and categories](docs/images/four-cards/overview.png)](docs/images/four-cards/overview.png)
 
@@ -23,11 +25,13 @@ The [sample household](data/sample/four_cards/) contains 2,003 synthetic transac
 
 ## Ask My Cards
 
-Start on **All 4 cards**. The question **“Which card has no foreign transaction fee?”** left all four products eligible. In the saved run, the answer cited Amex Gold and Citi Double Cash. The retrieved passages left Chase and Discover unresolved. Selecting `[5]` opened the Citi agreement on page 5.
+In **My wallet → Ask my cards**, keep **All 4 cards** selected and choose **“Which card has no foreign transaction fee?”** Open **View sources** to compare the Amex Gold terms on page 21 with the Citi Double Cash agreement on page 5. The saved terms leave Chase and Discover unresolved.
+
+The screenshot below shows the original evaluation run. The public demo uses shorter examples, so the citation numbers can differ.
 
 [![Saved fee answer replayed in the four-card wallet with two cards cited and four source passages](docs/images/four-cards/wallet-fee.png)](docs/ask-my-cards.md#try-two-questions)
 
-Now ask **“What trip delay coverage does the Citi Double Cash have?”** Naming Citi narrows both searches. The best match in the saved run scored 0.406, below the 0.45 cutoff. The app stopped before generation and suggested checking with the issuer.
+Next, select **“What trip delay coverage does the Citi Double Cash have?”** Naming Citi narrows both searches. The best match in the saved run scored 0.406, below the 0.45 cutoff. The app stopped before generation and suggested checking with the issuer.
 
 Each question stands alone. A selected card takes priority over automatic detection. The assistant receives no transaction rows or earlier chat turns. Keep personal information out of the question box because live questions use external services.
 
@@ -35,7 +39,7 @@ Each question stands alone. A selected card takes priority over automatic detect
 
 ## What the tests found
 
-The live app uses **v4**. In the [original experiments](evals/results/lab_report.md), v5 found more reference phrases but reduced the share of fully supported answers from 88% to 59%.
+Live questions use **v4**. In the [original experiments](evals/results/lab_report.md), v5 found more reference phrases but reduced the share of fully supported answers from 88% to 59%.
 
 | December 18, 2026 | Passed / graded | Reference phrases in top five | Claims supported | Fully supported answers | Correct refusals |
 | --- | ---: | ---: | ---: | ---: | ---: |

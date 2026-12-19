@@ -1,6 +1,6 @@
 # Why did subscriptions double in November?
 
-Mike and Sara see two Netflix charges. Are they paying twice, and does that explain the jump in subscription spending? You can check both questions in the [local dashboard](../README.md#run-locally) without setting up live answers.
+Mike and Sara see two Netflix charges. Are they paying twice, and does that explain the jump in subscription spending? Follow along in the [public Streamlit demo](https://ask-my-cards.streamlit.app/) or [run the dashboard locally](../README.md#run-locally).
 
 ## 1. Find both charges
 

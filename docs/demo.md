@@ -2,6 +2,10 @@
 
 Mike and Sara are traveling abroad with four cards. Use one question to verify a fee and another to show when to call the issuer. The six scenes take **4 minutes 5 seconds**, leaving 55 seconds for live waits and transitions.
 
+## Follow along online
+
+[Open the public Streamlit demo](https://ask-my-cards.streamlit.app/) and choose **Ask my cards → All 4 cards**. Select the foreign transaction fee example, open a citation, then try the Citi trip delay example. Both answers are saved. Use the local setup below to record a fresh search and inspect its trace.
+
 ## Before recording
 
 Use the configured project folder on `main`. Run the offline setup check, then launch the app.
