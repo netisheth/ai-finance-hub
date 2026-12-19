@@ -1,6 +1,6 @@
 # Ask My Cards · Evaluation review
 
-**December 18, 2026** · [Question to citation](architecture.md#what-happens-when-someone-asks-a-question) · [Reproduce the runs](ask-my-cards.md#recheck-v4-and-test-new-questions) · [Streamlit demo](https://ask-my-cards.streamlit.app/) · [Recording script](demo.md)
+**December 18, 2026** · [Question to citation](architecture.md#what-happens-when-someone-asks-a-question) · [Reproduce the runs](ask-my-cards.md#recheck-v4-and-test-new-questions) · [Streamlit demo](https://ask-my-cards.streamlit.app/)
 
 The recheck found **32 of the original 44 reference phrases**, matching the saved v4 run.
 All nine questions requiring a refusal across the two new runs received one. Two problems
