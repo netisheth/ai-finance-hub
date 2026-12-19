@@ -39,6 +39,9 @@ class DemoPolicy(unittest.TestCase):
              "score": 0.7, "cited": False, "text": "Do not send uncited text."}]}
         self.quota = self.mock("requests.post")
         self.quota.return_value = self.counter(1)
+        self.budget = self.mock("requests.get")
+        self.key = {"limit": 5, "limit_remaining": 4.50, "limit_reset": "monthly"}
+        self.budget.return_value = SimpleNamespace(status_code=200, json=lambda: {"data": self.key})
         self.mock("streamlit.secrets", self.secrets)
         self.mock("streamlit.session_state", self.state)
 
@@ -63,7 +66,8 @@ class DemoPolicy(unittest.TestCase):
             self.config[field] = value
         for field, invalid in (("enable_live", "yes"), ("corpus_approved", 1),
                                ("upstash_url", "https://test.upstash.io.attacker.invalid"),
-                               ("daily_limit", 0), ("daily_limit", True), ("corpus_sha256", "abc")):
+                               ("daily_limit", 0), ("daily_limit", 11), ("daily_limit", True),
+                               ("corpus_sha256", "abc")):
             with patch.dict(self.config, {field: invalid}):
                 self.assertFalse(policy.options()["live"])
         self.secrets.clear()
@@ -71,6 +75,29 @@ class DemoPolicy(unittest.TestCase):
         self.assertEqual(self.submit(question=policy.demo_examples.SUGGESTIONS[3][0])["mode"], "example")
         self.ask.assert_not_called()
         self.quota.assert_not_called()
+        self.budget.assert_not_called()
+
+    def test_unlimited_exhausted_or_improperly_reset_key_blocks_retrieval(self):
+        for invalid in ({"limit": None}, {"limit": 6}, {"limit": True}, {"limit_remaining": 0},
+                        {"limit_reset": "weekly"}, {"limit_reset": "daily"},
+                        {"limit_remaining": "unlimited"}, {"limit_remaining": float("nan")}):
+            with self.subTest(invalid=invalid), patch.dict(self.key, invalid):
+                self.state.clear()
+                self.assertEqual(self.submit()["notice"], policy.UNAVAILABLE)
+        self.ask.assert_not_called()
+        self.state.clear()
+        self.key.update(limit_reset=None, limit=1, limit_remaining=0.50)
+        self.assertEqual(self.submit()["mode"], "live")
+
+    def test_budget_outage_preserves_examples_without_sending_questions(self):
+        self.budget.side_effect = [TimeoutError("private"), SimpleNamespace(status_code=401),
+                                   SimpleNamespace(status_code=200, json=lambda: {"data": {}})]
+        for i in range(3):
+            self.assertEqual(self.submit(str(i))["notice"], policy.UNAVAILABLE)
+        self.assertEqual(self.submit(question=policy.demo_examples.SUGGESTIONS[3][0])["mode"], "example")
+        self.assertEqual(self.budget.call_count, 3)
+        self.assertEqual(self.quota.call_count, 3)
+        self.ask.assert_not_called()
 
     def test_private_or_malformed_input_never_leaves_the_app(self):
         for text in ("", "a" * 301, ["bad"], None, "Credit 4000 0000 0000 0002?",
@@ -90,6 +117,8 @@ class DemoPolicy(unittest.TestCase):
         self.assertNotIn("dummy", json.dumps([policy.options(), result]))
         self.assertNotIn("uncited", json.dumps(result))
         self.ask.assert_called_once_with("Can I earn rewards?", "Citi Double Cash", policy.live_config())
+        self.budget.assert_called_once_with("https://openrouter.ai/api/v1/key",
+            headers={"Authorization": "Bearer dummy-model"}, timeout=5, allow_redirects=False)
         url, = self.quota.call_args.args
         args = self.quota.call_args.kwargs
         self.assertEqual(url, self.config["upstash_url"] + "/multi-exec")
@@ -111,13 +140,14 @@ class DemoPolicy(unittest.TestCase):
         self.assertEqual(self.quota.call_count, 5)
 
     def test_new_session_still_requires_a_shared_reservation(self):
-        self.quota.side_effect = [self.counter(25), self.counter(26)]
+        self.quota.side_effect = [self.counter(10), self.counter(11)]
         self.assertEqual(self.submit()["mode"], "live")
         self.state.clear()
         self.assertEqual(self.submit()["remaining"], 0)
         self.assertEqual(self.submit("next")["mode"], "notice")
         self.assertEqual(self.submit(question=policy.demo_examples.SUGGESTIONS[3][0])["mode"], "example")
         self.assertEqual(self.ask.call_count, 1)
+        self.assertEqual(self.budget.call_count, 1)
         self.assertEqual(self.quota.call_count, 2)
 
     def test_no_unmetered_fallback_on_redis_failure(self):

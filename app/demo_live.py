@@ -21,6 +21,7 @@ from issuer_files import ISSUER_FILES
 
 DOCS = {Path(name).stem for name in ISSUER_FILES}
 COUNT = 425
+DEFAULT_MODEL = "anthropic/claude-sonnet-5.5"
 
 
 def _lab():
@@ -126,22 +127,29 @@ def _pipeline(pinecone_key, digest, voyage_key, openrouter_key, model):
     return lab, llm
 
 
+def pipeline_for(config):
+    return _pipeline(config["pinecone_api_key"], config["corpus_sha256"],
+                     config["voyage_api_key"], config["openrouter_api_key"],
+                     config.get("llm_model", DEFAULT_MODEL))
+
+
 def ask(question: str, card: str | None, config: dict) -> dict:
-    pipeline = _pipeline(config["pinecone_api_key"], config["corpus_sha256"],
-                         config["voyage_api_key"], config["openrouter_api_key"],
-                         config.get("llm_model", "anthropic/claude-sonnet-5.5"))
-    return backend.ask(question, card, pipeline=pipeline)
+    return backend.ask(question, card, pipeline=pipeline_for(config))
 
 
-if __name__ == "__main__":
+def local_digest():
+    """Fingerprint the reviewed files in the current course checkout."""
     raw = Path("data/corpus/raw")
     if {p.name for p in raw.glob("*") if p.suffix in {".pdf", ".md"}} != set(ISSUER_FILES):
         raise SystemExit("Run from the repository root with exactly the nine approved files "
                          "in data/corpus/raw/. See app/issuer_files.py.")
     try:
-        digest = _fingerprint(_lab().setup(connect=False)["chunks"])
+        return _fingerprint(_lab().setup(connect=False)["chunks"])
     except ImportError:
         raise SystemExit("Install the local dependencies in notebooks/requirements.txt.") from None
     except Exception:
         raise SystemExit("Could not reproduce the nine-document, 425-passage snapshot locally.") from None
-    print(f'corpus_sha256 = "{digest}"')
+
+
+if __name__ == "__main__":
+    print(f'corpus_sha256 = "{local_digest()}"')

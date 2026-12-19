@@ -1,7 +1,2 @@
-# Optional dependencies for live questions and their tests.
+# Keep the original local setup command working with the cloud dependencies.
 -r requirements.txt
-requests>=2.32,<3
-numpy>=1.26,<3
-rank-bm25==0.2.2
-voyageai==0.6.1
-langchain-openai==1.8.11

@@ -31,14 +31,32 @@ There are three suggestions in each of five views. **All 4 cards** compares the 
 
 The buttons show **saved examples** curated from the December 2026 evaluation and notebook outputs. Some sources identify an evaluation question where the saved evidence lacked a page number. Examples never trigger a live search or display invented retrieval scores. The card terms are a historical snapshot and can change.
 
-## Optional live questions
+## Enable live questions on the same app
 
-Streamlit Community Cloud uses branch `demo/streamlit-public`, entry point `demo/streamlit_app.py`, Python 3.12 and [the demo dependencies](requirements.txt). Leave Secrets empty for the public app. It uses only synthetic transactions and saved examples. Live questions require a separate setup.
+[Ask My Cards](https://ask-my-cards.streamlit.app/) runs `demo/streamlit_app.py` on `demo/streamlit-public` with Python 3.12. Empty secrets give a working demo with 15 saved examples. Live questions use the same v4 pipeline as the local project.
 
-1. Review all nine issuer documents for personal details and permission to display excerpts. Two Chase files in [the source manifest](../data/corpus/sources.yaml) came from a cardholder account. Anyone able to ask questions might see any part of the approved corpus. Leave live mode off if the collection is unsuitable.
-2. In the configured course environment, run `python app/demo_live.py` from the demo checkout with the reviewed issuer files in its ignored `data/corpus/raw/` directory. This local check uses the notebook dependencies and prints a SHA-256 fingerprint. It does not upload files or rebuild the remote index. A new worktree does not include ignored files.
-3. Use restricted provider keys and a dedicated Upstash Redis database. Choose provider-side spending limits where available. The counter needs INCR and EXPIRE in a REST transaction. Keep it available across restarts and do not evict or reset active daily keys.
-4. For local live testing install `python -m pip install -r demo/live-requirements.txt` and use a private `.streamlit/secrets.toml` at the repository root. To enable live questions in a separate deployment, also install those dependencies there and use Streamlit Secrets. Fill the values below and set both flags to true only after review. Restart after changes. Never add secrets or source files to Git.
+1. In [OpenRouter Keys](https://openrouter.ai/settings/keys), create a separate standard key in the workspace that holds the credits. Name it `ask-my-cards-demo`, set a **$5 credit limit** and choose **Monthly**. For a one-time trial, choose **N/A** for the reset instead. Keep auto top-up off for a prepaid trial. Leave the key private.
+2. Create a dedicated [Upstash Redis](https://console.upstash.com/) database with eviction disabled. Copy the **REST URL** and the **read/write REST token**. The app uses INCR and EXPIRE in one REST transaction. Leave the counter intact across restarts.
+3. Check the nine issuer documents in your configured course checkout. The [manifest](../data/corpus/sources.yaml) lists two Chase files from a cardholder account. Only proceed if all passages are appropriate to quote publicly. The app can surface any indexed text. The helper checks that the existing Pinecone index matches the reviewed local files.
+4. Use a Voyage key with access to `voyage-4` and `rerank-2.5`, plus a Pinecone key that can read the `ask-my-cards` index in the correct project. Prefer separate restricted keys. The helper can also use those two keys from the course environment if you choose. It always asks for a new OpenRouter key.
+
+### On a Mac with the course environment
+
+Run these commands from the existing project root in Terminal. The second command creates a separate checkout. If it already exists and is at the right commit, skip that command. Run the helper from the **original** folder so it can use the local issuer files and Python environment.
+
+```bash
+git fetch origin demo/streamlit-public
+git worktree add --detach ../ai-finance-hub-live FETCH_HEAD
+.venv/bin/python ../ai-finance-hub-live/demo/prepare_live.py --copy
+```
+
+The helper checks the key budget, reserves one daily slot and tries a billable Amex question. If it gets a cited answer, it replaces the Mac clipboard with the private TOML block. Paste it in **Streamlit Community Cloud → My apps → Ask My Cards → Settings → Secrets**, preserving any unrelated settings, then save. Clear the clipboard afterwards. Never paste the block into a chat, repository or issue. The helper does not write a secrets file.
+
+Open **My wallet → Ask my cards** and type a new question such as “Does Chase require a full day of delay before coverage can apply?” Check the **Live** label and expand the citation, or check the explanation if evidence is insufficient. The suggestions always open saved examples. Set `enable_live = false` in Secrets and save to turn off live access.
+
+### Manual configuration
+
+Install `demo/requirements.txt` and the local notebook dependencies. Run `python app/demo_live.py` from a checkout containing the reviewed files. It prints only their fingerprint. Put the following block in Streamlit Secrets or a local, ignored `.streamlit/secrets.toml`. Fill the values and set both flags to true after review.
 
 ```toml
 [public_demo]
@@ -50,21 +68,19 @@ pinecone_api_key = ""
 openrouter_api_key = ""
 upstash_url = ""
 upstash_token = ""
-daily_limit = 25
+daily_limit = 10
 ```
-
-Try one short question that differs from the suggestions. A live answer should display **Live**, a retrieval table and citations, or explain that the evidence is insufficient. A provider or quota outage shows an availability message and leaves the examples usable. Set `enable_live = false` and restart to disable live questions.
 
 ## How the limits work
 
 - The server allows five live attempts per Streamlit session. Clearing chat and switching cards keep the count. Opening a new session can reset it. The shared limit still applies.
-- By default, 25 live attempts are available across all sessions per UTC day. Redis increments the dated counter atomically before retrieval. Errors and refusals after reservation consume an attempt. A missing or unavailable counter blocks live calls. This is an attempt limit, not a guaranteed dollar budget. Redis traffic and model pricing can vary.
+- At most 10 live attempts are available across all sessions per UTC day. Redis increments the dated counter atomically before retrieval. Errors and refusals after reservation consume an attempt. A missing or unavailable counter blocks live calls. The app checks the OpenRouter key before retrieval and stops if the limit is missing, above $5, renewed more often than monthly, exhausted or unverifiable. A key limit can be exceeded by requests already in flight. Voyage, Pinecone and Redis have separate quotas and pricing.
 - A visitor can ask up to 300 characters at a time. The app screens common identifiers, but cannot recognize every type of personal data. Live questions go to external AI services. Visitors should use hypothetical questions only. The app sends no transaction history, account data or prior conversation automatically. Redis receives a dated key and numeric commands only.
 - Only fixed examples are shared. Free-text questions and replies are never cached for other visitors. The browser shows up to 12 turns. The live adapter checks 425 records in Pinecone’s existing `ask-my-cards` index, namespace `learn`, against the approved fingerprint before building the in-memory BM25 index. It uses the original v4 retrieval, prompt and citation checks with bounded provider timeouts and generation length.
 
 ## Offline checks
 
-Run from the project root with the [optional live requirements](live-requirements.txt) installed. The tests simulate the external providers. No API keys are needed.
+Run from the project root with the [demo requirements](requirements.txt) installed. The tests simulate the external providers. No API keys are needed.
 
 ```bash
 python -m unittest discover -s tests -p 'validate_demo_*.py' -v

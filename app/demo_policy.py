@@ -1,6 +1,7 @@
 """Public entry point policy. The browser cannot grant live access or set quotas."""
 from __future__ import annotations
 
+import logging
 import re
 from datetime import datetime, timezone
 
@@ -11,7 +12,8 @@ from ask_backend import CORPUS_CARDS
 from ask_ui import display_reply
 
 SESSION_LIMIT = 5
-DEFAULT_DAILY_LIMIT = 25
+MAX_DAILY_LIMIT = 10
+MAX_KEY_LIMIT_USD = 5
 MAX_LENGTH = 300
 # A backstop for obvious identifiers, not a general personal-data detector.
 PRIVATE = re.compile(r"\S+@\S+|(?:\d[\s().+-]*){9,}|\b(?:sk-|pcsk_|pa-)[\w-]{12,}", re.I)
@@ -21,7 +23,14 @@ UNAVAILABLE = "Live answers are unavailable right now. Try a saved example below
 def live_config():
     """Live mode requires explicit approval as well as every credential."""
     try:
-        c = dict(st.secrets["public_demo"])
+        return validated_config(st.secrets["public_demo"])
+    except (FileNotFoundError, KeyError, st.errors.StreamlitSecretNotFoundError):
+        return None
+
+
+def validated_config(settings):
+    try:
+        c = dict(settings)
         if c.get("enable_live") is not True or c.get("corpus_approved") is not True:
             return None
         for key in ("voyage_api_key", "openrouter_api_key", "pinecone_api_key", "upstash_token"):
@@ -31,11 +40,11 @@ def live_config():
             return None
         if not re.fullmatch(r"[0-9a-f]{64}", c["corpus_sha256"]):
             return None
-        limit = c.setdefault("daily_limit", DEFAULT_DAILY_LIMIT)
-        if type(limit) is not int or limit < 1:
+        limit = c.setdefault("daily_limit", MAX_DAILY_LIMIT)
+        if type(limit) is not int or not 1 <= limit <= MAX_DAILY_LIMIT:
             return None
         return c
-    except (FileNotFoundError, KeyError, TypeError, ValueError, st.errors.StreamlitSecretNotFoundError):
+    except (KeyError, TypeError, ValueError):
         return None
 
 
@@ -62,6 +71,25 @@ def reserve(config):
     if type(count) is not int or count < 1 or expiry != {"result": 1}:
         raise ValueError("Invalid quota response")
     return count <= config["daily_limit"]
+
+
+def check_budget(key):
+    """Check key metadata before retrieval. A key limit is separate from account credit."""
+    import requests
+
+    response = requests.get(
+        "https://openrouter.ai/api/v1/key",
+        headers={"Authorization": "Bearer " + key},
+        timeout=5, allow_redirects=False,
+    )
+    if response.status_code != 200:
+        raise RuntimeError("Could not read OpenRouter key limits.")
+    data = response.json()["data"]
+    limit, left = data["limit"], data["limit_remaining"]
+    if (data["limit_reset"] not in ("monthly", None)
+            or type(limit) not in (int, float) or not 0 < limit <= MAX_KEY_LIMIT_USD
+            or type(left) not in (int, float) or not 0 < left <= limit):
+        raise ValueError("Use a capped monthly or one-time key with credit remaining.")
 
 
 def remaining():
@@ -106,15 +134,20 @@ def handle(request, cards):
     if not remaining() or token in attempts:
         return notice("No new live request was sent. Try a saved example below.")
 
+    stage = "shared daily quota"
     try:
         if not reserve(config):
             st.session_state.day_full = datetime.now(timezone.utc).date().isoformat()
             return notice("Today’s shared live limit has been reached. Saved examples are still available.")
         # Charge attempts even on provider failure. Clearing chat never clears this list.
         st.session_state.live_ids = [*attempts, token]
+        stage = "OpenRouter key limit"
+        check_budget(config["openrouter_api_key"])
+        stage = "card search or generation"
         from demo_live import ask
         result = ask(text, card, config)
         return reply("live", **display_reply(token, result))
     except Exception:
-        # No exception text, account detail or service URL goes to the visitor.
+        # Log only the stage. Provider errors can include credentials or request contents.
+        logging.getLogger(__name__).warning("Live demo unavailable at %s", stage)
         return notice(UNAVAILABLE)
